@@ -10,3 +10,9 @@ dist/
 /review/
 
 /elysion-media-batch-01.zip
+
+/test-results/
+
+/playwright-report/
+
+/playwright/.cache/
