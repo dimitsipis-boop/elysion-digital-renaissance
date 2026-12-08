@@ -1,0 +1,110 @@
+---
+import { hotel } from '../config/hotel';
+---
+<header class="header">
+  <a href="/" class="brand" aria-label="Elysion Hotel home">
+    <span class="brand-name">ELYSION</span>
+    <span class="brand-subtitle">HOTEL · LESVOS</span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#welcome">The Hotel</a>
+    <a href="#stay">Accommodation</a>
+    <a href="#dining">Gastronomy</a>
+    <a href="#discover">Discover Lesvos</a>
+  </nav>
+
+  <a class="signature-button book"
+    href={hotel.bookingUrl}>
+    Book your stay
+  </a>
+
+  <details class="mobile-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile navigation">
+      <a href="#welcome">The Hotel</a>
+      <a href="#stay">Accommodation</a>
+      <a href="#dining">Gastronomy</a>
+      <a href="#discover">Discover Lesvos</a>
+      <a href={hotel.bookingUrl}>Book your stay</a>
+    </nav>
+  </details>
+</header>
+
+<style>
+  .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 5%;
+    color: var(--ivory);
+    border-bottom: 1px solid #ffffff20;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 7px;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: .23em;
+  }
+
+  .brand-subtitle {
+    font-size: .55rem;
+    letter-spacing: .3em;
+    color: var(--champagne);
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: 30px;
+    font-size: .78rem;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--champagne);
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    .desktop-nav, .book {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 12px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-size: .75rem;
+    }
+
+    .mobile-menu nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--aegean-deep);
+      padding: 30px;
+      display: grid;
+      gap: 24px;
+    }
+  }
+</style>

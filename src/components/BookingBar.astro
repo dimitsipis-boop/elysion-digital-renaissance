@@ -1,0 +1,66 @@
+---
+import { hotel } from '../config/hotel';
+---
+<section class="booking-bar" aria-label="Reservations">
+  <div>
+    <p class="eyebrow">YOUR AEGEAN ESCAPE</p>
+    <h2 class="display-heading">
+      Your stay begins here.
+    </h2>
+  </div>
+
+  <div class="booking-action">
+    <a class="signature-button"
+      href={hotel.bookingUrl}>
+      Check availability
+    </a>
+
+    <p>Reservations powered by WebHotelier</p>
+  </div>
+</section>
+
+<style>
+  .booking-bar {
+    background: var(--pearl);
+    padding: 38px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid #c5ab8040;
+  }
+
+  .eyebrow {
+    color: #806b48;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 3vw, 2.8rem);
+    margin: 12px 0;
+  }
+
+  .booking-action {
+    text-align: center;
+  }
+
+  .booking-action p {
+    font-size: .65rem;
+    color: var(--muted);
+  }
+
+  .signature-button {
+    background: var(--aegean);
+    color: var(--ivory);
+  }
+
+  .signature-button:hover {
+    background: var(--aegean-deep);
+  }
+
+  @media (max-width: 700px) {
+    .booking-bar {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

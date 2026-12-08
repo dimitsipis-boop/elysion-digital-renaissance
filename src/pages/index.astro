@@ -1,54 +1,223 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import BookingBar from '../components/BookingBar.astro';
+import { hotel } from '../config/hotel';
+
+const experiences = [
+  {
+    id: 'stay',
+    number: '01',
+    title: 'The art of staying',
+    category: 'Accommodation',
+    description: 'Spaces designed for rest and relaxation.'
+  },
+  {
+    id: 'dining',
+    number: '02',
+    title: 'A taste of the Aegean',
+    category: 'Gastronomy',
+    description: 'Discover the pleasures of Mediterranean hospitality.'
+  },
+  {
+    id: 'discover',
+    number: '03',
+    title: 'Beyond the ordinary',
+    category: 'Discover Lesvos',
+    description: 'An island of landscapes, stories and authentic experiences.'
+  }
+];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Elysion — Digital Renaissance</title>
-  </head>
-  <body>
-    <main>
-      <p>ELYSION HOTEL</p>
-      <h1>Digital Renaissance</h1>
-      <p>A new era of digital hospitality.</p>
-      <span>Development Preview</span>
-    </main>
-  </body>
-</html>
+
+<BaseLayout
+  title="Elysion Hotel | Aegean Elegance"
+  description="Discover Elysion Hotel in Mytilene, Lesvos, Greece."
+>
+  <Header />
+
+  <main>
+    <Hero />
+    <BookingBar />
+
+    <section id="welcome" class="welcome">
+      <p class="eyebrow">WELCOME TO ELYSION</p>
+
+      <h2 class="display-heading">
+        More than a destination.<br />
+        <em>A feeling.</em>
+      </h2>
+
+      <div class="divider"></div>
+
+      <p class="introduction">
+        On the island of Lesvos, discover a place
+        where thoughtful hospitality meets
+        the timeless beauty of the Aegean.
+      </p>
+    </section>
+
+    <section class="experiences"
+      aria-label="Discover our experiences">
+      {experiences.map((experience) => (
+        <article id={experience.id}>
+          <div class="experience-visual">
+            <span>{experience.number}</span>
+            <small>Photography pending approval</small>
+          </div>
+
+          <div class="experience-content">
+            <p class="eyebrow">{experience.category}</p>
+
+            <h2 class="display-heading">
+              {experience.title}
+            </h2>
+
+            <p>{experience.description}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-brand">ELYSION</p>
+    <p>{hotel.location}</p>
+    <a href={hotel.bookingUrl}>Reservations</a>
+    <p class="preview">
+      Digital Renaissance — Development Preview
+    </p>
+  </footer>
+</BaseLayout>
 
 <style>
-  :global(body) {
-    margin: 0;
-    background: #101e25;
-    color: #e8dcc5;
-    font-family: Georgia, serif;
-  }
-
-  main {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  .welcome {
+    padding: 120px 24px;
     text-align: center;
-    padding: 2rem;
-    box-sizing: border-box;
   }
 
-  h1 {
-    font-size: clamp(2.5rem, 7vw, 6rem);
-    font-weight: 400;
-    margin: 1rem 0;
+  .welcome .eyebrow {
+    color: #806b48;
   }
 
-  span {
-    margin-top: 3rem;
-    font-family: sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.6;
+  .welcome h2 {
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    margin: 25px 0;
+    color: var(--aegean);
+  }
+
+  .welcome em {
+    color: #806b48;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--champagne);
+    margin: 35px auto;
+  }
+
+  .introduction {
+    max-width: 620px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .experiences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: var(--container);
+    margin: auto;
+    padding: 0 5% 100px;
+  }
+
+  article {
+    min-width: 0;
+    background: var(--pearl);
+  }
+
+  .experience-visual {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, #193641, #55747a);
+    color: var(--champagne);
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .experience-visual span {
+    font-family: var(--font-display);
+    font-size: 4rem;
+  }
+
+  .experience-visual small {
+    font-size: .6rem;
+    letter-spacing: .12em;
+  }
+
+  article:nth-child(2) .experience-visual {
+    background: linear-gradient(145deg, #665744, #aa9576);
+    color: var(--ivory);
+  }
+
+  article:nth-child(3) .experience-visual {
+    background: linear-gradient(145deg, #30483e, #82917b);
+    color: var(--ivory);
+  }
+
+  .experience-content {
+    padding: 30px;
+  }
+
+  .experience-content .eyebrow {
+    color: #806b48;
+  }
+
+  .experience-content h2 {
+    font-size: 2rem;
+    color: var(--aegean);
+  }
+
+  .experience-content p {
+    line-height: 1.8;
+  }
+
+  footer {
+    background: var(--aegean-deep);
+    color: var(--ivory);
+    padding: 70px 24px;
+    text-align: center;
+    font-size: .85rem;
+    line-height: 1.8;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: .3em;
+    color: var(--champagne);
+  }
+
+  footer a {
+    text-decoration: underline;
+  }
+
+  .preview {
+    margin-top: 40px;
+    color: var(--champagne);
+    font-size: .65rem;
+  }
+
+  @media (max-width: 850px) {
+    .experiences {
+      grid-template-columns: 1fr;
+    }
+
+    .welcome {
+      padding: 80px 24px;
+    }
   }
 </style>
