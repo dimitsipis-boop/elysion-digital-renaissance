@@ -58,7 +58,7 @@
   margin: 24px 0 36px;
   color: white;
 
-  font-size: clamp(2.8rem, 7vw, 8rem);
+  font-size: var(--gh-fluid-monumental);
   line-height: 1.05;
   letter-spacing: -.035em;
 }
@@ -114,7 +114,7 @@
   margin-inline: auto;
 
   padding:
-    clamp(65px, 8vw, 130px)
+    var(--gh-section-space)
     var(--vr-gutter);
 }
 
@@ -142,7 +142,7 @@
     minmax(0, 1fr)
   );
 
-  margin-block: 45px 70px;
+  margin-block: var(--gh-space-5) var(--gh-space-6);
   border-block: 1px solid var(--vr-line);
 }
 
@@ -152,7 +152,7 @@
   gap: 12px;
   align-items: center;
 
-  padding: 35px 8px;
+  padding: var(--gh-space-5) var(--gh-space-2);
   text-align: center;
 }
 
@@ -185,7 +185,7 @@
 .vr-room-section-heading h2 {
   margin: 18px 0;
 
-  font-size: clamp(2.5rem, 5vw, 6rem);
+  font-size: var(--gh-fluid-display);
   line-height: 1.12;
   letter-spacing: -.025em;
 }
@@ -340,7 +340,7 @@
   margin: 0;
   color: var(--vr-ivory);
 
-  font-size: clamp(2.8rem, 5vw, 6rem);
+  font-size: var(--gh-fluid-display);
   line-height: 1.15;
 }
 
@@ -354,15 +354,15 @@
 @media (min-width: 900px) {
   .vr-room-photography-grid {
     grid-template-columns:
-      minmax(0, 1.25fr)
-      minmax(0, .75fr);
+      minmax(0, var(--gh-grid-primary))
+      minmax(0, var(--gh-grid-secondary));
 
-    gap: clamp(30px, 6vw, 100px);
+    gap: var(--gh-content-gap);
   }
 
   .vr-room-photography-grid img:last-child {
-    margin-top: 120px;
-    aspect-ratio: 3 / 4;
+    margin-top: var(--gh-space-7);
+    aspect-ratio: 4 / 5;
   }
 
   .vr-room-amenity-grid {
@@ -415,3 +415,206 @@
     bottom: 20px;
   }
 }
+
+
+/* GH.05B - Golden Private Room Experience */
+
+.vr-private-room .vr-room-hero {
+  min-height: max(680px, 88svh);
+  box-sizing: border-box;
+}
+
+.vr-private-room .vr-room-hero-copy {
+  width: 100%;
+  min-width: 0;
+  max-width: 1150px;
+  box-sizing: border-box;
+}
+
+.vr-private-room #private-room-title {
+  max-width: 24ch;
+  margin: var(--gh-space-4) auto var(--gh-space-5);
+  font-size: var(--gh-fluid-monumental);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.vr-private-room .vr-room-hero-shade {
+  background: linear-gradient(
+    180deg,
+    #101c2190 0%,
+    #101c2165 38.2%,
+    #101c2190 61.8%,
+    #101c21b0 100%
+  );
+}
+
+.vr-private-room .vr-room-primary {
+  gap: var(--gh-space-4);
+  min-height: 55px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--gh-space-3) var(--gh-space-5);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vr-private-room .vr-room-image-disclosure {
+  font-size: 12px;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.vr-private-room .vr-room-metrics > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vr-private-room .vr-room-metrics strong {
+  font-size: clamp(1.5rem, 3vw, 3.2rem);
+}
+
+.vr-private-room .vr-room-metrics span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vr-private-room .vr-room-back {
+  font-size: 14px;
+}
+
+.vr-private-room .vr-room-section-heading {
+  margin-bottom: var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-editorial-copy h2,
+.vr-private-room .vr-room-section-heading h2 {
+  margin-block: var(--gh-space-4);
+  line-height: var(--gh-line-heading);
+  text-wrap: balance;
+}
+
+.vr-private-room .vr-room-highlights {
+  gap: var(--gh-space-3) var(--gh-space-5);
+  margin-block: var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-highlights li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--vr-ink);
+}
+
+.vr-private-room .vr-room-photography-grid > img {
+  min-width: 0;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.vr-private-room .vr-room-photo-note {
+  margin-top: var(--gh-space-4);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.vr-private-room .vr-room-amenity-grid {
+  column-gap: var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-amenity-grid li {
+  gap: var(--gh-space-3);
+  padding-block: var(--gh-space-4);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.vr-private-room .vr-room-related-grid {
+  gap: var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-related-grid article {
+  padding: var(--gh-space-4) 0;
+  border: 0;
+  border-block: 1px solid var(--vr-line);
+  background: transparent;
+}
+
+.vr-private-room .vr-room-related-grid h3 {
+  font-size: var(--gh-fluid-subheading);
+  line-height: 1.25;
+}
+
+.vr-private-room .vr-room-related-grid a {
+  font-size: 13px;
+}
+
+.vr-private-room .vr-room-closing {
+  gap: var(--gh-space-5);
+  padding-block: var(--gh-section-space);
+}
+
+.vr-private-room :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+
+  .vr-private-room .vr-room-photography-grid img:first-child {
+    aspect-ratio: var(--gh-ratio-landscape);
+  }
+}
+
+@media (max-width: 767px) {
+
+  .vr-private-room .vr-room-hero {
+    min-height: max(660px, 90svh);
+  }
+
+  .vr-private-room #private-room-title {
+    font-size: clamp(1.9rem, 7.5vw, 3.8rem);
+    line-height: 1.18;
+  }
+
+  .vr-private-room .vr-room-hero-copy {
+    padding-top: 120px;
+    padding-bottom: 150px;
+  }
+
+  .vr-private-room .vr-room-image-disclosure {
+    font-size: 11px;
+    bottom: 20px;
+  }
+
+  .vr-private-room .vr-room-primary {
+    padding-inline: var(--gh-space-4);
+  }
+
+  .vr-private-room .vr-room-metrics strong {
+    font-size: clamp(1.25rem, 4.5vw, 2rem);
+  }
+
+  .vr-private-room .vr-room-metrics span {
+    font-size: 11px;
+  }
+
+  .vr-private-room .vr-room-highlights li,
+  .vr-private-room .vr-room-amenity-grid li {
+    font-size: 14px;
+  }
+
+  .vr-private-room .vr-room-photography-grid {
+    gap: var(--gh-space-4);
+  }
+
+  .vr-private-room .vr-room-related-grid {
+    gap: var(--gh-space-4);
+  }
+}
+
+/*
+ * Room identities, amenities, booking destinations
+ * and representative photography disclosures
+ * remain unchanged.
+ */
