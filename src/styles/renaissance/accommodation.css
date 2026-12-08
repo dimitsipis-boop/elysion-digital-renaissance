@@ -196,7 +196,7 @@
   gap: 0;
 
   max-width: 1700px;
-  margin: 65px auto 0;
+  margin: var(--gh-space-6) auto 0;
   border-top: 1px solid var(--vr-line);
 }
 
@@ -371,7 +371,7 @@ dialog.vr-room-gallery:not([open]) {
       minmax(0, 1.15fr)
       minmax(0, .85fr);
 
-    gap: clamp(45px, 7vw, 110px);
+    gap: var(--gh-content-gap);
   }
 
   #room-explorer .explorer-visual > img {
@@ -401,7 +401,7 @@ dialog.vr-room-gallery:not([open]) {
   }
 
   #room-explorer .explorer-layout {
-    gap: 26px;
+    gap: var(--gh-space-4);
   }
 
   #room-explorer .room-specifications {
@@ -414,7 +414,7 @@ dialog.vr-room-gallery:not([open]) {
   }
 
   #room-explorer .room-directory {
-    margin-top: 40px;
+    margin-top: var(--gh-space-5);
   }
 
   .vr-gallery-image-frame img {

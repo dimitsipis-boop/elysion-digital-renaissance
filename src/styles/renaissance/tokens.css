@@ -48,8 +48,7 @@
   --vr-gutter:
     clamp(20px, 5vw, 96px);
 
-  --vr-section-space:
-    clamp(64px, 10vw, 180px);
+  --vr-section-space: var(--gh-section-space);
 
   --vr-content-width: 1680px;
 
