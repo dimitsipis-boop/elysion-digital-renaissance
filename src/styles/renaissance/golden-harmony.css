@@ -1,0 +1,100 @@
+/*
+ * ELYSION - Golden Harmony
+ * Design Foundation
+ *
+ * Proportion serves usability.
+ * Usability never serves proportion.
+ */
+
+:root {
+
+  /* Mathematical foundation */
+
+  --gh-phi: 1.61803398875;
+  --gh-inverse: 0.61803398875;
+  --gh-complement: 0.38196601125;
+
+  /* Golden grid */
+
+  --gh-grid-primary: 1.61803398875fr;
+  --gh-grid-secondary: 1fr;
+
+  --gh-grid-major: 61.803398875%;
+  --gh-grid-minor: 38.196601125%;
+
+  /* Photography ratios */
+
+  --gh-ratio-landscape: 1.61803398875;
+  --gh-ratio-portrait: 0.61803398875;
+  --gh-ratio-square: 1;
+
+  /* Fibonacci spacing */
+
+  --gh-space-1: 5px;
+  --gh-space-2: 8px;
+  --gh-space-3: 13px;
+  --gh-space-4: 21px;
+  --gh-space-5: 34px;
+  --gh-space-6: 55px;
+  --gh-space-7: 89px;
+  --gh-space-8: 144px;
+  --gh-space-9: 233px;
+
+  /* Golden typography */
+
+  --gh-type-body: 1rem;
+  --gh-type-subheading: 1.618rem;
+  --gh-type-heading: 2.618rem;
+  --gh-type-display: 4.236rem;
+  --gh-type-monumental: 6.854rem;
+
+  /* Adaptive typography */
+
+  --gh-fluid-subheading:
+    clamp(1.25rem, 2vw, 1.618rem);
+
+  --gh-fluid-heading:
+    clamp(1.85rem, 3.4vw, 2.618rem);
+
+  --gh-fluid-display:
+    clamp(2.4rem, 5.5vw, 4.236rem);
+
+  --gh-fluid-monumental:
+    clamp(2.8rem, 7.5vw, 6.854rem);
+
+  /* Adaptive spacing */
+
+  --gh-gutter:
+    clamp(16px, 5vw, 89px);
+
+  --gh-content-gap:
+    clamp(21px, 4vw, 89px);
+
+  --gh-section-space:
+    clamp(55px, 9vw, 144px);
+
+  /* Readability and interaction */
+
+  --gh-reading-width: 65ch;
+  --gh-line-body: 1.618;
+  --gh-line-heading: 1.18;
+
+  --gh-touch-target: 48px;
+
+  /* Motion rhythm */
+
+  --gh-duration-fast: 130ms;
+  --gh-duration-normal: 210ms;
+  --gh-duration-slow: 340ms;
+  --gh-duration-reveal: 550ms;
+  --gh-duration-cinematic: 890ms;
+
+  --gh-easing:
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Existing Elysion color palette remains authoritative.
+ * These tokens are introduced without activating
+ * visual overrides on existing components.
+ */
