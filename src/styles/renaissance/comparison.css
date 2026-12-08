@@ -408,3 +408,293 @@ dialog.vr-room-comparison:not([open]) {
     background: var(--vr-aegean);
   }
 }
+
+
+/* GH.05C.2 - Golden Room Comparison */
+
+#room-explorer .vr-comparison-entry {
+  margin-top: var(--gh-space-5);
+}
+
+#room-explorer .vr-comparison-trigger {
+  gap: var(--gh-space-3);
+  min-height: 55px;
+  padding: var(--gh-space-3) var(--gh-space-4);
+  font-size: 14px;
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+
+dialog.vr-room-comparison {
+  background: var(--vr-ivory);
+  color: var(--vr-ink);
+  overscroll-behavior: contain;
+}
+
+.vr-room-comparison .vr-comparison-shell {
+  max-width: 1680px;
+  min-width: 0;
+  padding:
+    calc(var(--gh-space-5) + env(safe-area-inset-top))
+    var(--vr-gutter)
+    calc(var(--gh-space-6) + env(safe-area-inset-bottom));
+}
+
+.vr-room-comparison .vr-comparison-header {
+  gap: var(--gh-space-4);
+  padding-bottom: var(--gh-space-5);
+}
+
+.vr-room-comparison #vr-comparison-title {
+  max-width: 28ch;
+  margin-block: var(--gh-space-3);
+  font-size: var(--gh-fluid-display);
+  line-height: var(--gh-line-heading);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.vr-room-comparison .vr-comparison-header p {
+  line-height: 1.8;
+}
+
+.vr-room-comparison .vr-comparison-header button {
+  min-width: 48px;
+  min-height: 48px;
+  border-color: var(--vr-gold-text);
+}
+
+.vr-room-comparison .vr-comparison-selection {
+  gap: var(--gh-space-3);
+  margin-top: var(--gh-space-5);
+}
+
+.vr-room-comparison .vr-comparison-selection legend {
+  margin-bottom: var(--gh-space-4);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.vr-room-comparison .vr-comparison-option {
+  min-width: 0;
+  min-height: 64px;
+  gap: var(--gh-space-3);
+  padding: var(--gh-space-3);
+  font-size: 14px;
+  line-height: 1.65;
+  box-sizing: border-box;
+}
+
+.vr-room-comparison .vr-comparison-option > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.vr-room-comparison .vr-comparison-option small {
+  font-variant-numeric: tabular-nums;
+}
+
+.vr-room-comparison .vr-comparison-option:has(input:checked) {
+  background: var(--vr-linen);
+  border-color: var(--vr-gold-text);
+  box-shadow: inset 3px 0 var(--vr-gold-text);
+}
+
+.vr-room-comparison .vr-comparison-option:has(input:focus-visible) {
+  outline: 2px solid var(--vr-gold-text);
+  outline-offset: 3px;
+}
+
+.vr-room-comparison .vr-comparison-toolbar {
+  gap: var(--gh-space-3);
+  padding-block: var(--gh-space-4);
+  font-size: 13px;
+}
+
+.vr-room-comparison #vr-comparison-count {
+  color: var(--vr-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.vr-room-comparison #vr-comparison-status,
+.vr-room-comparison .vr-comparison-empty {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.vr-room-comparison .vr-comparison-empty {
+  padding-block: var(--gh-space-5);
+}
+
+.vr-room-comparison .vr-comparison-results {
+  gap: var(--gh-space-4);
+  padding-block: var(--gh-space-5);
+  align-items: stretch;
+}
+
+.vr-room-comparison .vr-comparison-card {
+  min-width: 0;
+  padding: var(--gh-space-4);
+  background: #fffdf8;
+  border: 1px solid var(--vr-line);
+  border-top: 2px solid var(--vr-champagne);
+  box-sizing: border-box;
+}
+
+.vr-room-comparison .vr-comparison-card h3 {
+  font-size: var(--gh-fluid-heading);
+  line-height: var(--gh-line-heading);
+  margin: 0 0 var(--gh-space-4);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.vr-room-comparison .vr-comparison-metric {
+  padding-block: var(--gh-space-4);
+}
+
+.vr-room-comparison .vr-comparison-metric dt {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--vr-muted);
+}
+
+.vr-room-comparison .vr-comparison-metric dd {
+  margin-top: var(--gh-space-2);
+  font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.vr-room-comparison .vr-comparison-metric dd.vr-comparison-text {
+  font-family: var(--vr-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.vr-room-comparison .vr-comparison-meter {
+  height: 5px;
+  margin-top: var(--gh-space-3);
+}
+
+.vr-room-comparison .vr-comparison-meter span {
+  background: var(--vr-gold-text);
+}
+
+.vr-room-comparison .vr-comparison-highlights {
+  padding-top: var(--gh-space-4);
+}
+
+.vr-room-comparison .vr-comparison-highlights h4 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vr-room-comparison .vr-comparison-highlights ul {
+  padding-inline-start: var(--gh-space-4);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.vr-room-comparison .vr-comparison-highlights li + li {
+  margin-top: var(--gh-space-2);
+}
+
+.vr-room-comparison .vr-comparison-footer {
+  gap: var(--gh-space-4);
+  padding-top: var(--gh-space-5);
+}
+
+.vr-room-comparison .vr-comparison-footer p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.vr-room-comparison .vr-comparison-book {
+  min-height: 55px;
+  max-width: 100%;
+  gap: var(--gh-space-4);
+  padding: var(--gh-space-3) var(--gh-space-4);
+  font-size: 14px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.vr-room-comparison :focus-visible {
+  outline: 2px solid var(--vr-gold-text);
+  outline-offset: 3px;
+}
+
+/* Equal visual weight for every selected room. */
+
+@media (min-width: 1000px) {
+
+  .vr-room-comparison .vr-comparison-results {
+    grid-template-columns: repeat(
+      var(--comparison-columns, 2),
+      minmax(0, 1fr)
+    );
+  }
+}
+
+@media (max-width: 999px) {
+
+  .vr-room-comparison .vr-comparison-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+
+  .vr-room-comparison .vr-comparison-header {
+    gap: var(--gh-space-3);
+  }
+
+  .vr-room-comparison #vr-comparison-title {
+    font-size: clamp(1.9rem, 7vw, 3rem);
+  }
+
+  .vr-room-comparison .vr-comparison-option {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: var(--gh-space-2);
+    font-size: 13px;
+    padding: var(--gh-space-3);
+  }
+
+  .vr-room-comparison .vr-comparison-card {
+    padding: var(--gh-space-4);
+  }
+
+  .vr-room-comparison .vr-comparison-results {
+    gap: var(--gh-space-5);
+  }
+
+  .vr-room-comparison .vr-comparison-book {
+    width: 100%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .vr-room-comparison .vr-comparison-option:not(
+    :has(input:disabled)
+  ):hover {
+    border-color: var(--vr-gold-text);
+  }
+
+  .vr-room-comparison .vr-comparison-header button:hover {
+    background: var(--vr-ink);
+    color: var(--vr-ivory);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .vr-room-comparison *,
+  .vr-room-comparison *::before,
+  .vr-room-comparison *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
