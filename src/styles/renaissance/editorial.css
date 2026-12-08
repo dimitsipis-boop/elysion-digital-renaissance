@@ -763,3 +763,49 @@ html body #collection-title {
     filter: none;
   }
 }
+
+
+/* GH.07E - Premium Micro Interactions */
+
+@keyframes gh-micro-hover {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  @media (hover: hover) and (pointer: fine) {
+
+    :is(
+      #open-navigation,
+      #open-room-comparison,
+      [data-room-filter],
+      [data-room-select]
+    ):not(:disabled):not([aria-disabled="true"]):hover {
+
+      animation:
+        gh-micro-hover
+        var(--gh-duration-fast)
+        var(--gh-easing)
+        both;
+    }
+  }
+
+  :is(
+    #open-navigation,
+    #open-room-comparison,
+    [data-room-filter],
+    [data-room-select]
+  ):not(:disabled):not([aria-disabled="true"]):active {
+
+    animation: none;
+    translate: 0 0;
+    scale: 0.97;
+  }
+}
+
+/* GH.07E.R2 - Hero Isolation */
