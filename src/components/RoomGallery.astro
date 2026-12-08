@@ -1,14 +1,16 @@
 ---
+import {
+  representativeRoomPhotos,
+  getRoomPhotographyIndex
+} from '../data/room-photography';
+
 import { resolveLocale } from '../i18n';
 
 const locale = resolveLocale(Astro.url.pathname);
 const isGreek = locale === 'el';
 
-const photos = [
-  '/images/room.webp',
-  '/images/room-detail.webp',
-  '/media/rooms/bedroom-red-headboard.webp'
-];
+const photos = representativeRoomPhotos;
+const photographyIndex = getRoomPhotographyIndex();
 
 const labels = {
   open: isGreek
@@ -64,6 +66,8 @@ const labels = {
   class="vr-room-gallery"
   aria-labelledby="vr-gallery-title"
   data-photos={JSON.stringify(photos)}
+  data-room-photography={JSON.stringify(photographyIndex)}
+
 >
   <div class="vr-gallery-shell">
 
@@ -124,9 +128,21 @@ const labels = {
     );
 
   if (dialog && trigger) {
-    const photos = JSON.parse(
+    const representativePhotos = JSON.parse(
       dialog.dataset.photos ?? '[]'
     ) as string[];
+
+    const photographyIndex = JSON.parse(
+      dialog.dataset.roomPhotography ?? '{}'
+    ) as Record<
+      string,
+      {
+        verified: boolean;
+        photos: string[];
+      }
+    >;
+
+    let photos = representativePhotos;
 
     const image =
       dialog.querySelector<HTMLImageElement>(
@@ -160,6 +176,18 @@ const labels = {
 
     trigger.addEventListener('click', () => {
       if (dialog.open) return;
+
+      const activeRoom =
+        document.querySelector<HTMLElement>(
+          '#room-panels [data-room-id]:not([hidden])'
+        );
+
+      const activeRoomId =
+        activeRoom?.dataset.roomId ?? '';
+
+      photos =
+        photographyIndex[activeRoomId]?.photos
+        ?? representativePhotos;
 
       displayPhoto(0);
       dialog.showModal();

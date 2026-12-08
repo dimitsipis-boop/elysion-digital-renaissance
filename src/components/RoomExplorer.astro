@@ -1,4 +1,9 @@
 ---
+import {
+  representativeRoomPhotos,
+  getRoomPhotographyIndex
+} from '../data/room-photography';
+
 import { localizedBookingUrl } from '../i18n/booking';
 
 import { sharedAmenities } from '../data/rooms';
@@ -66,10 +71,16 @@ import RoomComparison from './RoomComparison.astro';
 
   <div class="explorer-layout">
 
-    <div class="explorer-visual">
+    <div
+      class="explorer-visual"
+      data-photography-index={
+        JSON.stringify(getRoomPhotographyIndex())
+      }
+    >
       <RoomGallery />
       <img
-        src="/images/room.webp"
+        src={representativeRoomPhotos[0]}
+        data-room-cover
         alt={isGreek ? 'Γενική άποψη δωματίου του Elysion' : 'General view of Elysion accommodation'}
         loading="lazy"
         decoding="async"
@@ -753,3 +764,71 @@ import RoomComparison from './RoomComparison.astro';
     color: var(--vr-gold-text);
   }
 </style>
+
+<script>
+  const visual = document.querySelector<HTMLElement>(
+    '#room-explorer .explorer-visual'
+  );
+
+  const panels = document.querySelector<HTMLElement>(
+    '#room-panels'
+  );
+
+  const cover = visual?.querySelector<HTMLImageElement>(
+    '[data-room-cover]'
+  );
+
+  if (visual && panels && cover) {
+    const photographyIndex = JSON.parse(
+      visual.dataset.photographyIndex ?? '{}'
+    ) as Record<
+      string,
+      {
+        verified: boolean;
+        photos: string[];
+      }
+    >;
+
+    const synchronizePhotography = () => {
+      const currentRoom =
+        panels.querySelector<HTMLElement>(
+          '[data-room-id]:not([hidden])'
+        );
+
+      if (!currentRoom) return;
+
+      const roomId =
+        currentRoom.dataset.roomId ?? '';
+
+      const photography =
+        photographyIndex[roomId];
+
+      if (!photography?.photos.length) return;
+
+      if (
+        cover.getAttribute('src')
+        !== photography.photos[0]
+      ) {
+        cover.src = photography.photos[0];
+      }
+
+      visual.dataset.photographyStatus =
+        photography.verified
+          ? 'verified'
+          : 'representative';
+    };
+
+    const photographyObserver =
+      new MutationObserver(
+        synchronizePhotography
+      );
+
+    photographyObserver.observe(panels, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['hidden']
+    });
+
+    synchronizePhotography();
+  }
+</script>

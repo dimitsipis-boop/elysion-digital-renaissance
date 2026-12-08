@@ -1,4 +1,8 @@
 ---
+import {
+  getRoomPhotography
+} from '../data/room-photography';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 
@@ -97,6 +101,8 @@ const roomUrl = (id: string) =>
 
 const description =
   `${room.name} — ${room.area} m² — Elysion Hotel, Lesvos.`;
+
+const photography = getRoomPhotography(roomId);
 ---
 
 <BaseLayout
@@ -105,7 +111,13 @@ const description =
 >
   <Header />
 
-  <main class="vr-private-room" data-room-page={room.id}>
+  <main class="vr-private-room" data-room-page={room.id}
+    data-photography-status={
+      photography.verified
+        ? 'verified'
+        : 'representative'
+    }
+>
 
     <section
       class="vr-room-hero"
@@ -113,7 +125,7 @@ const description =
     >
 
       <img
-        src="/images/room.webp"
+        src={photography.photos[0]}
         alt={isGreek
           ? 'Ενδεικτική φωτογραφία διαμονής Elysion'
           : 'Representative Elysion accommodation'}
@@ -207,7 +219,7 @@ const description =
       <div class="vr-room-photography-grid">
 
         <img
-          src="/media/rooms/bedroom-red-headboard.webp"
+          src={photography.photos[2]}
           alt={isGreek
             ? 'Ενδεικτικό δωμάτιο'
             : 'Representative guest room'}
@@ -216,7 +228,7 @@ const description =
         />
 
         <img
-          src="/images/room-detail.webp"
+          src={photography.photos[1]}
           alt={isGreek
             ? 'Λεπτομέρεια χώρου διαμονής'
             : 'Accommodation detail'}
