@@ -232,6 +232,14 @@ const slides = [
     }
 
     function synchronizeTimer() {
+      hero?.classList.toggle(
+        'is-motion-paused',
+        paused ||
+        pending ||
+        preference.matches ||
+        document.hidden ||
+        !visible
+      );
       stopTimer();
 
       if (
@@ -322,6 +330,7 @@ const slides = [
 
     pauseButton?.addEventListener('click', () => {
       paused = !paused;
+      hero.classList.toggle('is-motion-paused', paused);
 
       pauseButton.setAttribute(
         'aria-pressed',
@@ -693,4 +702,59 @@ const slides = [
       transition: none;
     }
   }
+
+
+  /* GH.07C - Cinematic Entrance */
+
+  @keyframes gh-cinematic-photography {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.03);
+    }
+  }
+
+  @keyframes gh-editorial-entrance {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .vr-hero-slide.is-active img {
+      animation:
+        gh-cinematic-photography
+        8000ms
+        linear
+        both;
+    }
+
+    .vr-hero.is-motion-paused
+    .vr-hero-slide.is-active img {
+      animation-play-state: paused;
+    }
+
+    .vr-hero-content h1 {
+      animation:
+        gh-editorial-entrance
+        var(--gh-duration-cinematic)
+        var(--gh-easing)
+        both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .vr-hero-slide img,
+    .vr-hero-content h1 {
+      animation: none;
+      transform: none;
+    }
+  }
+
 </style>
