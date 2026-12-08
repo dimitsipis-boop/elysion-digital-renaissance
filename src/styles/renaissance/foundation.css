@@ -1,4 +1,6 @@
 @import './tokens.css';
+@import './golden-harmony.css';
+@import './golden-typography.css';
 
 html {
   -webkit-text-size-adjust: 100%;

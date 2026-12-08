@@ -1,0 +1,109 @@
+/*
+ * ELYSION - Golden Harmony
+ * GH.02B - Golden Typography
+ *
+ * Fluid proportion, editorial character
+ * and bilingual readability.
+ */
+
+body {
+  font-size: var(--gh-type-body);
+  line-height: var(--gh-line-body);
+}
+
+/* Editorial display hierarchy */
+
+.vr-display,
+#hero-title {
+  font-family: var(--vr-display);
+  font-size: var(--gh-fluid-monumental);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Individual accommodation titles */
+
+#private-room-title {
+  font-family: var(--vr-display);
+  font-size: var(--gh-fluid-display);
+  font-weight: 400;
+  line-height: var(--gh-line-heading);
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Room collection titles */
+
+#room-explorer .room-panel h3,
+#room-explorer [data-room-id] h3 {
+  font-family: var(--vr-display);
+  font-size: var(--gh-fluid-heading);
+  font-weight: 400;
+  line-height: var(--gh-line-heading);
+  letter-spacing: -.02em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Editorial section hierarchy */
+
+.vr-editorial-introduction h2,
+.vr-editorial-stories h2,
+#room-explorer-title,
+#collection-title {
+  font-family: var(--vr-display);
+  font-size: var(--gh-fluid-display);
+  font-weight: 400;
+  line-height: var(--gh-line-heading);
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* Comfortable editorial reading */
+
+.vr-editorial-copy {
+  max-width: var(--gh-reading-width);
+  line-height: 1.8;
+}
+
+/* Secondary visual hierarchy */
+
+.vr-eyebrow {
+  line-height: 1.6;
+  letter-spacing: .16em;
+}
+
+/* Compact viewport adaptation */
+
+@media (max-width: 430px) {
+
+  #hero-title {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+    line-height: 1.12;
+  }
+
+  #private-room-title,
+  .vr-editorial-introduction h2,
+  .vr-editorial-stories h2,
+  #room-explorer-title,
+  #collection-title {
+    font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+    line-height: 1.2;
+  }
+
+  #room-explorer .room-panel h3,
+  #room-explorer [data-room-id] h3 {
+    font-size: clamp(1.75rem, 6.5vw, 2.3rem);
+  }
+}
+
+/*
+ * Reservations, navigation controls, labels
+ * and interactive touch targets retain
+ * their existing component-specific sizing.
+ */
