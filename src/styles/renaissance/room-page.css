@@ -618,3 +618,127 @@
  * and representative photography disclosures
  * remain unchanged.
  */
+
+
+/* GH.06B - Golden Space Optimization */
+
+.vr-private-room {
+  --gh-room-section-space: clamp(55px, 5vw, 89px);
+}
+
+.vr-private-room .vr-room-introduction,
+.vr-private-room .vr-room-photography,
+.vr-private-room .vr-room-comforts,
+.vr-private-room .vr-room-related {
+  padding-block: var(--gh-room-section-space);
+}
+
+.vr-private-room .vr-room-introduction {
+  padding-bottom: var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-photography {
+  padding-top: var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-metrics {
+  margin-block:
+    var(--gh-space-4)
+    var(--gh-space-5);
+}
+
+.vr-private-room .vr-room-section-heading {
+  margin-bottom: var(--gh-space-4);
+}
+
+.vr-private-room .vr-room-editorial-copy h2,
+.vr-private-room .vr-room-section-heading h2 {
+  margin-block: var(--gh-space-3);
+}
+
+.vr-private-room .vr-room-highlights {
+  margin-block: var(--gh-space-4) 0;
+  gap: var(--gh-space-2) var(--gh-space-4);
+}
+
+.vr-private-room .vr-room-highlights li {
+  padding-block: var(--gh-space-2);
+}
+
+.vr-private-room .vr-room-photo-note {
+  margin-bottom: 0;
+}
+
+.vr-private-room .vr-room-amenity-grid {
+  margin-bottom: 0;
+}
+
+.vr-private-room .vr-room-related-grid article {
+  padding-block: var(--gh-space-3);
+}
+
+.vr-private-room .vr-room-related-grid a {
+  margin-top: var(--gh-space-3);
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+
+  .vr-private-room {
+    --gh-room-section-space: var(--gh-space-6);
+  }
+
+  .vr-private-room .vr-room-amenity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vr-private-room .vr-room-amenity-grid li {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .vr-private-room {
+    --gh-room-section-space: var(--gh-space-5);
+  }
+
+  .vr-private-room .vr-room-introduction {
+    padding-bottom: var(--gh-space-4);
+  }
+
+  .vr-private-room .vr-room-photography {
+    padding-top: var(--gh-space-4);
+  }
+
+  .vr-private-room .vr-room-metrics {
+    margin-block:
+      var(--gh-space-3)
+      var(--gh-space-4);
+  }
+
+  .vr-private-room .vr-room-metrics > div {
+    padding-block: var(--gh-space-4);
+  }
+
+  .vr-private-room .vr-room-highlights {
+    margin-top: var(--gh-space-3);
+  }
+
+  .vr-private-room .vr-room-related-grid {
+    gap: var(--gh-space-3);
+  }
+
+  .vr-private-room .vr-room-amenity-grid li {
+    padding-block: var(--gh-space-3);
+  }
+
+  .vr-private-room .vr-room-closing {
+    padding-block: var(--gh-space-6);
+  }
+}
+
+/*
+ * Preserve cinematic hero, room identity, photography
+ * disclosures, reservation links and touch targets.
+ */
