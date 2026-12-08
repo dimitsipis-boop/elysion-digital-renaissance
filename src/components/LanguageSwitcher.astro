@@ -29,7 +29,12 @@ const availableLocales = locales.filter(
   >
     {availableLocales.map((locale) => (
       <a
-        href={languageConfig[locale].path}
+        href={
+          languageConfig[locale].path
+          + Astro.url.pathname
+              .replace(/^\/el(?=\/|$)/, '')
+              .replace(/^\/+/, '')
+        }
         lang={locale}
         hreflang={locale}
         aria-current={

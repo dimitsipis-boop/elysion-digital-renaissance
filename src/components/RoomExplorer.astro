@@ -128,6 +128,20 @@ import RoomComparison from './RoomComparison.astro';
               ))}
             </ul>
 
+            
+            <a
+              class="vr-room-details-link"
+              href={
+                (isGreek ? '/el/' : '/')
+                + `rooms/${room.id}/`
+              }
+            >
+              {isGreek
+                ? 'Ανακαλύψτε το δωμάτιο'
+                : 'Discover this room'}
+              <span aria-hidden="true">↗</span>
+            </a>
+
             <details class="room-amenities">
               <summary>{t.accommodation.amenities}</summary>
 
@@ -719,3 +733,23 @@ import RoomComparison from './RoomComparison.astro';
     );
   }
 </script>
+
+<style>
+  .vr-room-details-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 48px;
+    padding-block: 12px;
+    margin-block: 16px;
+    color: var(--vr-ink);
+    border-bottom: 1px solid var(--vr-gold-text);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .vr-room-details-link span {
+    color: var(--vr-gold-text);
+  }
+</style>

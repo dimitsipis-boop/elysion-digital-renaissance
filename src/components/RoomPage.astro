@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+
+import {
+  resolveLocale,
+  getTranslations,
+  localePath
+} from '../i18n';
+
+import {
+  localizeRooms,
+  localizeAmenity
+} from '../i18n/rooms';
+
+import { sharedAmenities } from '../data/rooms';
+import { localizedBookingUrl } from '../i18n/booking';
+
+import '../styles/luxury.css';
+import '../styles/cinematic.css';
+import '../styles/brand.css';
+import '../styles/signature.css';
+import '../styles/navigation.css';
+import '../styles/multilingual.css';
+import '../styles/renaissance/editorial.css';
+import '../styles/renaissance/room-page.css';
+
+interface Props {
+  roomId: string;
+}
+
+const { roomId } = Astro.props;
+
+const locale = resolveLocale(Astro.url.pathname);
+const isGreek = locale === 'el';
+const t = getTranslations(locale);
+
+const rooms = localizeRooms(locale);
+const room = rooms.find((item) => item.id === roomId);
+
+if (!room) {
+  throw new Error(`Unknown room: ${roomId}`);
+}
+
+const related = rooms
+  .filter((item) => item.id !== room.id)
+  .sort((a, b) => {
+    return Math.abs(a.area - room.area)
+      - Math.abs(b.area - room.area);
+  })
+  .slice(0, 3);
+
+const labels = {
+  back: isGreek
+    ? 'Όλες οι επιλογές διαμονής'
+    : 'All accommodation',
+
+  collection: isGreek
+    ? 'Η ΙΔΙΩΤΙΚΗ ΣΥΛΛΟΓΗ'
+    : 'THE PRIVATE COLLECTION',
+
+  introduction: isGreek
+    ? 'Η δική σας εμπειρία διαμονής.'
+    : 'Your own Elysion experience.',
+
+  comforts: isGreek
+    ? 'Η άνεση στις λεπτομέρειες.'
+    : 'Comfort in every detail.',
+
+  highlights: isGreek
+    ? 'Χαρακτηριστικά δωματίου'
+    : 'Room highlights',
+
+  gallery: isGreek
+    ? 'Μια ματιά στους χώρους μας.'
+    : 'A glimpse of our accommodation.',
+
+  note: isGreek
+    ? 'Ενδεικτικές φωτογραφίες των χώρων διαμονής. Δεν απεικονίζουν απαραίτητα τη συγκεκριμένη κατηγορία.'
+    : 'Representative accommodation photographs. They may not depict this specific room category.',
+
+  related: isGreek
+    ? 'Ανακαλύψτε περισσότερα.'
+    : 'Discover more.',
+
+  details: isGreek
+    ? 'Προβολή δωματίου'
+    : 'Explore accommodation',
+
+  reserve: isGreek
+    ? 'Η επόμενη εμπειρία σας.'
+    : 'Your next experience.'
+};
+
+const roomUrl = (id: string) =>
+  localePath(locale, `rooms/${id}/`);
+
+const description =
+  `${room.name} — ${room.area} m² — Elysion Hotel, Lesvos.`;
+---
+
+<BaseLayout
+  title={`${room.name} | Elysion Hotel`}
+  description={description}
+>
+  <Header />
+
+  <main class="vr-private-room" data-room-page={room.id}>
+
+    <section
+      class="vr-room-hero"
+      aria-labelledby="private-room-title"
+    >
+
+      <img
+        src="/images/room.webp"
+        alt={isGreek
+          ? 'Ενδεικτική φωτογραφία διαμονής Elysion'
+          : 'Representative Elysion accommodation'}
+        fetchpriority="high"
+      />
+
+      <div class="vr-room-hero-shade"></div>
+
+      <div class="vr-room-hero-copy">
+
+        <p class="vr-eyebrow">{labels.collection}</p>
+
+        <h1 id="private-room-title">{room.name}</h1>
+
+        <a
+          href={localizedBookingUrl(locale)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="vr-room-primary"
+        >
+          {t.booking.availability}
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+      <p class="vr-room-image-disclosure">
+        {labels.note}
+      </p>
+
+    </section>
+
+    <section class="vr-room-introduction">
+
+      <a
+        class="vr-room-back"
+        href={localePath(locale, '#room-explorer')}
+      >
+        <span aria-hidden="true">←</span>
+        {labels.back}
+      </a>
+
+      <div class="vr-room-metrics">
+
+        <div>
+          <strong>{room.area} m²</strong>
+          <span>{t.accommodation.space}</span>
+        </div>
+
+        <div>
+          <strong>{room.guests}</strong>
+          <span>{t.accommodation.guests}</span>
+        </div>
+
+        <div>
+          <strong>{isGreek ? 'Αιγαίο' : 'Aegean'}</strong>
+          <span>{t.accommodation.seaView}</span>
+        </div>
+
+      </div>
+
+      <div class="vr-room-editorial-copy">
+
+        <p class="vr-eyebrow">01 / ELYSION</p>
+
+        <h2>{labels.introduction}</h2>
+
+        <ul class="vr-room-highlights">
+          {room.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+
+      </div>
+
+    </section>
+
+    <section
+      class="vr-room-photography"
+      aria-labelledby="room-photography-title"
+    >
+
+      <div class="vr-room-section-heading">
+        <p class="vr-eyebrow">02 / ELYSION</p>
+
+        <h2 id="room-photography-title">
+          {labels.gallery}
+        </h2>
+      </div>
+
+      <div class="vr-room-photography-grid">
+
+        <img
+          src="/media/rooms/bedroom-red-headboard.webp"
+          alt={isGreek
+            ? 'Ενδεικτικό δωμάτιο'
+            : 'Representative guest room'}
+          loading="lazy"
+          decoding="async"
+        />
+
+        <img
+          src="/images/room-detail.webp"
+          alt={isGreek
+            ? 'Λεπτομέρεια χώρου διαμονής'
+            : 'Accommodation detail'}
+          loading="lazy"
+          decoding="async"
+        />
+
+      </div>
+
+      <p class="vr-room-photo-note">{labels.note}</p>
+
+    </section>
+
+    <section
+      class="vr-room-comforts"
+      aria-labelledby="room-comforts-title"
+    >
+
+      <div class="vr-room-section-heading">
+        <p class="vr-eyebrow">03 / ELYSION</p>
+
+        <h2 id="room-comforts-title">
+          {labels.comforts}
+        </h2>
+      </div>
+
+      <h3>{t.accommodation.amenities}</h3>
+
+      <ul class="vr-room-amenity-grid">
+
+        {sharedAmenities.map((amenity) => (
+          <li>
+            <span aria-hidden="true">—</span>
+            {localizeAmenity(amenity, locale)}
+          </li>
+        ))}
+
+      </ul>
+
+    </section>
+
+    <section class="vr-room-related">
+
+      <div class="vr-room-section-heading">
+        <p class="vr-eyebrow">04 / ELYSION</p>
+        <h2>{labels.related}</h2>
+      </div>
+
+      <div class="vr-room-related-grid">
+
+        {related.map((item) => (
+          <article>
+            <p class="vr-eyebrow">
+              {item.area} m²
+            </p>
+
+            <h3>{item.name}</h3>
+
+            <p>
+              {t.accommodation.guests}: {item.guests}
+            </p>
+
+            <a href={roomUrl(item.id)}>
+              {labels.details}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+
+      </div>
+
+    </section>
+
+    <section class="vr-room-closing">
+
+      <img
+        src="/brand/logo-white.png"
+        alt="Elysion Hotel"
+        loading="lazy"
+      />
+
+      <h2>{labels.reserve}</h2>
+
+      <a
+        href={localizedBookingUrl(locale)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="vr-room-primary"
+      >
+        {t.booking.availability}
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        class="vr-room-closing-back"
+        href={localePath(locale, '#stay')}
+      >
+        {labels.back}
+      </a>
+
+    </section>
+
+  </main>
+
+</BaseLayout>

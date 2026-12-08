@@ -18,28 +18,28 @@ const destinations = [
   {
     number: '01',
     title: t.navigation.hotel,
-    href: '#welcome',
+    href: localePath(locale, '#welcome'),
     image: '/images/hero.webp',
     caption: (isGreek ? 'Μια πρόσκληση στο Αιγαίο' : 'An invitation to the Aegean')
   },
   {
     number: '02',
     title: t.navigation.accommodation,
-    href: '#stay',
+    href: localePath(locale, '#stay'),
     image: '/images/room.webp',
     caption: (isGreek ? 'Η τέχνη της διαμονής' : 'The art of staying')
   },
   {
     number: '03',
     title: t.navigation.gastronomy,
-    href: '#dining',
+    href: localePath(locale, '#dining'),
     image: '/images/dining.webp',
     caption: (isGreek ? 'Αυθεντικές γεύσεις' : 'Rooted in flavour')
   },
   {
     number: '04',
     title: t.navigation.destination,
-    href: '#discover',
+    href: localePath(locale, '#discover'),
     image: '/images/lesvos.webp',
     caption: (isGreek ? 'Ένα νησί με ψυχή' : 'An island with a soul')
   }
@@ -99,7 +99,9 @@ const destinations = [
 
 <div class="vr-mobile-booking" id="vr-mobile-booking">
   <a
-    href="#reservation-form"
+    href={
+      localePath(locale, '#reservation-form')
+    }
     class="vr-mobile-reserve"
   >
     <svg

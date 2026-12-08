@@ -1,0 +1,15 @@
+---
+import RoomPage from '../../../components/RoomPage.astro';
+import { rooms } from '../../../data/rooms';
+
+export function getStaticPaths() {
+  return rooms.map((room) => ({
+    params: { room: room.id },
+    props: { roomId: room.id }
+  }));
+}
+
+const { roomId } = Astro.props;
+---
+
+<RoomPage roomId={roomId} />
