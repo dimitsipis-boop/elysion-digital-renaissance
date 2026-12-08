@@ -92,7 +92,7 @@ const isGreek = locale === 'el';
 
 <style>
   .signature-collection {
-    padding: clamp(70px, 8vw, 140px) 8%;
+    padding: var(--vr-section-space) var(--vr-gutter);
     background: #eae5da;
   }
 
@@ -122,9 +122,9 @@ const isGreek = locale === 'el';
 
   .collection-grid {
     display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    column-gap: clamp(30px, 7vw, 120px);
-    row-gap: 65px;
+    grid-template-columns: minmax(0, var(--gh-grid-primary)) minmax(0, var(--gh-grid-secondary));
+    column-gap: var(--gh-content-gap);
+    row-gap: var(--gh-space-6);
     max-width: 1500px;
     margin: auto;
   }
@@ -135,7 +135,7 @@ const isGreek = locale === 'el';
   }
 
   .collection-welcome {
-    padding-top: 85px;
+    padding-top: var(--gh-space-7);
   }
 
   .collection-garden {
@@ -144,7 +144,7 @@ const isGreek = locale === 'el';
   }
 
   .collection-breakfast {
-    padding-top: 40px;
+    padding-top: var(--gh-space-5);
   }
 
   .collection-image {
@@ -154,11 +154,11 @@ const isGreek = locale === 'el';
   }
 
   .collection-pool .collection-image {
-    aspect-ratio: 5 / 4;
+    aspect-ratio: var(--gh-ratio-landscape);
   }
 
   .collection-welcome .collection-image {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--gh-ratio-portrait);
   }
 
   .collection-image img {
