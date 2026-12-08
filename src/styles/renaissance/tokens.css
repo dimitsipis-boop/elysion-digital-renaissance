@@ -1,0 +1,69 @@
+:root {
+  /* Signature palette */
+
+  --vr-ivory: #f8f6f0;
+  --vr-linen: #e5ded0;
+  --vr-champagne: #b79d72;
+  --vr-gold-text: #806b48;
+  --vr-aegean: #20343b;
+  --vr-ink: #101c21;
+  --vr-white: #ffffff;
+  --vr-muted: #626963;
+
+  --vr-line: rgba(32, 52, 59, .15);
+  --vr-line-light: rgba(255, 255, 255, .22);
+
+  /* Typography */
+
+  --vr-display:
+    'GFS Didot', Georgia, serif;
+
+  --vr-body:
+    'Manrope Variable', Arial, sans-serif;
+
+  --vr-text-xs: .75rem;
+  --vr-text-sm: .875rem;
+  --vr-text-base: 1rem;
+
+  --vr-title-sm:
+    clamp(1.7rem, 3vw, 2.8rem);
+
+  --vr-title-md:
+    clamp(2.4rem, 5vw, 4.8rem);
+
+  --vr-title-lg:
+    clamp(3rem, 7.5vw, 8rem);
+
+  /* Mobile-first spacing */
+
+  --vr-space-1: 4px;
+  --vr-space-2: 8px;
+  --vr-space-3: 12px;
+  --vr-space-4: 16px;
+  --vr-space-5: 24px;
+  --vr-space-6: 32px;
+  --vr-space-7: 48px;
+  --vr-space-8: 64px;
+
+  --vr-gutter:
+    clamp(20px, 5vw, 96px);
+
+  --vr-section-space:
+    clamp(64px, 10vw, 180px);
+
+  --vr-content-width: 1680px;
+
+  /* Interaction */
+
+  --vr-touch-target: 48px;
+
+  --vr-ease:
+    cubic-bezier(.22, 1, .36, 1);
+
+  --vr-motion-fast: 180ms;
+  --vr-motion-normal: 350ms;
+  --vr-motion-slow: 900ms;
+
+  --vr-header-layer: 100;
+  --vr-mobile-booking-layer: 90;
+}

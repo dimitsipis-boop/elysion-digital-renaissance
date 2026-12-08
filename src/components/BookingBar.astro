@@ -22,7 +22,7 @@ import ReservationCalendar from './ReservationCalendar.astro';
     class="reservation-form"
     action={hotel.bookingUrl}
     method="post"
-  >
+   target="_blank">
     <input type="hidden" name="rooms" value="1" />
 
     <input type="hidden" name="lang" value={bookingLocale} />
@@ -71,7 +71,7 @@ import ReservationCalendar from './ReservationCalendar.astro';
 
   <div class="reservation-note">
     <span>{t.booking.secure}</span>
-    <a href={hotel.bookingUrl + '?lang=' + bookingLocale}>{t.booking.engine} ↗</a>
+    <a href={hotel.bookingUrl + '?lang=' + bookingLocale} target="_blank" rel="noopener noreferrer">{t.booking.engine} ↗</a>
   </div>
 </section>
 

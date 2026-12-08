@@ -16,7 +16,7 @@ import Hero from '../components/Hero.astro';
 import BookingBar from '../components/BookingBar.astro';
 import RoomExplorer from '../components/RoomExplorer.astro';
 import SignatureCollection from '../components/SignatureCollection.astro';
-import { hotel } from '../config/hotel';
+
 import '../styles/luxury.css';
 import '../styles/cinematic.css';
 import '../styles/brand.css';
@@ -24,38 +24,9 @@ import '../styles/signature.css';
 import '../styles/navigation.css';
 import '../styles/multilingual.css';
 
-const stories = [
-  {
-    id: 'stay',
-    number: '01',
-    category: (isGreek ? "ΔΩΜΑΤΙΑ & ΣΟΥΙΤΕΣ" : "ROOMS & SUITES"),
-    title: (isGreek ? "Η πολυτέλεια της χαλάρωσης." : "The luxury of slowing down."),
-    description: (isGreek ? "Ευρύχωροι χώροι, ιδιωτικά μπαλκόνια και η διαχρονική ομορφιά του Αιγαίου." : "Spacious interiors, private balconies and the timeless presence of the Aegean."),
-    image: 'room',
-    action: (isGreek ? "Ανακαλύψτε τη διαμονή" : "Explore accommodation"),
-    url: '#room-explorer'
-  },
-  {
-    id: 'dining',
-    number: '02',
-    category: (isGreek ? "ΓΑΣΤΡΟΝΟΜΙΑ" : "GASTRONOMY"),
-    title: (isGreek ? "Γεύσεις με ταυτότητα." : "Rooted in flavour."),
-    description: (isGreek ? "Μεσογειακή κουζίνα, τοπικά υλικά και η χαρά της αυθεντικής γεύσης." : "Mediterranean cuisine, local ingredients and the pleasure of sharing something authentic."),
-    image: 'dining',
-    action: (isGreek ? "Ανακαλύψτε τη γαστρονομία μας" : "Discover our gastronomy"),
-    url: 'https://www.elysion.gr/'
-  },
-  {
-    id: 'discover',
-    number: '03',
-    category: (isGreek ? "ΠΡΟΟΡΙΣΜΟΣ" : "DESTINATION"),
-    title: (isGreek ? "Ένα νησί με ψυχή." : "An island with a soul."),
-    description: (isGreek ? "Ανακαλύψτε τα τοπία, τις παραδόσεις και τη γαλήνια ομορφιά της Λέσβου." : "Discover the landscapes, traditions and quiet beauty of Lesvos."),
-    image: 'lesvos',
-    action: (isGreek ? "Ανακαλύψτε τη Λέσβο" : "Discover Lesvos"),
-    url: 'https://www.elysion.gr/'
-  }
-];
+
+
+import '../styles/renaissance/editorial.css';
 ---
 
 <BaseLayout
@@ -70,36 +41,52 @@ const stories = [
     <Hero />
     <BookingBar />
 
-    <section id="welcome" class="editorial-welcome">
-      <div class="welcome-side">
-        <span>{isGreek ? "01 / Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ" : "01 / THE PHILOSOPHY"}</span>
-        <div class="gold-line"></div>
-        <span>NEAPOLI<br />MYTILENE<br />LESVOS</span>
-      </div>
+    
+<section
+  class="vr-editorial-introduction"
+  id="welcome"
+  aria-labelledby="vr-philosophy-title"
+>
+  <div class="vr-introduction-copy">
+    <p class="vr-eyebrow">
+      {isGreek ? '01 / Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ' : '01 / OUR PHILOSOPHY'}
+    </p>
 
-      <div class="welcome-main">
-        <p class="luxury-eyebrow">{t.welcome.eyebrow}</p>
+    <h2 id="vr-philosophy-title">
+      {isGreek ? 'Η πολυτέλεια είναι συναίσθημα.' : 'Luxury is a feeling.'}
+      <em>
+        {isGreek ? 'Όχι ένας ορισμός.' : 'Not a definition.'}
+      </em>
+    </h2>
 
-        <h2>
-          {t.welcome.title}<br />
-          <em>{t.welcome.accent}</em>
-        </h2>
+    <p class="vr-editorial-copy">
+      {isGreek
+        ? 'Στη Λέσβο, η ομορφιά βρίσκεται στην απλότητα. Στο φως του Αιγαίου, στις μικρές λεπτομέρειες και στην αυθεντική φιλοξενία.'
+        : 'On Lesvos, beauty is found in simplicity. In the Aegean light, the smallest details and the warmth of authentic hospitality.'}
+    </p>
+  </div>
 
-        <p class="welcome-copy">
-          {t.welcome.description}
-        </p>
+  <figure class="vr-introduction-image">
+    <img
+      src="/media/lifestyle/lobby.webp"
+      alt={isGreek ? 'Χώρος υποδοχής Elysion' : 'Elysion hotel lobby'}
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
 
-        <a class="text-link" href={localizedBookingUrl(locale)}>
-          {t.welcome.action} <span>↗</span>
-        </a>
-      </div>
+  <figure class="vr-introduction-detail">
+    <img
+      src="/media/exterior/garden-flowers.webp"
+      alt={isGreek ? 'Λουλούδια στον κήπο του Elysion' : 'Flowers in the Elysion garden'}
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+</section>
 
-      <div class="welcome-mark" aria-hidden="true">
-        E
-      </div>
-    </section>
 
-    <section class="hotel-facts" aria-label="Hotel highlights">
+    <section class="hotel-facts" aria-label={isGreek ? 'Χαρακτηριστικά ξενοδοχείου' : 'Hotel highlights'}>
       <div>
         <strong>35</strong>
         <span>{t.navigation.accommodation}</span>
@@ -121,38 +108,133 @@ const stories = [
       </div>
     </section>
 
-    <section class="editorial-stories">
-      {stories.map((story, index) => (
-        <article
-          id={story.id}
-          class:list={[
-            'editorial-story',
-            { reverse: index % 2 !== 0 }
-          ]}
-        >
-          <div class:list={['story-visual', story.image]}>
-            <span class="story-index">{story.number}</span>
-            
-          </div>
+    
+<section class="vr-editorial-stories">
 
-          <div class="story-copy">
-            <p class="luxury-eyebrow">
-              {story.number} / {story.category}
-            </p>
+  <article class="vr-story vr-story-stay" id="stay">
 
-            <h2>{story.title}</h2>
+    <figure class="vr-story-main-image">
+      <img
+        src="/media/rooms/bedroom-red-headboard.webp"
+        alt={isGreek ? 'Δωμάτιο του Elysion' : 'Elysion guest room'}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
 
-            <p class="story-description">
-              {story.description}
-            </p>
+    <div class="vr-story-copy">
+      <p class="vr-eyebrow">
+        {isGreek ? '02 / Η ΔΙΑΜΟΝΗ' : '02 / THE STAY'}
+      </p>
 
-            <a class="text-link" href={story.url}>
-              {story.action} <span>↗</span>
-            </a>
-          </div>
-        </article>
-      ))}
-    </section>
+      <h2>
+        {isGreek ? 'Χώρος για εσάς.' : 'Space to be.'}
+        <em>
+          {isGreek ? 'Στιγμές δικές σας.' : 'Time to belong.'}
+        </em>
+      </h2>
+
+      <p class="vr-editorial-copy">
+        {isGreek
+          ? 'Δωμάτια και σουίτες για στιγμές ξεκούρασης, ηρεμίας και αυθεντικής φιλοξενίας.'
+          : 'Rooms and suites for moments of rest, serenity and authentic hospitality.'}
+      </p>
+
+      <a class="vr-editorial-link" href="#room-explorer">
+        {t.navigation.accommodation}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <figure class="vr-story-detail">
+      <img
+        src="/images/room-detail.webp"
+        alt={isGreek ? 'Λεπτομέρεια δωματίου' : 'Guest room detail'}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+  </article>
+
+  <article class="vr-story vr-story-dining" id="dining">
+
+    <div class="vr-story-copy">
+      <p class="vr-eyebrow">
+        {isGreek ? '03 / Η ΓΑΣΤΡΟΝΟΜΙΑ' : '03 / THE TABLE'}
+      </p>
+
+      <h2>
+        {isGreek ? 'Γεύσεις του τόπου.' : 'A taste of place.'}
+        <em>
+          {isGreek ? 'Η χαρά της στιγμής.' : 'The joy of the moment.'}
+        </em>
+      </h2>
+
+      <p class="vr-editorial-copy">
+        {isGreek
+          ? 'Από τα πρωινά του Αιγαίου μέχρι τις μικρές απολαύσεις της ημέρας. Η φιλοξενία έχει τη δική της γεύση.'
+          : 'From Aegean mornings to the little pleasures of the day. Hospitality has a taste of its own.'}
+      </p>
+
+      <a class="vr-editorial-link" href="#collection-title">
+        {isGreek ? 'Ανακαλύψτε την εμπειρία' : 'Discover the experience'}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <figure class="vr-story-main-image">
+      <img
+        src="/images/breakfast.webp"
+        alt={isGreek ? 'Πρωινό στο Elysion' : 'Breakfast at Elysion'}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <figure class="vr-story-detail">
+      <img
+        src="/media/breakfast/breakfast-lounge.webp"
+        alt={isGreek ? 'Χώρος πρωινού' : 'Breakfast lounge'}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+  </article>
+
+  <article class="vr-destination" id="discover">
+
+    <img
+      src="/images/lesvos.webp"
+      alt={isGreek ? 'Τοπίο της Λέσβου' : 'Landscape of Lesvos'}
+      loading="lazy"
+      decoding="async"
+    />
+
+    <div class="vr-destination-shade"></div>
+
+    <div class="vr-destination-copy">
+      <p class="vr-eyebrow">
+        {isGreek ? '04 / ΤΟ ΝΗΣΙ' : '04 / THE ISLAND'}
+      </p>
+
+      <h2>
+        {isGreek ? 'Ένα νησί' : 'An island'}
+        <em>{isGreek ? 'με ψυχή.' : 'with a soul.'}</em>
+      </h2>
+
+      <p>
+        {isGreek
+          ? 'Λέσβος. Ένας τόπος που αξίζει να ανακαλύψετε.'
+          : 'Lesvos. A place worth discovering.'}
+      </p>
+    </div>
+
+  </article>
+
+</section>
+
 
     <SignatureCollection />
 
@@ -161,7 +243,7 @@ const stories = [
     <section class="closing-experience">
       <p class="luxury-eyebrow">{t.closing.eyebrow}</p>
       <h2>{t.closing.title}<br /><em>{t.closing.accent}</em></h2>
-      <a href={localizedBookingUrl(locale)} class="closing-button">
+      <a href={localizedBookingUrl(locale)} class="closing-button" target="_blank" rel="noopener noreferrer">
         {t.closing.reserve} ↗
       </a>
     </section>
@@ -192,7 +274,7 @@ const stories = [
         <a href="#stay">{t.navigation.accommodation}</a>
         <a href="#dining">{t.navigation.gastronomy}</a>
         <a href="#discover">{isGreek ? 'Λέσβος' : 'Lesvos'}</a>
-        <a href={localizedBookingUrl(locale)}>Reservations ↗</a>
+        <a href={localizedBookingUrl(locale)} target="_blank" rel="noopener noreferrer">{t.footer.reservations} ↗</a>
       </div>
     </div>
 

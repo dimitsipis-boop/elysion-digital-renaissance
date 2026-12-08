@@ -1,0 +1,170 @@
+@import './tokens.css';
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--vr-ivory);
+  color: var(--vr-ink);
+  font-family: var(--vr-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vr-gold-text);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--vr-ivory);
+  background: var(--vr-aegean);
+}
+
+.vr-container {
+  width: 100%;
+  max-width: var(--vr-content-width);
+  padding-inline: var(--vr-gutter);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.vr-section {
+  padding-block: var(--vr-section-space);
+}
+
+.vr-display {
+  font-family: var(--vr-display);
+  font-weight: 400;
+  font-size: var(--vr-title-lg);
+  line-height: 1.03;
+  letter-spacing: -.035em;
+}
+
+.vr-eyebrow {
+  font-family: var(--vr-body);
+  font-weight: 600;
+  font-size: var(--vr-text-xs);
+  line-height: 1.6;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.vr-editorial-copy {
+  max-width: 54ch;
+  font-size: var(--vr-text-base);
+  line-height: 1.95;
+  color: var(--vr-muted);
+}
+
+.vr-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: var(--vr-touch-target);
+  padding: 14px 26px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: var(--vr-text-xs);
+  letter-spacing: .09em;
+  text-decoration: none;
+  transition:
+    background var(--vr-motion-normal) var(--vr-ease),
+    color var(--vr-motion-normal) var(--vr-ease);
+}
+
+.vr-action-primary {
+  background: var(--vr-ink);
+  border-color: var(--vr-ink);
+  color: var(--vr-ivory);
+}
+
+.vr-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--vr-linen);
+}
+
+.vr-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[lang="el"] .vr-display {
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+
+html[lang="el"] .vr-eyebrow,
+html[lang="el"] .vr-action {
+  letter-spacing: .06em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vr-action:hover {
+    background: var(--vr-ink);
+    border-color: var(--vr-ink);
+    color: var(--vr-ivory);
+  }
+
+  .vr-action-primary:hover {
+    background: var(--vr-aegean);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --vr-gutter: 22px;
+    --vr-section-space: 72px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .vr-editorial-copy {
+    line-height: 1.85;
+  }
+
+  .vr-action {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --vr-gutter: 16px;
+  }
+
+  .vr-display {
+    font-size: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vr-motion-fast: 0ms;
+    --vr-motion-normal: 0ms;
+    --vr-motion-slow: 0ms;
+  }
+}

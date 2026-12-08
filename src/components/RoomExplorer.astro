@@ -18,7 +18,7 @@ const t = getTranslations(locale);
 const isGreek = locale === 'el';
 const rooms = localizeRooms(locale);
 
-import { hotel } from '../config/hotel';
+
 
 const filters = [
   { id: 'all', label: t.accommodation.all },
@@ -135,7 +135,7 @@ const filters = [
             <a
               class="room-reserve"
               href={localizedBookingUrl(locale)}
-            >
+             target="_blank" rel="noopener noreferrer">
               {t.booking.availability}
               <span aria-hidden="true">↗</span>
             </a>
