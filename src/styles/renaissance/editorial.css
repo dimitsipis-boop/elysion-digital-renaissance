@@ -624,3 +624,109 @@ dialog.vr-navigation:not([open]) {
     max-width: 100%;
   }
 }
+
+
+/* GH.06C.1 - Adaptive Navigation */
+
+:root {
+  --gh-header-height: 100px;
+  --gh-booking-height: 0px;
+}
+
+html {
+  scroll-padding-top:
+    calc(var(--gh-header-height) + 13px);
+
+  scroll-padding-bottom:
+    calc(var(--gh-booking-height) + 13px);
+}
+
+/* Avoid double offsets from older anchor rules. */
+
+html body #welcome,
+html body #stay,
+html body #dining,
+html body #discover,
+html body #reservation-form,
+html body #room-explorer,
+html body #collection-title {
+  scroll-margin-top: 0;
+}
+
+.vr-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.vr-navigation .navigation-shell {
+  padding-top:
+    calc(var(--gh-space-4) + env(safe-area-inset-top));
+
+  padding-bottom:
+    calc(var(--gh-space-4) + env(safe-area-inset-bottom));
+}
+
+.vr-navigation .navigation-links {
+  min-width: 0;
+}
+
+.vr-navigation .immersive-link {
+  grid-template-columns: 34px minmax(0, 1fr) 30px;
+}
+
+.vr-navigation .navigation-link-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.vr-navigation .navigation-close {
+  min-height: 48px;
+}
+
+.vr-navigation :focus-visible {
+  outline: 2px solid var(--vr-gold-text);
+  outline-offset: 3px;
+}
+
+.vr-navigation .navigation-content > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+
+  :root {
+    --gh-header-height: 76px;
+    --gh-booking-height:
+      calc(72px + env(safe-area-inset-bottom));
+  }
+
+  body {
+    padding-bottom: var(--gh-booking-height);
+  }
+
+  .vr-mobile-booking {
+    padding-left:
+      max(16px, env(safe-area-inset-left));
+
+    padding-right:
+      max(16px, env(safe-area-inset-right));
+  }
+
+  .vr-navigation .immersive-link {
+    grid-template-columns: 25px minmax(0, 1fr) 20px;
+    gap: var(--gh-space-2);
+  }
+
+  .vr-navigation .navigation-top {
+    gap: var(--gh-space-3);
+  }
+
+  .vr-navigation .navigation-close {
+    gap: var(--gh-space-2);
+  }
+
+  html.navigation-open .vr-mobile-booking,
+  html.vr-gallery-open .vr-mobile-booking,
+  html.vr-comparison-open .vr-mobile-booking {
+    visibility: hidden;
+  }
+}

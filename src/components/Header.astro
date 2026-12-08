@@ -222,7 +222,6 @@ const destinations = [
 </dialog>
 
 <script>
-  const header = document.querySelector('.luxury-header');
 
   const dialog = document.querySelector<HTMLDialogElement>(
     '#immersive-navigation'
@@ -257,19 +256,10 @@ const destinations = [
   );
 
   let imageRequest = 0;
+  let navigationTarget: HTMLElement | null = null;
+  let navigationHash = '';
 
-  const updateHeader = () => {
-    header?.classList.toggle(
-      'scrolled',
-      window.scrollY > 50
-    );
-  };
 
-  updateHeader();
-
-  window.addEventListener('scroll', updateHeader, {
-    passive: true
-  });
 
   function selectDestination(link: HTMLAnchorElement) {
     const source = link.dataset.image;
@@ -348,9 +338,33 @@ const destinations = [
 
     openButton?.setAttribute('aria-expanded', 'false');
 
-    openButton?.focus({
-      preventScroll: true
-    });
+    const target = navigationTarget;
+    const hash = navigationHash;
+
+    navigationTarget = null;
+    navigationHash = '';
+
+    if (target) {
+      history.replaceState(null, '', hash);
+
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+
+      target.scrollIntoView({
+        block: 'start',
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+
+      target.addEventListener('blur', () => {
+        if (target.getAttribute('tabindex') === '-1') {
+          target.removeAttribute('tabindex');
+        }
+      }, { once: true });
+
+      return;
+    }
+
+    openButton?.focus({ preventScroll: true });
   });
 
   links.forEach((link) => {
@@ -363,31 +377,39 @@ const destinations = [
     });
 
     link.addEventListener('click', (event) => {
-      const target = document.querySelector(
-        link.hash
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const destination = new URL(link.href);
+
+      if (
+        destination.origin !== location.origin ||
+        destination.pathname !== location.pathname ||
+        !destination.hash
+      ) {
+        return;
+      }
+
+      const target = document.getElementById(
+        destination.hash.slice(1)
       );
 
-      if (!target) return;
+      if (!target || !dialog?.open) return;
 
       event.preventDefault();
 
-      dialog?.close();
+      navigationTarget = target;
+      navigationHash = destination.hash;
 
-      requestAnimationFrame(() => {
-        history.replaceState(null, '', link.hash);
-
-        target.setAttribute('tabindex', '-1');
-
-        if (target instanceof HTMLElement) {
-          target.focus({ preventScroll: true });
-        }
-
-        target.scrollIntoView({
-          behavior: reducedMotion.matches
-            ? 'auto'
-            : 'smooth'
-        });
-      });
+      dialog.close();
     });
   });
 </script>
@@ -410,4 +432,44 @@ const destinations = [
   );
 
   updateVrHeader();
+
+  const bookingBar =
+    document.querySelector<HTMLElement>('#vr-mobile-booking');
+
+  const root = document.documentElement;
+
+  function updateNavigationInsets() {
+    const headerHeight = Math.ceil(
+      vrHeader?.getBoundingClientRect().height ?? 0
+    );
+
+    const bookingHeight = Math.ceil(
+      bookingBar?.getBoundingClientRect().height ?? 0
+    );
+
+    root.style.setProperty(
+      '--gh-header-height',
+      `${headerHeight}px`
+    );
+
+    root.style.setProperty(
+      '--gh-booking-height',
+      `${bookingHeight}px`
+    );
+  }
+
+  const navigationObserver = new ResizeObserver(
+    updateNavigationInsets
+  );
+
+  if (vrHeader) navigationObserver.observe(vrHeader);
+  if (bookingBar) navigationObserver.observe(bookingBar);
+
+  window.addEventListener(
+    'resize',
+    updateNavigationInsets,
+    { passive: true }
+  );
+
+  updateNavigationInsets();
 </script>
