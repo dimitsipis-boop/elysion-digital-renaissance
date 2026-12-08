@@ -11,7 +11,8 @@
     "check": "astro check",
     "test:browser": "playwright test",
     "test:browser:foundation": "playwright test foundation.spec.mjs",
-    "test:browser:responsive": "playwright test responsive.spec.mjs"
+    "test:browser:responsive": "playwright test responsive.spec.mjs",
+    "test:browser:rooms": "playwright test room-interactions.spec.mjs"
   },
   "repository": {
     "type": "git",

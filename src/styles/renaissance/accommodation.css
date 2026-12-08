@@ -86,6 +86,8 @@
 }
 
 #room-explorer .explorer-visual > img {
+  position: static;
+  inset: auto;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -437,4 +439,23 @@ dialog.vr-room-gallery:not([open]) {
     animation-duration: 0s !important;
     transition-duration: 0s !important;
   }
+}
+
+/* VR.05E.4.R8 - Stable photography layout */
+
+#room-explorer .explorer-visual {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: auto;
+}
+
+#room-explorer .vr-gallery-trigger {
+  z-index: 5;
+  scroll-margin-top: 120px;
+  scroll-margin-bottom: 100px;
+}
+
+#room-explorer .explorer-visual-label,
+#room-explorer .explorer-photo-note {
+  pointer-events: none;
 }
