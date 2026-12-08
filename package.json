@@ -1,0 +1,33 @@
+{
+  "name": "elysion-digital-renaissance",
+  "version": "0.1.0",
+  "description": "Premium Hospitality Web Experience — Elysion Hotel",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dimitsipis-boop/elysion-digital-renaissance.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/dimitsipis-boop/elysion-digital-renaissance/issues"
+  },
+  "homepage": "https://github.com/dimitsipis-boop/elysion-digital-renaissance#readme",
+  "private": true,
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}
