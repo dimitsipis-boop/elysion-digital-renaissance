@@ -14,7 +14,7 @@
 #room-explorer .explorer-heading h2 {
   font-family: var(--vr-display);
   font-weight: 400;
-  font-size: clamp(2.8rem, 6vw, 7rem);
+  font-size: var(--gh-fluid-display);
   line-height: 1.08;
   letter-spacing: -.035em;
   color: var(--vr-ink);
@@ -111,7 +111,7 @@
 #room-explorer .room-panel h3,
 #room-explorer [data-room-id] h3 {
   font-family: var(--vr-display);
-  font-size: clamp(2.3rem, 4vw, 4.9rem);
+  font-size: var(--gh-fluid-heading);
   font-weight: 400;
   letter-spacing: -.025em;
   line-height: 1.18;
@@ -123,7 +123,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
-  padding-block: 27px;
+  padding-block: var(--gh-space-4);
 
   border-block: 1px solid var(--vr-line);
   background: transparent;
@@ -138,7 +138,7 @@
 
 #room-explorer .room-specifications strong {
   font-family: var(--vr-display);
-  font-size: clamp(1.3rem, 2.1vw, 2.2rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.85rem);
   font-weight: 400;
   color: var(--vr-ink);
 }
@@ -368,14 +368,14 @@ dialog.vr-room-gallery:not([open]) {
 @media (min-width: 1000px) {
   #room-explorer .explorer-layout {
     grid-template-columns:
-      minmax(0, 1.15fr)
-      minmax(0, .85fr);
+      minmax(0, var(--gh-grid-primary))
+      minmax(0, var(--gh-grid-secondary));
 
     gap: var(--gh-content-gap);
   }
 
   #room-explorer .explorer-visual > img {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
 
   #room-explorer .room-directory {
@@ -459,3 +459,185 @@ dialog.vr-room-gallery:not([open]) {
 #room-explorer .explorer-photo-note {
   pointer-events: none;
 }
+
+
+/* GH.05A - Golden Accommodation Refinement */
+
+#room-explorer {
+  padding-block: var(--vr-section-space);
+}
+
+#room-explorer .explorer-layout {
+  align-items: start;
+}
+
+#room-explorer .explorer-information {
+  padding-block: var(--gh-space-4);
+}
+
+#room-explorer .explorer-counter {
+  font-size: 11px;
+  line-height: 1.6;
+  padding-bottom: var(--gh-space-3);
+}
+
+#room-explorer .room-panel h3 {
+  margin-block: var(--gh-space-5);
+  line-height: var(--gh-line-heading);
+  text-wrap: balance;
+}
+
+#room-explorer .room-specifications > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#room-explorer .room-specifications span {
+  font-size: 12px;
+  letter-spacing: .025em;
+}
+
+#room-explorer .room-highlights {
+  margin-block: var(--gh-space-4);
+  padding-inline-start: var(--gh-space-4);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+#room-explorer .room-highlights li + li {
+  margin-top: var(--gh-space-2);
+}
+
+#room-explorer .vr-room-details-link {
+  min-height: 48px;
+  font-size: 14px;
+}
+
+#room-explorer .room-amenities {
+  font-size: 14px;
+  padding-block: var(--gh-space-3);
+}
+
+#room-explorer .room-amenities summary {
+  display: list-item;
+  min-height: 48px;
+  align-content: center;
+}
+
+#room-explorer .room-reserve {
+  gap: var(--gh-space-3);
+  min-height: 55px;
+  padding: var(--gh-space-3) var(--gh-space-4);
+  margin-block: var(--gh-space-4);
+  font-size: 13px;
+  letter-spacing: .06em;
+  line-height: 1.6;
+}
+
+#room-explorer .explorer-controls {
+  flex-wrap: wrap;
+  margin-top: var(--gh-space-4);
+}
+
+#room-explorer .explorer-controls > span {
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+/* Open editorial directory */
+
+#room-explorer .room-directory {
+  background: transparent;
+  border-inline: 0;
+  border-bottom: 0;
+}
+
+#room-explorer .room-directory button {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gh-space-3);
+  min-height: 64px;
+  padding: var(--gh-space-3);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#room-explorer .room-directory button span:first-child {
+  font-family: var(--vr-display);
+  font-size: 1.35rem;
+  color: var(--vr-gold-text);
+}
+
+#room-explorer .room-directory button[aria-pressed="true"] {
+  background: var(--vr-linen);
+  box-shadow: inset 3px 0 var(--vr-gold-text);
+  color: var(--vr-ink);
+}
+
+#room-explorer .room-directory button[aria-pressed="true"] span:first-child {
+  color: var(--vr-gold-text);
+}
+
+#room-explorer .explorer-booking-note {
+  max-width: 75ch;
+  margin-inline: auto;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#room-explorer :focus-visible {
+  outline: 2px solid var(--vr-gold-text);
+  outline-offset: 3px;
+}
+
+/* Mobile accommodation */
+
+@media (max-width: 767px) {
+
+  #room-explorer .explorer-information {
+    padding-block: var(--gh-space-2);
+  }
+
+  #room-explorer .room-panel h3 {
+    font-size: clamp(1.9rem, 6.5vw, 2.6rem);
+    margin-block: var(--gh-space-4);
+  }
+
+  #room-explorer .room-highlights {
+    font-size: 14px;
+  }
+
+  #room-explorer .room-directory button {
+    min-height: 64px;
+    font-size: 13px;
+  }
+
+  #room-explorer .explorer-visual-label {
+    display: none;
+  }
+
+  #room-explorer .explorer-photo-note {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  #room-explorer .room-specifications strong {
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+  }
+
+  #room-explorer .room-specifications span {
+    font-size: 11px;
+  }
+}
+
+/*
+ * Existing gallery positioning, hidden states,
+ * reservation links and photography disclosures
+ * remain authoritative.
+ */
