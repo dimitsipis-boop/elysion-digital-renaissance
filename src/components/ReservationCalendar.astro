@@ -1,0 +1,747 @@
+<button
+  type="button"
+  id="open-stay-calendar"
+  class="calendar-launch"
+  aria-haspopup="dialog"
+  aria-controls="stay-calendar"
+  hidden
+>
+  <span>Plan your stay</span>
+  <span aria-hidden="true">↗</span>
+</button>
+
+<dialog
+  id="stay-calendar"
+  class="stay-calendar"
+  aria-labelledby="stay-calendar-title"
+>
+  <div class="calendar-inner">
+
+    <header class="calendar-header">
+      <div>
+        <p>THE ELYSION EXPERIENCE</p>
+        <h2 id="stay-calendar-title">
+          Your escape awaits.
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        id="close-stay-calendar"
+        class="calendar-close"
+        aria-label="Close calendar"
+      >×</button>
+    </header>
+
+    <div class="calendar-selection">
+      <div>
+        <span>ARRIVAL</span>
+        <strong id="selected-arrival">
+          Select date
+        </strong>
+      </div>
+
+      <div>
+        <span>DEPARTURE</span>
+        <strong id="selected-departure">
+          Select date
+        </strong>
+      </div>
+    </div>
+
+    <div class="calendar-navigation">
+      <button
+        type="button"
+        id="calendar-prev"
+        aria-label="Previous month"
+      >←</button>
+
+      <p id="calendar-instruction" aria-live="polite">
+        Select your arrival
+      </p>
+
+      <button
+        type="button"
+        id="calendar-next"
+        aria-label="Next month"
+      >→</button>
+    </div>
+
+    <div id="calendar-months" class="calendar-months"></div>
+
+    <div class="calendar-summary">
+      <p id="calendar-nights" aria-live="polite">
+        Select your dates
+      </p>
+
+      <div class="calendar-actions">
+        <button
+          type="button"
+          id="calendar-reset"
+          class="calendar-reset"
+        >Clear</button>
+
+        <button
+          type="button"
+          id="calendar-apply"
+          class="calendar-apply"
+          disabled
+        >Apply dates ↗</button>
+      </div>
+    </div>
+
+    <p class="calendar-disclaimer">
+      Final availability and rates are confirmed
+      by WebHotelier.
+    </p>
+
+  </div>
+</dialog>
+
+<script>
+  import {
+    addDays,
+    hotelToday,
+    latestArrival,
+    validateStay,
+    MAX_NIGHTS
+  } from '../lib/reservations/dates.mjs';
+
+  const dialog = document.querySelector<HTMLDialogElement>(
+    '#stay-calendar'
+  );
+
+  const openButton = document.querySelector<HTMLButtonElement>(
+    '#open-stay-calendar'
+  );
+
+  const closeButton = document.querySelector<HTMLButtonElement>(
+    '#close-stay-calendar'
+  );
+
+  const form = document.querySelector<HTMLFormElement>(
+    '#reservation-form'
+  );
+
+  const arrival = form?.querySelector<HTMLInputElement>(
+    '[name="checkin"]'
+  );
+
+  const departure = form?.querySelector<HTMLInputElement>(
+    '[name="checkout"]'
+  );
+
+  const months = document.querySelector('#calendar-months');
+
+  const previous = document.querySelector<HTMLButtonElement>(
+    '#calendar-prev'
+  );
+
+  const next = document.querySelector<HTMLButtonElement>(
+    '#calendar-next'
+  );
+
+  const apply = document.querySelector<HTMLButtonElement>(
+    '#calendar-apply'
+  );
+
+  const reset = document.querySelector('#calendar-reset');
+
+  const arrivalLabel = document.querySelector(
+    '#selected-arrival'
+  );
+
+  const departureLabel = document.querySelector(
+    '#selected-departure'
+  );
+
+  const instruction = document.querySelector(
+    '#calendar-instruction'
+  );
+
+  const nightsLabel = document.querySelector(
+    '#calendar-nights'
+  );
+
+  let today = hotelToday();
+  let first = '';
+  let last = '';
+
+  let cursor = new Date(today + 'T12:00:00Z');
+
+  cursor.setUTCDate(1);
+
+  const dateFormat = new Intl.DateTimeFormat(
+    'en-GB',
+    {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC'
+    }
+  );
+
+  function displayDate(value: string) {
+    return value
+      ? dateFormat.format(new Date(value + 'T12:00:00Z'))
+      : 'Select date';
+  }
+
+  function chooseDate(value: string) {
+    if (!first || last || value <= first) {
+      first = value;
+      last = '';
+    } else {
+      last = value;
+    }
+
+    render(value);
+  }
+
+  function render(focusDate?: string) {
+    if (!months) return;
+
+    months.replaceChildren();
+
+    const maxArrival = latestArrival(today);
+
+    const choosingDeparture = Boolean(first && !last);
+
+    const limit = choosingDeparture
+      ? addDays(first, MAX_NIGHTS)
+      : maxArrival;
+
+    for (let offset = 0; offset < 2; offset++) {
+      const current = new Date(
+        Date.UTC(
+          cursor.getUTCFullYear(),
+          cursor.getUTCMonth() + offset,
+          1
+        )
+      );
+
+      const year = current.getUTCFullYear();
+      const month = current.getUTCMonth();
+
+      const container = document.createElement('section');
+      container.className = 'calendar-month';
+
+      const title = document.createElement('h3');
+
+      title.textContent = current.toLocaleDateString(
+        'en-GB',
+        {
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }
+      );
+
+      container.append(title);
+
+      const grid = document.createElement('div');
+      grid.className = 'calendar-grid';
+
+      for (const day of [
+        'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'
+      ]) {
+        const label = document.createElement('span');
+        label.className = 'calendar-weekday';
+        label.textContent = day;
+        grid.append(label);
+      }
+
+      const padding = (current.getUTCDay() + 6) % 7;
+
+      for (let i = 0; i < padding; i++) {
+        grid.append(document.createElement('span'));
+      }
+
+      const count = new Date(
+        Date.UTC(year, month + 1, 0)
+      ).getUTCDate();
+
+      for (let day = 1; day <= count; day++) {
+        const value = new Date(
+          Date.UTC(year, month, day)
+        ).toISOString().slice(0, 10);
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'calendar-day';
+        button.dataset.date = value;
+        button.textContent = String(day);
+
+        button.disabled =
+          value < today ||
+          value > limit ||
+          (
+            choosingDeparture &&
+            value <= first &&
+            value > maxArrival
+          );
+
+        button.setAttribute(
+          'aria-label',
+          displayDate(value)
+        );
+
+        button.setAttribute(
+          'aria-pressed',
+          String(value === first || value === last)
+        );
+
+        if (value === first || value === last) {
+          button.classList.add('selected');
+        }
+
+        if (last && value > first && value < last) {
+          button.classList.add('in-range');
+        }
+
+        if (value === today) {
+          button.setAttribute('aria-current', 'date');
+        }
+
+        button.addEventListener('click', () => {
+          chooseDate(value);
+        });
+
+        grid.append(button);
+      }
+
+      container.append(grid);
+      months.append(container);
+    }
+
+    if (arrivalLabel) {
+      arrivalLabel.textContent = displayDate(first);
+    }
+
+    if (departureLabel) {
+      departureLabel.textContent = displayDate(last);
+    }
+
+    if (instruction) {
+      instruction.textContent = choosingDeparture
+        ? 'Select your departure'
+        : 'Select your arrival';
+    }
+
+    const result = validateStay(first, last, today);
+
+    if (apply) {
+      apply.disabled = !result.valid;
+    }
+
+    if (nightsLabel) {
+      nightsLabel.textContent = result.valid
+        ? `${result.nights} night${result.nights === 1 ? '' : 's'}`
+        : 'Select your dates';
+    }
+
+    if (previous) {
+      previous.disabled =
+        cursor.toISOString().slice(0, 7) <= today.slice(0, 7);
+    }
+
+    if (next) {
+      next.disabled =
+        cursor.toISOString().slice(0, 7) >= limit.slice(0, 7);
+    }
+
+    if (focusDate) {
+      months.querySelector<HTMLButtonElement>(
+        `[data-date="${focusDate}"]:not(:disabled)`
+      )?.focus();
+    }
+  }
+
+  function shiftMonth(amount: number) {
+    cursor.setUTCMonth(cursor.getUTCMonth() + amount);
+    render();
+  }
+
+  previous?.addEventListener('click', () => shiftMonth(-1));
+  next?.addEventListener('click', () => shiftMonth(1));
+
+  reset?.addEventListener('click', () => {
+    first = '';
+    last = '';
+    cursor = new Date(today + 'T12:00:00Z');
+    cursor.setUTCDate(1);
+    render();
+  });
+
+  if (dialog && openButton && arrival && departure) {
+    openButton.hidden = false;
+
+    openButton.addEventListener('click', () => {
+      today = hotelToday();
+
+      const existing = validateStay(
+        arrival.value,
+        departure.value,
+        today
+      );
+
+      first = existing.valid ? arrival.value : '';
+      last = existing.valid ? departure.value : '';
+
+      cursor = new Date(
+        (first || today) + 'T12:00:00Z'
+      );
+
+      cursor.setUTCDate(1);
+
+      render();
+      dialog.showModal();
+
+      document.documentElement.classList.add(
+        'reservation-calendar-open'
+      );
+
+      closeButton?.focus();
+    });
+
+    apply?.addEventListener('click', () => {
+      const result = validateStay(
+        first,
+        last,
+        hotelToday()
+      );
+
+      if (!result.valid) return;
+
+      arrival.value = first;
+      arrival.dispatchEvent(
+        new Event('change', { bubbles: true })
+      );
+
+      departure.value = last;
+      departure.dispatchEvent(
+        new Event('change', { bubbles: true })
+      );
+
+      dialog.close();
+    });
+  }
+
+  closeButton?.addEventListener('click', () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener('close', () => {
+    document.documentElement.classList.remove(
+      'reservation-calendar-open'
+    );
+
+    openButton?.focus({ preventScroll: true });
+  });
+
+  if (form && arrival && departure) {
+    const synchronizeHotelDates = () => {
+      const current = hotelToday();
+
+      arrival.min = current;
+      arrival.max = latestArrival(current);
+
+      if (
+        !arrival.value ||
+        arrival.value < current ||
+        arrival.value > arrival.max
+      ) {
+        arrival.value = current;
+      }
+
+      departure.min = addDays(arrival.value, 1);
+      departure.max = addDays(arrival.value, MAX_NIGHTS);
+
+      if (
+        !departure.value ||
+        departure.value < departure.min ||
+        departure.value > departure.max
+      ) {
+        departure.value = departure.min;
+      }
+    };
+
+    synchronizeHotelDates();
+
+    arrival.addEventListener(
+      'change',
+      synchronizeHotelDates
+    );
+
+    form.addEventListener('submit', (event) => {
+      const result = validateStay(
+        arrival.value,
+        departure.value,
+        hotelToday()
+      );
+
+      if (!result.valid) {
+        event.preventDefault();
+
+        departure.setCustomValidity(result.reason);
+        departure.reportValidity();
+      }
+    });
+
+    departure.addEventListener('input', () => {
+      departure.setCustomValidity('');
+    });
+
+    arrival.addEventListener('change', () => {
+      departure.setCustomValidity('');
+    });
+  }
+</script>
+
+<style is:global>
+  html.reservation-calendar-open {
+    overflow: hidden;
+  }
+
+  .calendar-launch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid #aa997b;
+    background: transparent;
+    color: #172a32;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .calendar-launch[hidden] {
+    display: none;
+  }
+
+  .stay-calendar {
+    width: min(850px, 94vw);
+    max-width: 94vw;
+    max-height: 92dvh;
+    padding: 0;
+    border: 1px solid #c5b495;
+    background: #f7f4ed;
+    color: #172a32;
+    overflow: auto;
+  }
+
+  .stay-calendar::backdrop {
+    background: #07151bb5;
+    backdrop-filter: blur(7px);
+  }
+
+  .calendar-inner {
+    padding: clamp(20px, 4vw, 45px);
+  }
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .calendar-header p {
+    color: #806b48;
+    font-size: 10px;
+    letter-spacing: .2em;
+  }
+
+  .calendar-header h2 {
+    font: 400 clamp(1.9rem, 4vw, 3.5rem)
+      var(--font-display);
+    margin: 15px 0 25px;
+  }
+
+  .calendar-close {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid #b7a17b;
+    border-radius: 50%;
+    background: transparent;
+    color: #172a32;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .calendar-selection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid #c5b495;
+  }
+
+  .calendar-selection div {
+    padding: 20px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .calendar-selection div + div {
+    border-left: 1px solid #c5b495;
+  }
+
+  .calendar-selection span {
+    font-size: 10px;
+    color: #806b48;
+    letter-spacing: .15em;
+  }
+
+  .calendar-selection strong {
+    font: 400 20px var(--font-display);
+  }
+
+  .calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0;
+  }
+
+  .calendar-navigation p {
+    font-size: 12px;
+    color: #626963;
+    text-align: center;
+  }
+
+  .calendar-navigation button {
+    border: 1px solid #b7a17b;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    color: #172a32;
+    font-size: 20px;
+  }
+
+  .calendar-months {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .calendar-month h3 {
+    font: 400 22px var(--font-display);
+    text-align: center;
+    margin: 0 0 20px;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .calendar-weekday {
+    text-align: center;
+    color: #806b48;
+    font-size: 11px;
+    padding: 10px 0;
+  }
+
+  .calendar-day {
+    min-height: 40px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #172a32;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .calendar-day:not(:disabled):hover {
+    border-color: #b7a17b;
+  }
+
+  .calendar-day.in-range {
+    background: #e6dac5;
+  }
+
+  .calendar-day.selected {
+    background: #172a32;
+    color: white;
+  }
+
+  .calendar-day:disabled,
+  .calendar-navigation button:disabled {
+    opacity: .3;
+    cursor: default;
+  }
+
+  .calendar-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #c5b495;
+  }
+
+  .calendar-summary p {
+    font-size: 13px;
+  }
+
+  .calendar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .calendar-reset {
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .calendar-apply {
+    border: 0;
+    padding: 16px 25px;
+    background: #172a32;
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .calendar-apply:disabled {
+    opacity: .4;
+    cursor: default;
+  }
+
+  .calendar-disclaimer {
+    color: #626963;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 22px;
+  }
+
+  @media (max-width: 650px) {
+    .calendar-months {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .calendar-summary {
+      flex-wrap: wrap;
+    }
+
+    .calendar-selection div {
+      padding: 12px;
+    }
+
+    .calendar-selection strong {
+      font-size: 16px;
+    }
+  }
+</style>

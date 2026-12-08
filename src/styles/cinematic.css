@@ -1,0 +1,145 @@
+.cinematic-gallery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  background: #10232b;
+}
+
+.cinematic-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: cinematic-cycle 32s linear infinite;
+}
+
+.slide-one {
+  background-image: url('/images/hero.webp');
+  opacity: 1;
+  animation-delay: 0s;
+}
+
+.slide-two {
+  background-image: url('/images/breakfast.webp');
+  animation-delay: -24s;
+}
+
+.slide-three {
+  background-image: url('/images/pool.webp');
+  animation-delay: -16s;
+}
+
+.slide-four {
+  background-image: url('/images/terrace.webp');
+  animation-delay: -8s;
+}
+
+@keyframes cinematic-cycle {
+  0%, 19% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+
+  25%, 94% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.cinematic-gallery.is-paused .cinematic-slide {
+  animation-play-state: paused;
+}
+
+.cinematic-control {
+  position: absolute;
+  right: 5%;
+  bottom: 45px;
+  z-index: 3;
+  color: white;
+  background: #10232bba;
+  border: 1px solid #ffffff80;
+  padding: 10px 15px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      #07151bdf 0%,
+      #07151b91 35%,
+      #07151b26 75%
+    ),
+    linear-gradient(
+      180deg,
+      #07151b66,
+      transparent 30%,
+      transparent 65%,
+      #07151ba0
+    );
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5.2vw, 6rem);
+}
+
+.hero-description {
+  font-size: 15px;
+}
+
+.story-visual {
+  transition: box-shadow .6s ease;
+}
+
+.story-visual:hover {
+  box-shadow: 0 25px 60px #10232b20;
+}
+
+.story-index {
+  text-shadow: 0 2px 15px #0008;
+}
+
+.story-visual::before {
+  border-color: #ffffff60;
+}
+
+@media (max-width: 800px) {
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      #07151bb5,
+      #07151b60
+    );
+  }
+
+  .cinematic-control {
+    bottom: 15px;
+    right: 5%;
+  }
+
+  .preview-tag {
+    bottom: 22px;
+    left: 7%;
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-slide {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0;
+  }
+
+  .slide-one {
+    opacity: 1;
+  }
+}

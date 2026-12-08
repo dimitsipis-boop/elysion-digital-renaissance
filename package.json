@@ -4,7 +4,7 @@
   "description": "Premium Hospitality Web Experience — Elysion Hotel",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/*.test.mjs",
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "preview": "astro preview",
@@ -24,10 +24,13 @@
   "homepage": "https://github.com/dimitsipis-boop/elysion-digital-renaissance#readme",
   "private": true,
   "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/gfs-didot": "5.3.1",
     "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   }
 }

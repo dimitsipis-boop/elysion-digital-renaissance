@@ -1,0 +1,173 @@
+/* Elysion official brand identity */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 0;
+}
+
+.official-header-logo {
+  display: block;
+  width: 185px;
+  max-height: 76px;
+  object-fit: contain;
+  height: auto;
+  transition: width .35s ease;
+}
+
+.luxury-header.scrolled .official-header-logo {
+  width: 155px;
+}
+
+.official-footer-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 24px;
+}
+
+.header-inner {
+  min-height: 100px;
+}
+
+.main-nav {
+  font-size: 13px;
+  letter-spacing: .035em;
+}
+
+.main-nav a {
+  position: relative;
+  padding: 12px 0;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--luxury-gold);
+  transform: scaleX(0);
+  transition: transform .3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Brighter cinematic photography */
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      #07151bcb 0%,
+      #07151b80 35%,
+      #07151b12 78%
+    ),
+    linear-gradient(
+      180deg,
+      #07151b70,
+      transparent 30%,
+      transparent 65%,
+      #07151b80
+    );
+}
+
+/* Refined reserve button */
+
+.header-book {
+  background: #10232b65;
+  color: #fff;
+  border-color: #d7bd91;
+  transition: background .3s, color .3s;
+}
+
+.header-book:hover {
+  background: #c8ae84;
+  color: #10232b;
+}
+
+/* Refined cinematic controls */
+
+.cinematic-control {
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-color: #ffffff60;
+  background: #10232b80;
+  padding: 11px 17px;
+  transition: background .3s;
+}
+
+.cinematic-control:hover {
+  background: #10232b;
+}
+
+.cinematic-control[hidden] {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .header-inner {
+    min-height: 82px;
+    gap: 12px;
+  }
+
+  .official-header-logo {
+    width: 145px;
+    max-height: 62px;
+  }
+
+  .luxury-header.scrolled .official-header-logo {
+    width: 130px;
+  }
+
+  .official-footer-logo {
+    width: 185px;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        #07151bb5,
+        #07151b50
+      ),
+      linear-gradient(
+        180deg,
+        #07151b65,
+        transparent 40%
+      );
+  }
+}
+
+@media (max-width: 380px) {
+  .official-header-logo {
+    width: 115px;
+  }
+
+  .luxury-header.scrolled .official-header-logo {
+    width: 105px;
+  }
+
+  .header-book {
+    font-size: 9px;
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .official-header-logo,
+  .header-book,
+  .main-nav a::after,
+  .cinematic-control {
+    transition: none;
+  }
+}

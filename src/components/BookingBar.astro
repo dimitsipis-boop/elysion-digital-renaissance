@@ -1,66 +1,119 @@
 ---
 import { hotel } from '../config/hotel';
+import ReservationCalendar from './ReservationCalendar.astro';
 ---
-<section class="booking-bar" aria-label="Reservations">
-  <div>
-    <p class="eyebrow">YOUR AEGEAN ESCAPE</p>
-    <h2 class="display-heading">
-      Your stay begins here.
-    </h2>
-  </div>
+<section id="reservations" class="reservation-section">
+  <form
+    id="reservation-form"
+    class="reservation-form"
+    action={hotel.bookingUrl}
+    method="post"
+  >
+    <input type="hidden" name="rooms" value="1" />
 
-  <div class="booking-action">
-    <a class="signature-button"
-      href={hotel.bookingUrl}>
+    <input type="hidden" name="lang" value="en-GB" />
+
+    <div class="reservation-intro">
+      <span>YOUR AEGEAN ESCAPE</span>
+      <strong>Make it yours.</strong>
+    </div>
+
+    <label class="booking-field">
+      <span>ARRIVAL</span>
+      <input type="date" name="checkin" required />
+    </label>
+
+    <label class="booking-field">
+      <span>DEPARTURE</span>
+      <input type="date" name="checkout" required />
+    </label>
+
+    <label class="booking-field">
+      <span>ADULTS</span>
+      <select name="adults">
+        <option value="1">1 Adult</option>
+        <option value="2" selected>2 Adults</option>
+        <option value="3">3 Adults</option>
+        <option value="4">4 Adults</option>
+      </select>
+    </label>
+
+    <label class="booking-field">
+      <span>CHILDREN</span>
+      <select name="children">
+        <option value="0">0 Children</option>
+        <option value="1">1 Child</option>
+        <option value="2">2 Children</option>
+      </select>
+    </label>
+
+    <button class="availability-button" type="submit">
       Check availability
-    </a>
+      <span>↗</span>
+    </button>
+  </form>
 
-    <p>Reservations powered by WebHotelier</p>
+  <ReservationCalendar />
+
+  <div class="reservation-note">
+    <span>Secure reservations via WebHotelier</span>
+    <a href={hotel.bookingUrl}>Open booking engine ↗</a>
   </div>
 </section>
 
-<style>
-  .booking-bar {
-    background: var(--pearl);
-    padding: 38px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-    border-bottom: 1px solid #c5ab8040;
+<script>
+  const form = document.querySelector<HTMLFormElement>(
+    '#reservation-form'
+  );
+
+  const arrival = form?.querySelector<HTMLInputElement>(
+    '[name="checkin"]'
+  );
+
+  const departure = form?.querySelector<HTMLInputElement>(
+    '[name="checkout"]'
+  );
+
+  function formatDate(date: Date): string {
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      String(date.getDate()).padStart(2, '0')
+    ].join('-');
   }
 
-  .eyebrow {
-    color: #806b48;
+  function addDays(value: string, days: number): string {
+    const date = new Date(value + 'T12:00:00');
+    date.setDate(date.getDate() + days);
+    return formatDate(date);
   }
 
-  h2 {
-    font-size: clamp(1.7rem, 3vw, 2.8rem);
-    margin: 12px 0;
-  }
+  if (arrival && departure) {
+    const today = formatDate(new Date());
 
-  .booking-action {
-    text-align: center;
-  }
+    arrival.min = today;
+    arrival.max = addDays(today, 1095);
+    arrival.value = today;
 
-  .booking-action p {
-    font-size: .65rem;
-    color: var(--muted);
-  }
+    function synchronizeDates() {
+      if (!arrival || !departure || !arrival.value) {
+        return;
+      }
 
-  .signature-button {
-    background: var(--aegean);
-    color: var(--ivory);
-  }
+      departure.min = addDays(arrival.value, 1);
+      departure.max = addDays(arrival.value, 90);
 
-  .signature-button:hover {
-    background: var(--aegean-deep);
-  }
-
-  @media (max-width: 700px) {
-    .booking-bar {
-      flex-direction: column;
-      text-align: center;
+      if (
+        !departure.value ||
+        departure.value < departure.min ||
+        departure.value > departure.max
+      ) {
+        departure.value = departure.min;
+      }
     }
+
+    synchronizeDates();
+
+    arrival.addEventListener('change', synchronizeDates);
   }
-</style>
+</script>

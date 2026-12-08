@@ -1,0 +1,622 @@
+---
+import { rooms, sharedAmenities } from '../data/rooms';
+import { hotel } from '../config/hotel';
+
+const filters = [
+  { id: 'all', label: 'All accommodation' },
+  { id: 'room', label: 'Rooms' },
+  { id: 'suite', label: 'Suites' },
+  { id: 'accessible', label: 'Accessible' }
+];
+---
+
+<section
+  id="room-explorer"
+  class="room-explorer"
+  aria-labelledby="room-explorer-title"
+>
+  <div class="explorer-heading">
+    <p class="luxury-eyebrow">
+      THE ACCOMMODATION COLLECTION
+    </p>
+
+    <h2 id="room-explorer-title">
+      Find your <em>sanctuary.</em>
+    </h2>
+
+    <p>
+      Nine distinct accommodation categories.
+      Discover the space that feels right for you.
+    </p>
+  </div>
+
+  <div class="explorer-filters" aria-label="Filter accommodation">
+    {filters.map((filter) => (
+      <button
+        type="button"
+        data-room-filter={filter.id}
+        aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+      >
+        {filter.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="explorer-layout">
+
+    <div class="explorer-visual">
+      <img
+        src="/images/room.webp"
+        alt="General view of Elysion accommodation"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <span class="explorer-visual-label">
+        ELYSION ACCOMMODATION
+      </span>
+
+      <span class="explorer-photo-note">
+        Representative hotel photograph
+      </span>
+    </div>
+
+    <div class="explorer-information">
+
+      <div
+        class="explorer-counter"
+        aria-live="polite"
+      >
+        <span>THE COLLECTION</span>
+        <span id="room-counter">01 / 09</span>
+      </div>
+
+      <div id="room-panels">
+        {rooms.map((room, index) => (
+          <article
+            class="room-panel"
+            data-room-id={room.id}
+            data-room-category={room.category}
+            data-room-accessible={String(room.accessible)}
+            hidden={index !== 0}
+          >
+            <h3>{room.name}</h3>
+
+            <div class="room-specifications">
+              <div>
+                <strong>{room.area} m²</strong>
+                <span>SPACE</span>
+              </div>
+
+              <div>
+                <strong>{room.guests}</strong>
+                <span>GUESTS</span>
+              </div>
+
+              <div>
+                <strong>Aegean</strong>
+                <span>SEA VIEW</span>
+              </div>
+            </div>
+
+            <ul class="room-highlights">
+              {room.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+
+            <details class="room-amenities">
+              <summary>Accommodation amenities</summary>
+
+              <ul>
+                {sharedAmenities.map((amenity) => (
+                  <li>{amenity}</li>
+                ))}
+              </ul>
+            </details>
+
+            <a
+              class="room-reserve"
+              href={hotel.bookingUrl}
+            >
+              Check availability
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div class="explorer-controls">
+        <button
+          id="previous-room"
+          type="button"
+          aria-label="Previous accommodation"
+        >←</button>
+
+        <button
+          id="next-room"
+          type="button"
+          aria-label="Next accommodation"
+        >→</button>
+
+        <span>EXPLORE THE COLLECTION</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="room-directory">
+    {rooms.map((room, index) => (
+      <button
+        type="button"
+        data-room-select={room.id}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        <span>{String(index + 1).padStart(2, '0')}</span>
+        <span>{room.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <p class="explorer-booking-note">
+    Live availability and prices are provided
+    by our official WebHotelier booking engine.
+  </p>
+</section>
+
+<script>
+  const explorer = document.querySelector('#room-explorer');
+
+  if (explorer) {
+    const panels = Array.from(
+      explorer.querySelectorAll<HTMLElement>('.room-panel')
+    );
+
+    const filters = Array.from(
+      explorer.querySelectorAll<HTMLButtonElement>(
+        '[data-room-filter]'
+      )
+    );
+
+    const selectors = Array.from(
+      explorer.querySelectorAll<HTMLButtonElement>(
+        '[data-room-select]'
+      )
+    );
+
+    const previous = explorer.querySelector<HTMLButtonElement>(
+      '#previous-room'
+    );
+
+    const next = explorer.querySelector<HTMLButtonElement>(
+      '#next-room'
+    );
+
+    const counter = explorer.querySelector('#room-counter');
+
+    let visiblePanels = panels;
+    let activeIndex = 0;
+
+    function render() {
+      const current = visiblePanels[activeIndex];
+
+      if (!current) return;
+
+      panels.forEach((panel) => {
+        panel.hidden = panel !== current;
+      });
+
+      selectors.forEach((button) => {
+        const match = visiblePanels.find(
+          (panel) =>
+            panel.dataset.roomId === button.dataset.roomSelect
+        );
+
+        button.hidden = !match;
+
+        button.setAttribute(
+          'aria-pressed',
+          String(
+            button.dataset.roomSelect === current.dataset.roomId
+          )
+        );
+      });
+
+      if (counter) {
+        counter.textContent =
+          String(activeIndex + 1).padStart(2, '0') +
+          ' / ' +
+          String(visiblePanels.length).padStart(2, '0');
+      }
+
+      if (previous) {
+        previous.disabled = visiblePanels.length < 2;
+      }
+
+      if (next) {
+        next.disabled = visiblePanels.length < 2;
+      }
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.roomFilter;
+
+        visiblePanels = panels.filter((panel) => {
+          if (filter === 'all') return true;
+
+          if (filter === 'accessible') {
+            return panel.dataset.roomAccessible === 'true';
+          }
+
+          return panel.dataset.roomCategory === filter;
+        });
+
+        activeIndex = 0;
+
+        filters.forEach((item) => {
+          item.setAttribute(
+            'aria-pressed',
+            String(item === button)
+          );
+        });
+
+        render();
+      });
+    });
+
+    previous?.addEventListener('click', () => {
+      activeIndex =
+        (activeIndex + visiblePanels.length - 1) %
+        visiblePanels.length;
+
+      render();
+    });
+
+    next?.addEventListener('click', () => {
+      activeIndex =
+        (activeIndex + 1) % visiblePanels.length;
+
+      render();
+    });
+
+    selectors.forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = visiblePanels.findIndex(
+          (panel) =>
+            panel.dataset.roomId === button.dataset.roomSelect
+        );
+
+        if (index >= 0) {
+          activeIndex = index;
+          render();
+        }
+      });
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .room-explorer {
+    padding: clamp(70px, 8vw, 130px) 7%;
+    background: #eae5da;
+    color: #172a32;
+  }
+
+  .room-explorer [hidden] {
+    display: none !important;
+  }
+
+  .explorer-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 50px;
+  }
+
+  .explorer-heading h2 {
+    font: 400 clamp(2.8rem, 5vw, 5rem)
+      var(--font-display);
+    line-height: 1.1;
+    margin: 22px 0;
+  }
+
+  .explorer-heading em {
+    color: #806b48;
+  }
+
+  .explorer-heading > p:last-child {
+    color: #565e5b;
+    line-height: 1.9;
+    font-size: 15px;
+  }
+
+  .explorer-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+  }
+
+  .explorer-filters button {
+    background: transparent;
+    border: 1px solid #aa997b;
+    color: #172a32;
+    padding: 14px 22px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: .08em;
+    min-height: 44px;
+    transition: background .3s, color .3s;
+  }
+
+  .explorer-filters button[aria-pressed="true"] {
+    background: #172a32;
+    color: #fff;
+    border-color: #172a32;
+  }
+
+  .explorer-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background: #f7f4ed;
+    max-width: 1600px;
+    margin: auto;
+  }
+
+  .explorer-visual {
+    position: relative;
+    min-height: 580px;
+    overflow: hidden;
+    background: #172a32;
+  }
+
+  .explorer-visual img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+  }
+
+  .explorer-visual-label,
+  .explorer-photo-note {
+    position: absolute;
+    left: 25px;
+    color: white;
+    background: #10232bd9;
+    padding: 10px 15px;
+    font-size: 10px;
+  }
+
+  .explorer-visual-label {
+    top: 25px;
+    letter-spacing: .15em;
+  }
+
+  .explorer-photo-note {
+    bottom: 20px;
+  }
+
+  .explorer-information {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 4vw, 65px);
+    min-width: 0;
+  }
+
+  .explorer-counter {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #c5b495;
+    color: #806b48;
+    font-size: 10px;
+    letter-spacing: .15em;
+  }
+
+  .room-panel h3 {
+    font: 400 clamp(2rem, 3vw, 3.6rem)
+      var(--font-display);
+    line-height: 1.12;
+    margin: 35px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .room-specifications {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 25px 0;
+    border-block: 1px solid #c5b49570;
+  }
+
+  .room-specifications div {
+    display: grid;
+    gap: 8px;
+  }
+
+  .room-specifications strong {
+    font: 400 clamp(1.3rem, 2vw, 2rem)
+      var(--font-display);
+  }
+
+  .room-specifications span {
+    font-size: 9px;
+    color: #806b48;
+    letter-spacing: .12em;
+  }
+
+  .room-highlights {
+    padding-left: 18px;
+    line-height: 2;
+    font-size: 13px;
+  }
+
+  .room-highlights li::marker {
+    color: #a48d65;
+  }
+
+  .room-amenities {
+    border-top: 1px solid #c5b49570;
+    padding: 18px 0;
+    font-size: 13px;
+  }
+
+  .room-amenities summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .room-amenities ul {
+    padding-left: 18px;
+    line-height: 1.9;
+  }
+
+  .room-reserve {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #172a32;
+    color: white;
+    padding: 19px 25px;
+    margin: 15px 0 30px;
+    font-size: 11px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .room-reserve span {
+    color: #c8ae84;
+    font-size: 20px;
+  }
+
+  .explorer-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .explorer-controls button {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid #aa997b;
+    border-radius: 50%;
+    color: #172a32;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .explorer-controls button:disabled {
+    opacity: .35;
+    cursor: default;
+  }
+
+  .explorer-controls button:not(:disabled):hover {
+    background: #172a32;
+    color: white;
+  }
+
+  .explorer-controls > span {
+    margin-left: auto;
+    font-size: 9px;
+    letter-spacing: .13em;
+    color: #806b48;
+  }
+
+  .room-directory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: #c5b49570;
+    border: 1px solid #c5b49570;
+    margin: 25px auto 0;
+    max-width: 1600px;
+  }
+
+  .room-directory button {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 15px;
+    border: none;
+    background: #f7f4ed;
+    color: #172a32;
+    padding: 22px;
+    min-height: 75px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .room-directory button span:first-child {
+    color: #806b48;
+    font: 400 20px var(--font-display);
+  }
+
+  .room-directory button[aria-pressed="true"] {
+    background: #172a32;
+    color: white;
+  }
+
+  .room-directory button[aria-pressed="true"] span:first-child {
+    color: #c8ae84;
+  }
+
+  .explorer-booking-note {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #565e5b;
+    margin: 25px 0 0;
+  }
+
+  @media (max-width: 1000px) {
+    .explorer-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .explorer-visual {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+
+    .room-directory {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .room-explorer {
+      padding-inline: 5%;
+    }
+
+    .room-directory {
+      grid-template-columns: 1fr;
+    }
+
+    .explorer-filters {
+      gap: 8px;
+    }
+
+    .explorer-filters button {
+      font-size: 10px;
+      padding: 12px;
+    }
+
+    .explorer-information {
+      padding: 25px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .explorer-filters button {
+      transition: none;
+    }
+  }
+</style>

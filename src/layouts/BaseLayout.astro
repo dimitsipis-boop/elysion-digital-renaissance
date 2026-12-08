@@ -1,5 +1,15 @@
 ---
+import '@fontsource/gfs-didot';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
+import {
+  resolveLocale,
+  languageConfig
+} from '../i18n';
+
+const locale = resolveLocale(Astro.url.pathname);
+const language = languageConfig[locale];
+
 
 interface Props {
   title: string;
@@ -9,7 +19,7 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={language.documentLanguage} dir={language.direction}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport"
@@ -17,6 +27,15 @@ const { title, description } = Astro.props;
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#142832" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/brand/favicon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/brand/apple-touch-icon.png"
+    />
     <title>{title}</title>
   </head>
   <body>

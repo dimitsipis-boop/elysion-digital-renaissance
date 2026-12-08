@@ -1,0 +1,222 @@
+<section
+  class="signature-collection"
+  aria-labelledby="collection-title"
+>
+  <div class="collection-heading">
+    <p class="luxury-eyebrow">
+      THE ELYSION COLLECTION
+    </p>
+
+    <h2 id="collection-title">
+      Moments worth <em>keeping.</em>
+    </h2>
+
+    <p>
+      Discover the little things that make
+      every stay feel extraordinary.
+    </p>
+  </div>
+
+  <div class="collection-grid">
+
+    <figure class="collection-pool">
+      <div class="collection-image">
+        <img
+          src="/media/pool/garden-pool.webp"
+          alt="The Elysion swimming pool framed by greenery"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <span>01 — POOLSIDE</span>
+        <h3>A slower rhythm.</h3>
+      </figcaption>
+    </figure>
+
+    <figure class="collection-welcome">
+      <div class="collection-image">
+        <img
+          src="/media/lifestyle/welcome-treat.webp"
+          alt="Traditional welcome treats at Elysion Hotel"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <span>02 — HOSPITALITY</span>
+        <h3>A warm welcome.</h3>
+      </figcaption>
+    </figure>
+
+    <figure class="collection-garden">
+      <div class="collection-image">
+        <img
+          src="/media/exterior/garden-flowers.webp"
+          alt="Colourful flowers in the Elysion gardens"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <span>03 — NATURE</span>
+        <h3>In full bloom.</h3>
+      </figcaption>
+    </figure>
+
+    <figure class="collection-breakfast">
+      <div class="collection-image">
+        <img
+          src="/media/breakfast/breakfast-lounge.webp"
+          alt="The welcoming breakfast lounge at Elysion"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        <span>04 — AEGEAN MORNINGS</span>
+        <h3>Beautiful beginnings.</h3>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<style>
+  .signature-collection {
+    padding: clamp(70px, 8vw, 140px) 8%;
+    background: #eae5da;
+  }
+
+  .collection-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 75px;
+  }
+
+  .collection-heading h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 25px 0;
+  }
+
+  .collection-heading em {
+    color: #806b48;
+  }
+
+  .collection-heading > p:last-child {
+    color: #565e5b;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    column-gap: clamp(30px, 7vw, 120px);
+    row-gap: 65px;
+    max-width: 1500px;
+    margin: auto;
+  }
+
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .collection-welcome {
+    padding-top: 85px;
+  }
+
+  .collection-garden {
+    width: 82%;
+    justify-self: end;
+  }
+
+  .collection-breakfast {
+    padding-top: 40px;
+  }
+
+  .collection-image {
+    overflow: hidden;
+    background: #d3ccbe;
+    aspect-ratio: 4 / 3;
+  }
+
+  .collection-pool .collection-image {
+    aspect-ratio: 5 / 4;
+  }
+
+  .collection-welcome .collection-image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .collection-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 1.2s
+      cubic-bezier(.22, 1, .36, 1);
+  }
+
+  figure:hover img {
+    transform: scale(1.045);
+  }
+
+  figcaption {
+    padding: 22px 0;
+    border-bottom: 1px solid #b6a58a70;
+  }
+
+  figcaption span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    color: #806b48;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.4vw, 2.7rem);
+    font-weight: 400;
+    margin: 12px 0 5px;
+  }
+
+  @media (max-width: 800px) {
+    .collection-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .collection-welcome,
+    .collection-breakfast {
+      padding-top: 0;
+    }
+
+    .collection-garden {
+      width: 100%;
+    }
+
+    .collection-heading {
+      margin-bottom: 40px;
+    }
+
+    .signature-collection {
+      padding-left: 6%;
+      padding-right: 6%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-image img {
+      transition: none;
+    }
+
+    figure:hover img {
+      transform: none;
+    }
+  }
+</style>

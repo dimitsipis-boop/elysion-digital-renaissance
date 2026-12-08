@@ -1,0 +1,729 @@
+:root {
+  --luxury-dark: #10232b;
+  --luxury-gold: #c8ae84;
+  --luxury-paper: #f3efe7;
+  --luxury-ink: #203239;
+  --luxury-muted: #626963;
+}
+
+body {
+  background: var(--luxury-paper);
+  color: var(--luxury-ink);
+}
+
+section[id], article[id] {
+  scroll-margin-top: 110px;
+}
+
+.luxury-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  color: white;
+  transition: background .4s, box-shadow .4s;
+}
+
+.luxury-header.scrolled {
+  background: #10232bf5;
+  box-shadow: 0 5px 35px #00000012;
+}
+
+.header-inner {
+  min-height: 92px;
+  margin: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff30;
+  gap: 30px;
+}
+
+.brand {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+
+.brand-stars {
+  color: var(--luxury-gold);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  letter-spacing: .22em;
+}
+
+.brand-sub {
+  font-size: 8px;
+  letter-spacing: .32em;
+}
+
+.main-nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 46px);
+  font-size: 12px;
+}
+
+.main-nav a {
+  transition: color .25s;
+}
+
+.main-nav a:hover {
+  color: var(--luxury-gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.header-book {
+  padding: 14px 22px;
+  border: 1px solid #c8ae84a0;
+  color: var(--luxury-gold);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.header-book span {
+  margin-left: 18px;
+}
+
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  gap: 7px;
+  padding: 12px 4px;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary span {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: white;
+}
+
+.menu summary span:last-child {
+  width: 18px;
+}
+
+.menu-panel {
+  position: absolute;
+  right: 5%;
+  top: 100%;
+  width: min(390px, 90vw);
+  background: var(--luxury-dark);
+  padding: 40px;
+  display: grid;
+  gap: 22px;
+  box-shadow: 0 20px 60px #0003;
+}
+
+.menu-panel p {
+  color: var(--luxury-gold);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.menu-panel a {
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.hero {
+  position: relative;
+  min-height: 88svh;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url('/images/hero.webp') center / cover no-repeat,
+    radial-gradient(ellipse at 80% 30%, #789496, transparent 55%),
+    linear-gradient(130deg, #10232b, #416970);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #07151be0, #07151b60 65%, #07151b10),
+    linear-gradient(0deg, #07151b90, transparent 25%);
+}
+
+.hero-inner {
+  width: 100%;
+  padding: 150px 9% 85px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--luxury-gold);
+  font-size: 10px;
+  letter-spacing: .27em;
+}
+
+.hero-kicker span {
+  height: 1px;
+  width: 40px;
+  background: var(--luxury-gold);
+}
+
+.hero-main {
+  padding: 45px 0 50px;
+  animation: luxury-reveal 1.1s ease both;
+}
+
+.hero-category {
+  font-size: 10px;
+  letter-spacing: .25em;
+  color: #e7d7bd;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  margin: 22px 0;
+}
+
+.hero h1 em {
+  color: var(--luxury-gold);
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 360px;
+  line-height: 1.85;
+  font-size: 14px;
+  color: #efebe1;
+}
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+.explore-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--luxury-gold);
+  border-radius: 50%;
+  font-size: 20px;
+  transition: background .3s, color .3s;
+}
+
+.explore:hover .explore-icon {
+  background: var(--luxury-gold);
+  color: var(--luxury-dark);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: #dfd6c6;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff35;
+}
+
+.vertical-label {
+  position: absolute;
+  right: 2.8%;
+  top: 40%;
+  writing-mode: vertical-rl;
+  letter-spacing: .35em;
+  font-size: 9px;
+  color: var(--luxury-gold);
+}
+
+.preview-tag {
+  position: absolute;
+  right: 2%;
+  bottom: 14px;
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: #dfd6c6;
+}
+
+.reservation-section {
+  position: relative;
+  z-index: 5;
+  max-width: 1500px;
+  width: 90%;
+  margin: -38px auto 0;
+}
+
+.reservation-form {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr .8fr .8fr 1.25fr;
+  align-items: stretch;
+  background: #fff;
+  box-shadow: 0 20px 60px #10232b15;
+  min-height: 112px;
+}
+
+.reservation-intro {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  padding: 22px;
+}
+
+.reservation-intro span,
+.booking-field span {
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: #806b48;
+  font-weight: 600;
+}
+
+.reservation-intro strong {
+  font: 400 24px Georgia, serif;
+}
+
+.booking-field {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 22px 15px;
+  border-left: 1px solid #ddd7cd;
+}
+
+.booking-field input,
+.booking-field select {
+  border: none;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  color: var(--luxury-dark);
+  font-size: 13px;
+}
+
+.availability-button {
+  border: none;
+  background: var(--luxury-dark);
+  color: white;
+  padding: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: background .3s;
+}
+
+.availability-button:hover {
+  background: #3a555e;
+}
+
+.availability-button span {
+  font-size: 20px;
+  color: var(--luxury-gold);
+}
+
+.reservation-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  font-size: 10px;
+  color: var(--luxury-muted);
+}
+
+.reservation-note a {
+  text-decoration: underline;
+}
+
+.editorial-welcome {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  align-items: center;
+  padding: 105px 8%;
+  gap: 45px;
+  overflow: hidden;
+}
+
+.welcome-side {
+  font-size: 10px;
+  letter-spacing: .15em;
+  line-height: 2;
+  color: #806b48;
+}
+
+.gold-line {
+  height: 70px;
+  width: 1px;
+  background: var(--luxury-gold);
+  margin: 25px 0;
+}
+
+.luxury-eyebrow {
+  color: #806b48;
+  font-size: 10px;
+  letter-spacing: .24em;
+  font-weight: 600;
+}
+
+.welcome-main h2,
+.story-copy h2,
+.closing-experience h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.5vw, 4.8rem);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  margin: 24px 0;
+}
+
+.welcome-main h2 em {
+  color: #806b48;
+}
+
+.welcome-copy,
+.story-description {
+  line-height: 1.95;
+  color: var(--luxury-muted);
+  font-size: 15px;
+  max-width: 490px;
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 25px;
+  align-items: center;
+  border-bottom: 1px solid #a48d65;
+  padding: 14px 0;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.text-link span {
+  font-size: 17px;
+  transition: transform .3s;
+}
+
+.text-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+.welcome-mark {
+  font-family: Georgia, serif;
+  font-size: clamp(100px, 20vw, 280px);
+  color: #b7a28330;
+  text-align: right;
+}
+
+.hotel-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 8% 95px;
+  border-top: 1px solid #b7a28370;
+  border-bottom: 1px solid #b7a28370;
+}
+
+.hotel-facts div {
+  padding: 35px 20px;
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  border-right: 1px solid #b7a28350;
+}
+
+.hotel-facts div:last-child {
+  border: none;
+}
+
+.hotel-facts strong {
+  font: 400 clamp(26px, 3vw, 44px) Georgia, serif;
+}
+
+.hotel-facts span {
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: #806b48;
+}
+
+.editorial-stories {
+  padding: 0 8% 100px;
+  display: grid;
+  gap: 110px;
+}
+
+.editorial-story {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 7vw, 120px);
+}
+
+.story-visual {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background:
+    url('/images/room.webp') center / cover no-repeat,
+    linear-gradient(135deg, #29414b, #80999b);
+}
+
+.story-visual.dining {
+  background:
+    url('/images/dining.webp') center / cover no-repeat,
+    linear-gradient(135deg, #73614a, #c0aa8c);
+}
+
+.story-visual.lesvos {
+  background:
+    url('/images/lesvos.webp') center / cover no-repeat,
+    linear-gradient(135deg, #3c5548, #9eaa8e);
+}
+
+.story-visual::before {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #ffffff45;
+  pointer-events: none;
+}
+
+.story-index {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  font: 400 50px Georgia, serif;
+  color: #fff;
+}
+
+.asset-label {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: white;
+}
+
+.story-copy h2 {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+}
+
+.editorial-story.reverse .story-visual {
+  order: 2;
+}
+
+.closing-experience {
+  padding: 110px 24px;
+  text-align: center;
+  background: var(--luxury-dark);
+  color: var(--luxury-paper);
+}
+
+.closing-experience .luxury-eyebrow,
+.closing-experience em {
+  color: var(--luxury-gold);
+}
+
+.closing-button {
+  display: inline-flex;
+  border: 1px solid var(--luxury-gold);
+  color: var(--luxury-gold);
+  padding: 18px 30px;
+  margin-top: 15px;
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.luxury-footer {
+  background: #0c1b21;
+  color: #e2ded6;
+  padding: 60px 8% 25px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-main .luxury-eyebrow {
+  color: var(--luxury-gold);
+}
+
+.footer-main a {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.footer-logo {
+  color: var(--luxury-gold);
+  font: 400 30px Georgia, serif;
+  letter-spacing: .23em;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 25px;
+  margin-top: 50px;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+@keyframes luxury-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .reservation-form {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .reservation-intro {
+    border-bottom: 1px solid #ddd7cd;
+  }
+}
+
+@media (max-width: 800px) {
+  .main-nav {
+    display: none;
+  }
+
+  .header-inner {
+    min-height: 78px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 21px;
+  }
+
+  .header-book {
+    padding: 10px;
+  }
+
+  .hero-inner {
+    padding: 125px 7% 75px;
+  }
+
+  .hero {
+    min-height: 85svh;
+  }
+
+  .vertical-label {
+    display: none;
+  }
+
+  .reservation-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reservation-intro,
+  .availability-button {
+    grid-column: 1 / -1;
+  }
+
+  .editorial-welcome {
+    grid-template-columns: 1fr;
+    padding: 75px 7%;
+    gap: 15px;
+  }
+
+  .welcome-side,
+  .welcome-mark {
+    display: none;
+  }
+
+  .hotel-facts {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 65px;
+  }
+
+  .hotel-facts div {
+    border-bottom: 1px solid #b7a28350;
+  }
+
+  .editorial-stories {
+    padding: 0 7% 70px;
+    gap: 70px;
+  }
+
+  .editorial-story {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .editorial-story.reverse .story-visual {
+    order: 0;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

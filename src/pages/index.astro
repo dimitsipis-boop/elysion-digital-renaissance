@@ -3,36 +3,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import BookingBar from '../components/BookingBar.astro';
+import RoomExplorer from '../components/RoomExplorer.astro';
+import SignatureCollection from '../components/SignatureCollection.astro';
 import { hotel } from '../config/hotel';
+import '../styles/luxury.css';
+import '../styles/cinematic.css';
+import '../styles/brand.css';
+import '../styles/signature.css';
+import '../styles/navigation.css';
 
-const experiences = [
+const stories = [
   {
     id: 'stay',
     number: '01',
-    title: 'The art of staying',
-    category: 'Accommodation',
-    description: 'Spaces designed for rest and relaxation.'
+    category: 'ROOMS & SUITES',
+    title: 'The luxury of slowing down.',
+    description: 'Spacious interiors, private balconies and the timeless presence of the Aegean.',
+    image: 'room',
+    action: 'Explore accommodation',
+    url: '#room-explorer'
   },
   {
     id: 'dining',
     number: '02',
-    title: 'A taste of the Aegean',
-    category: 'Gastronomy',
-    description: 'Discover the pleasures of Mediterranean hospitality.'
+    category: 'GASTRONOMY',
+    title: 'Rooted in flavour.',
+    description: 'Mediterranean cuisine, local ingredients and the pleasure of sharing something authentic.',
+    image: 'dining',
+    action: 'Discover our gastronomy',
+    url: 'https://www.elysion.gr/'
   },
   {
     id: 'discover',
     number: '03',
-    title: 'Beyond the ordinary',
-    category: 'Discover Lesvos',
-    description: 'An island of landscapes, stories and authentic experiences.'
+    category: 'DESTINATION',
+    title: 'An island with a soul.',
+    description: 'Discover the landscapes, traditions and quiet beauty of Lesvos.',
+    image: 'lesvos',
+    action: 'Discover Lesvos',
+    url: 'https://www.elysion.gr/'
   }
 ];
 ---
 
 <BaseLayout
-  title="Elysion Hotel | Aegean Elegance"
-  description="Discover Elysion Hotel in Mytilene, Lesvos, Greece."
+  title="Elysion Hotel | Somewhere Extraordinary"
+  description="Discover Elysion Hotel in Mytilene, Lesvos."
 >
   <Header />
 
@@ -40,184 +56,138 @@ const experiences = [
     <Hero />
     <BookingBar />
 
-    <section id="welcome" class="welcome">
-      <p class="eyebrow">WELCOME TO ELYSION</p>
+    <section id="welcome" class="editorial-welcome">
+      <div class="welcome-side">
+        <span>01 / THE PHILOSOPHY</span>
+        <div class="gold-line"></div>
+        <span>NEAPOLI<br />MYTILENE<br />LESVOS</span>
+      </div>
 
-      <h2 class="display-heading">
-        More than a destination.<br />
-        <em>A feeling.</em>
-      </h2>
+      <div class="welcome-main">
+        <p class="luxury-eyebrow">WELCOME TO ELYSION</p>
 
-      <div class="divider"></div>
+        <h2>
+          Hospitality is<br />
+          <em>an art form.</em>
+        </h2>
 
-      <p class="introduction">
-        On the island of Lesvos, discover a place
-        where thoughtful hospitality meets
-        the timeless beauty of the Aegean.
-      </p>
+        <p class="welcome-copy">
+          A meeting of understated elegance and
+          authentic Greek hospitality. A place where
+          the rhythms of the Aegean invite you to
+          experience life a little differently.
+        </p>
+
+        <a class="text-link" href={hotel.bookingUrl}>
+          Discover your stay <span>↗</span>
+        </a>
+      </div>
+
+      <div class="welcome-mark" aria-hidden="true">
+        E
+      </div>
     </section>
 
-    <section class="experiences"
-      aria-label="Discover our experiences">
-      {experiences.map((experience) => (
-        <article id={experience.id}>
-          <div class="experience-visual">
-            <span>{experience.number}</span>
-            <small>Photography pending approval</small>
+    <section class="hotel-facts" aria-label="Hotel highlights">
+      <div>
+        <strong>35</strong>
+        <span>ROOMS & SUITES</span>
+      </div>
+
+      <div>
+        <strong>5</strong>
+        <span>STAR HOSPITALITY</span>
+      </div>
+
+      <div>
+        <strong>24h</strong>
+        <span>RECEPTION</span>
+      </div>
+
+      <div>
+        <strong>Aegean</strong>
+        <span>SEA VIEWS</span>
+      </div>
+    </section>
+
+    <section class="editorial-stories">
+      {stories.map((story, index) => (
+        <article
+          id={story.id}
+          class:list={[
+            'editorial-story',
+            { reverse: index % 2 !== 0 }
+          ]}
+        >
+          <div class:list={['story-visual', story.image]}>
+            <span class="story-index">{story.number}</span>
+            
           </div>
 
-          <div class="experience-content">
-            <p class="eyebrow">{experience.category}</p>
+          <div class="story-copy">
+            <p class="luxury-eyebrow">
+              {story.number} / {story.category}
+            </p>
 
-            <h2 class="display-heading">
-              {experience.title}
-            </h2>
+            <h2>{story.title}</h2>
 
-            <p>{experience.description}</p>
+            <p class="story-description">
+              {story.description}
+            </p>
+
+            <a class="text-link" href={story.url}>
+              {story.action} <span>↗</span>
+            </a>
           </div>
         </article>
       ))}
     </section>
+
+    <SignatureCollection />
+
+    <RoomExplorer />
+
+    <section class="closing-experience">
+      <p class="luxury-eyebrow">YOUR NEXT CHAPTER</p>
+      <h2>Memories begin<br /><em>here.</em></h2>
+      <a href={hotel.bookingUrl} class="closing-button">
+        Reserve your stay ↗
+      </a>
+    </section>
   </main>
 
-  <footer>
-    <p class="footer-brand">ELYSION</p>
-    <p>{hotel.location}</p>
-    <a href={hotel.bookingUrl}>Reservations</a>
-    <p class="preview">
-      Digital Renaissance — Development Preview
-    </p>
+  <footer class="luxury-footer">
+    <div class="footer-main">
+      <div>
+        <img
+          class="official-footer-logo"
+          src="/brand/logo-white.png"
+          alt="Elysion Hotel"
+          loading="lazy"
+        />
+        <p>HOTEL · LESVOS · GREECE</p>
+      </div>
+
+      <div>
+        <p class="luxury-eyebrow">FIND US</p>
+        <p>{hotel.location}</p>
+        <a href="tel:+302251061531">
+          +30 22510 61531
+        </a>
+      </div>
+
+      <div>
+        <p class="luxury-eyebrow">EXPLORE</p>
+        <a href="#stay">Accommodation</a>
+        <a href="#dining">Gastronomy</a>
+        <a href="#discover">Lesvos</a>
+        <a href={hotel.bookingUrl}>Reservations ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>ELYSION HOTEL</span>
+      <span>Digital Renaissance · Private Preview</span>
+    </div>
   </footer>
 </BaseLayout>
-
-<style>
-  .welcome {
-    padding: 120px 24px;
-    text-align: center;
-  }
-
-  .welcome .eyebrow {
-    color: #806b48;
-  }
-
-  .welcome h2 {
-    font-size: clamp(2.4rem, 5vw, 5rem);
-    margin: 25px 0;
-    color: var(--aegean);
-  }
-
-  .welcome em {
-    color: #806b48;
-  }
-
-  .divider {
-    width: 60px;
-    height: 1px;
-    background: var(--champagne);
-    margin: 35px auto;
-  }
-
-  .introduction {
-    max-width: 620px;
-    margin: auto;
-    color: var(--muted);
-    line-height: 2;
-  }
-
-  .experiences {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    max-width: var(--container);
-    margin: auto;
-    padding: 0 5% 100px;
-  }
-
-  article {
-    min-width: 0;
-    background: var(--pearl);
-  }
-
-  .experience-visual {
-    aspect-ratio: 4 / 3;
-    background: linear-gradient(145deg, #193641, #55747a);
-    color: var(--champagne);
-    display: grid;
-    place-content: center;
-    text-align: center;
-    gap: 12px;
-  }
-
-  .experience-visual span {
-    font-family: var(--font-display);
-    font-size: 4rem;
-  }
-
-  .experience-visual small {
-    font-size: .6rem;
-    letter-spacing: .12em;
-  }
-
-  article:nth-child(2) .experience-visual {
-    background: linear-gradient(145deg, #665744, #aa9576);
-    color: var(--ivory);
-  }
-
-  article:nth-child(3) .experience-visual {
-    background: linear-gradient(145deg, #30483e, #82917b);
-    color: var(--ivory);
-  }
-
-  .experience-content {
-    padding: 30px;
-  }
-
-  .experience-content .eyebrow {
-    color: #806b48;
-  }
-
-  .experience-content h2 {
-    font-size: 2rem;
-    color: var(--aegean);
-  }
-
-  .experience-content p {
-    line-height: 1.8;
-  }
-
-  footer {
-    background: var(--aegean-deep);
-    color: var(--ivory);
-    padding: 70px 24px;
-    text-align: center;
-    font-size: .85rem;
-    line-height: 1.8;
-  }
-
-  .footer-brand {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    letter-spacing: .3em;
-    color: var(--champagne);
-  }
-
-  footer a {
-    text-decoration: underline;
-  }
-
-  .preview {
-    margin-top: 40px;
-    color: var(--champagne);
-    font-size: .65rem;
-  }
-
-  @media (max-width: 850px) {
-    .experiences {
-      grid-template-columns: 1fr;
-    }
-
-    .welcome {
-      padding: 80px 24px;
-    }
-  }
-</style>

@@ -1,110 +1,342 @@
 ---
 import { hotel } from '../config/hotel';
+
+const destinations = [
+  {
+    number: '01',
+    title: 'The Hotel',
+    href: '#welcome',
+    image: '/images/hero.webp',
+    caption: 'An invitation to the Aegean'
+  },
+  {
+    number: '02',
+    title: 'Rooms & Suites',
+    href: '#stay',
+    image: '/images/room.webp',
+    caption: 'The art of staying'
+  },
+  {
+    number: '03',
+    title: 'Gastronomy',
+    href: '#dining',
+    image: '/images/dining.webp',
+    caption: 'Rooted in flavour'
+  },
+  {
+    number: '04',
+    title: 'Discover Lesvos',
+    href: '#discover',
+    image: '/images/lesvos.webp',
+    caption: 'An island with a soul'
+  }
+];
 ---
-<header class="header">
-  <a href="/" class="brand" aria-label="Elysion Hotel home">
-    <span class="brand-name">ELYSION</span>
-    <span class="brand-subtitle">HOTEL · LESVOS</span>
-  </a>
 
-  <nav class="desktop-nav" aria-label="Main navigation">
-    <a href="#welcome">The Hotel</a>
-    <a href="#stay">Accommodation</a>
-    <a href="#dining">Gastronomy</a>
-    <a href="#discover">Discover Lesvos</a>
-  </nav>
+<header class="luxury-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Elysion Hotel home">
+      <img
+        class="official-header-logo"
+        src="/brand/logo-white.png"
+        alt="Elysion Hotel"
+        loading="eager"
+      />
+    </a>
 
-  <a class="signature-button book"
-    href={hotel.bookingUrl}>
-    Book your stay
-  </a>
-
-  <details class="mobile-menu">
-    <summary>Menu</summary>
-    <nav aria-label="Mobile navigation">
-      <a href="#welcome">The Hotel</a>
-      <a href="#stay">Accommodation</a>
-      <a href="#dining">Gastronomy</a>
-      <a href="#discover">Discover Lesvos</a>
-      <a href={hotel.bookingUrl}>Book your stay</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      {destinations.map((destination) => (
+        <a href={destination.href}>
+          {destination.title}
+        </a>
+      ))}
     </nav>
-  </details>
+
+    <div class="header-actions">
+      <a class="header-book" href={hotel.bookingUrl}>
+        Reserve <span aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        type="button"
+        id="open-navigation"
+        class="navigation-trigger"
+        aria-label="Open navigation"
+        aria-haspopup="dialog"
+        aria-controls="immersive-navigation"
+        aria-expanded="false"
+      >
+        <span class="trigger-label">Menu</span>
+        <span class="trigger-lines" aria-hidden="true">
+          <i></i>
+          <i></i>
+        </span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<style>
-  .header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 30px 5%;
-    color: var(--ivory);
-    border-bottom: 1px solid #ffffff20;
+<dialog
+  id="immersive-navigation"
+  class="immersive-navigation"
+  aria-labelledby="navigation-title"
+>
+  <div class="navigation-shell">
+
+    <div class="navigation-top">
+      <a href="/" aria-label="Elysion Hotel home">
+        <img
+          src="/brand/logo-white.png"
+          class="navigation-logo"
+          alt="Elysion Hotel"
+        />
+      </a>
+
+      <button
+        type="button"
+        id="close-navigation"
+        class="navigation-close"
+        aria-label="Close navigation"
+      >
+        <span>Close</span>
+        <span class="close-symbol" aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="navigation-content">
+
+      <div class="navigation-links">
+        <p id="navigation-title" class="navigation-eyebrow">
+          DISCOVER THE ELYSION EXPERIENCE
+        </p>
+
+        <nav aria-label="Explore Elysion">
+          {destinations.map((destination) => (
+            <a
+              class="immersive-link"
+              href={destination.href}
+              data-image={destination.image}
+              data-caption={destination.caption}
+              data-number={destination.number}
+            >
+              <span class="navigation-number">
+                {destination.number}
+              </span>
+
+              <span class="navigation-link-title">
+                {destination.title}
+              </span>
+
+              <span class="navigation-arrow"
+                aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+
+        <a class="navigation-reserve" href={hotel.bookingUrl}>
+          Reserve your experience
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="navigation-visual" aria-hidden="true">
+        <div class="navigation-image-frame">
+          <img
+            id="navigation-image"
+            src="/images/hero.webp"
+            alt=""
+            loading="lazy"
+          />
+
+          <div class="navigation-image-overlay"></div>
+
+          <span id="navigation-image-number">01</span>
+        </div>
+
+        <div class="navigation-image-caption">
+          <span id="navigation-caption">
+            An invitation to the Aegean
+          </span>
+          <span>ELYSION COLLECTION</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="navigation-footer">
+      <span>MYTILENE · LESVOS · GREECE</span>
+      <span>THE ART OF AUTHENTIC HOSPITALITY</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const header = document.querySelector('.luxury-header');
+
+  const dialog = document.querySelector<HTMLDialogElement>(
+    '#immersive-navigation'
+  );
+
+  const openButton = document.querySelector<HTMLButtonElement>(
+    '#open-navigation'
+  );
+
+  const closeButton = document.querySelector<HTMLButtonElement>(
+    '#close-navigation'
+  );
+
+  const image = document.querySelector<HTMLImageElement>(
+    '#navigation-image'
+  );
+
+  const caption = document.querySelector('#navigation-caption');
+
+  const number = document.querySelector(
+    '#navigation-image-number'
+  );
+
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(
+      '.immersive-link'
+    )
+  );
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  let imageRequest = 0;
+
+  const updateHeader = () => {
+    header?.classList.toggle(
+      'scrolled',
+      window.scrollY > 50
+    );
+  };
+
+  updateHeader();
+
+  window.addEventListener('scroll', updateHeader, {
+    passive: true
+  });
+
+  function selectDestination(link: HTMLAnchorElement) {
+    const source = link.dataset.image;
+
+    if (!source || !image) return;
+
+    const request = ++imageRequest;
+
+    const preload = new Image();
+
+    preload.onload = () => {
+      if (request !== imageRequest) return;
+
+      image.getAnimations().forEach(
+        (animation) => animation.cancel()
+      );
+
+      image.src = source;
+
+      if (caption) {
+        caption.textContent = link.dataset.caption ?? '';
+      }
+
+      if (number) {
+        number.textContent = link.dataset.number ?? '';
+      }
+
+      links.forEach((item) => {
+        item.classList.toggle(
+          'is-previewed',
+          item === link
+        );
+      });
+
+      if (!reducedMotion.matches) {
+        image.animate(
+          [
+            { opacity: .35, transform: 'scale(1.035)' },
+            { opacity: 1, transform: 'scale(1)' }
+          ],
+          {
+            duration: 550,
+            easing: 'cubic-bezier(.22,1,.36,1)'
+          }
+        );
+      }
+    };
+
+    preload.src = source;
   }
 
-  .brand {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    gap: 7px;
-  }
+  openButton?.addEventListener('click', () => {
+    if (!dialog || dialog.open) return;
 
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    letter-spacing: .23em;
-  }
+    dialog.showModal();
 
-  .brand-subtitle {
-    font-size: .55rem;
-    letter-spacing: .3em;
-    color: var(--champagne);
-  }
+    document.documentElement.classList.add(
+      'navigation-open'
+    );
 
-  .desktop-nav {
-    display: flex;
-    gap: 30px;
-    font-size: .78rem;
-  }
+    openButton.setAttribute('aria-expanded', 'true');
 
-  .desktop-nav a:hover {
-    color: var(--champagne);
-  }
+    closeButton?.focus();
+  });
 
-  .mobile-menu {
-    display: none;
-  }
+  closeButton?.addEventListener('click', () => {
+    dialog?.close();
+  });
 
-  @media (max-width: 1000px) {
-    .desktop-nav, .book {
-      display: none;
-    }
+  dialog?.addEventListener('close', () => {
+    imageRequest++;
 
-    .mobile-menu {
-      display: block;
-    }
+    document.documentElement.classList.remove(
+      'navigation-open'
+    );
 
-    summary {
-      cursor: pointer;
-      padding: 12px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      font-size: .75rem;
-    }
+    openButton?.setAttribute('aria-expanded', 'false');
 
-    .mobile-menu nav {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: var(--aegean-deep);
-      padding: 30px;
-      display: grid;
-      gap: 24px;
-    }
-  }
-</style>
+    openButton?.focus({
+      preventScroll: true
+    });
+  });
+
+  links.forEach((link) => {
+    link.addEventListener('pointerenter', () => {
+      selectDestination(link);
+    });
+
+    link.addEventListener('focus', () => {
+      selectDestination(link);
+    });
+
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(
+        link.hash
+      );
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      dialog?.close();
+
+      requestAnimationFrame(() => {
+        history.replaceState(null, '', link.hash);
+
+        target.setAttribute('tabindex', '-1');
+
+        if (target instanceof HTMLElement) {
+          target.focus({ preventScroll: true });
+        }
+
+        target.scrollIntoView({
+          behavior: reducedMotion.matches
+            ? 'auto'
+            : 'smooth'
+        });
+      });
+    });
+  });
+</script>

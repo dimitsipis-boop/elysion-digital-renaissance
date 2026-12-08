@@ -1,0 +1,328 @@
+:root {
+  --font-display:
+    'GFS Didot', Georgia, serif;
+
+  --font-body:
+    'Manrope Variable', Arial, sans-serif;
+
+  --signature-gold: #cbb38e;
+  --signature-paper: #f7f4ed;
+  --signature-ink: #172a32;
+
+  --signature-ease:
+    cubic-bezier(.22, 1, .36, 1);
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--signature-paper);
+  color: var(--signature-ink);
+}
+
+button,
+input,
+select {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+.display-heading,
+.hero h1,
+.welcome-main h2,
+.story-copy h2,
+.closing-experience h2,
+.reservation-intro strong,
+.hotel-facts strong,
+.welcome-mark,
+.story-index,
+.menu-panel a {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* Navigation refinement */
+
+.header-inner {
+  min-height: 100px;
+}
+
+.main-nav {
+  gap: clamp(24px, 3.2vw, 52px);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.header-book {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+/* Cinematic typography */
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.8vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  margin: 24px 0;
+  text-wrap: balance;
+}
+
+.hero h1 em {
+  color: #dec6a1;
+}
+
+.hero-category {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .25em;
+}
+
+.hero-description {
+  max-width: 430px;
+  line-height: 1.9;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      #07151bc9 0%,
+      #07151b7a 35%,
+      #07151b15 78%
+    ),
+    linear-gradient(
+      180deg,
+      #07151b88 0%,
+      transparent 35%,
+      transparent 65%,
+      #07151b8c 100%
+    );
+}
+
+/* Editorial experience */
+
+.editorial-welcome {
+  padding-top: clamp(75px, 8vw, 135px);
+  padding-bottom: clamp(75px, 8vw, 135px);
+}
+
+.welcome-main h2 {
+  font-size: clamp(2.6rem, 4.5vw, 5rem);
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+
+.story-copy h2 {
+  font-size: clamp(2.25rem, 3.5vw, 4rem);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.luxury-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.welcome-copy,
+.story-description {
+  font-size: 15px;
+  line-height: 1.95;
+  color: #565e5b;
+}
+
+.editorial-stories {
+  gap: clamp(70px, 8vw, 140px);
+}
+
+/* Booking form */
+
+.reservation-form {
+  min-height: 120px;
+  box-shadow: 0 25px 70px #10232b18;
+}
+
+.reservation-intro strong {
+  font-size: 28px;
+}
+
+.booking-field span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.booking-field input,
+.booking-field select {
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.booking-field {
+  transition: background .3s ease;
+}
+
+.booking-field:focus-within {
+  background: #f6f1e7;
+}
+
+.availability-button {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.availability-button span {
+  transition: transform .35s var(--signature-ease);
+}
+
+.availability-button:hover span {
+  transform: translate(4px, -4px);
+}
+
+/* Refined image presentation */
+
+.story-visual {
+  transition:
+    background-size .8s var(--signature-ease),
+    box-shadow .6s var(--signature-ease);
+  background-size: cover;
+}
+
+.story-visual:hover {
+  box-shadow: 0 25px 70px #10232b20;
+}
+
+.story-index {
+  font-size: 42px;
+}
+
+/* Editorial links */
+
+.text-link {
+  position: relative;
+  font-weight: 600;
+  font-size: 11px;
+  border-bottom-color: #b7a17b;
+}
+
+.text-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--signature-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--signature-ease);
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Premium focus treatment */
+
+:focus-visible {
+  outline: 2px solid #b39769;
+  outline-offset: 5px;
+}
+
+/* Footer */
+
+.luxury-footer {
+  padding-top: 85px;
+}
+
+.footer-main {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.footer-main a:hover {
+  color: var(--signature-gold);
+}
+
+/* Responsive experience */
+
+@media (max-width: 800px) {
+  .header-inner {
+    min-height: 82px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 8vw, 4.5rem);
+    letter-spacing: -.025em;
+  }
+
+  .hero-category {
+    font-size: 10px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        #07151bc0,
+        #07151b50
+      ),
+      linear-gradient(
+        180deg,
+        #07151b80,
+        transparent 40%
+      );
+  }
+
+  .reservation-intro strong {
+    font-size: 25px;
+  }
+
+  .story-copy h2 {
+    font-size: clamp(2.1rem, 6vw, 3rem);
+  }
+
+  .luxury-footer {
+    padding-top: 55px;
+  }
+
+  .booking-field {
+    padding: 18px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero-inner {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

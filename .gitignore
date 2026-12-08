@@ -6,3 +6,7 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+/review/
+
+/elysion-media-batch-01.zip

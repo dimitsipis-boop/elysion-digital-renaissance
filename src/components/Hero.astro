@@ -1,149 +1,108 @@
 ---
-import { hotel } from '../config/hotel';
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="visual-lines" aria-hidden="true"></div>
+  
+<div class="cinematic-gallery" aria-hidden="true">
+  <div class="cinematic-slide slide-one"></div>
+  <div class="cinematic-slide slide-two"></div>
+  <div class="cinematic-slide slide-three"></div>
+  <div class="cinematic-slide slide-four"></div>
+</div>
 
-  <div class="hero-content">
-    <p class="eyebrow">MYTILENE · LESVOS · GREECE</p>
+<button
+  type="button"
+  class="cinematic-control"
+  aria-pressed="false"
+  hidden
+>
+  Pause slideshow
+</button>
 
-    <div class="ornament" aria-hidden="true"></div>
+  <div class="hero-overlay"></div>
 
-    <h1 id="hero-title" class="display-heading">
-      The art of<br />
-      <em>being somewhere.</em>
-    </h1>
+  <div class="hero-inner">
+    <div class="hero-kicker">
+      <span></span>
+      LESVOS · GREECE
+    </div>
 
-    <p class="hero-description">
-      Discover a quieter kind of luxury.
-      An invitation to experience the Aegean.
-    </p>
+    <div class="hero-main">
+      <p class="hero-category">
+        AN INVITATION TO THE AEGEAN
+      </p>
 
-    <a class="signature-button"
-      href={hotel.bookingUrl}>
-      Reserve your experience
-    </a>
+      <h1 id="hero-title">
+        Somewhere<br />
+        <em>extraordinary.</em>
+      </h1>
+
+      <p class="hero-description">
+        Mediterranean elegance.
+        Authentic hospitality.
+        A place to truly belong.
+      </p>
+
+      <a href="#welcome" class="explore">
+        <span class="explore-icon">↗</span>
+        Explore Elysion
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>01 — THE ELYSION EXPERIENCE</span>
+      <a href="#welcome">SCROLL TO DISCOVER ↓</a>
+    </div>
   </div>
 
-  <a class="scroll-link" href="#welcome">
-    Discover Elysion
-    <span aria-hidden="true">↓</span>
-  </a>
+  <div class="vertical-label">
+    THE BEAUTY OF SIMPLICITY
+  </div>
 
-  <span class="preview-label">
-    Development preview · Visual concept
+  <span class="preview-tag">
+    PRIVATE DESIGN PREVIEW
   </span>
 </section>
 
-<style>
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    padding: 150px 24px 110px;
-    color: var(--ivory);
-    background:
-      radial-gradient(
-        ellipse at 72% 20%,
-        #52747c66,
-        transparent 60%
-      ),
-      linear-gradient(
-        145deg,
-        #0c1920,
-        #234550 60%,
-        #142832
+
+<script>
+  const gallery = document.querySelector('.cinematic-gallery');
+  const control = document.querySelector<HTMLButtonElement>(
+    '.cinematic-control'
+  );
+
+  const preference = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  if (gallery && control) {
+    let paused = false;
+
+    const synchronize = () => {
+      control.hidden = preference.matches;
+
+      gallery.classList.toggle(
+        'is-paused',
+        paused || preference.matches
       );
-  }
+    };
 
-  .visual-lines {
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #c5ab8025;
-    pointer-events: none;
-  }
+    control.addEventListener('click', () => {
+      paused = !paused;
 
-  .hero-content {
-    position: relative;
-    text-align: center;
-    max-width: 1000px;
-    animation: reveal 900ms ease both;
-  }
+      control.setAttribute(
+        'aria-pressed',
+        String(paused)
+      );
 
-  .eyebrow {
-    color: var(--champagne);
-  }
+      control.textContent = paused
+        ? 'Resume slideshow'
+        : 'Pause slideshow';
 
-  .ornament {
-    width: 1px;
-    height: 45px;
-    background: var(--champagne);
-    margin: 24px auto;
-  }
+      synchronize();
+    });
 
-  h1 {
-    font-size: clamp(3rem, 7.5vw, 8rem);
-    margin: 0 0 26px;
-  }
+    preference.addEventListener('change', synchronize);
 
-  h1 em {
-    font-weight: 400;
-    color: var(--champagne);
+    synchronize();
   }
-
-  .hero-description {
-    font-size: clamp(.9rem, 1.5vw, 1.05rem);
-    line-height: 1.9;
-    color: #e7e2d9;
-    max-width: 480px;
-    margin: 0 auto 36px;
-  }
-
-  .scroll-link {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: grid;
-    gap: 12px;
-    text-align: center;
-    font-size: .63rem;
-    text-transform: uppercase;
-    letter-spacing: .2em;
-  }
-
-  .scroll-link span {
-    font-size: 1.3rem;
-    color: var(--champagne);
-  }
-
-  .preview-label {
-    position: absolute;
-    bottom: 22px;
-    right: 24px;
-    color: var(--champagne);
-    font-size: .6rem;
-  }
-
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (max-width: 700px) {
-    .preview-label {
-      top: 115px;
-      bottom: auto;
-      right: 20px;
-    }
-  }
-</style>
+</script>
