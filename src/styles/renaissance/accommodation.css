@@ -641,3 +641,129 @@ dialog.vr-room-gallery:not([open]) {
  * reservation links and photography disclosures
  * remain authoritative.
  */
+
+
+/* GH.05C.1 - Golden Signature Gallery */
+
+dialog.vr-room-gallery {
+  background: var(--vr-ink);
+  color: var(--vr-ivory);
+}
+
+.vr-room-gallery .vr-gallery-shell {
+  gap: var(--gh-space-4);
+  max-width: 1680px;
+  min-width: 0;
+  padding-inline: var(--vr-gutter);
+}
+
+.vr-room-gallery .vr-gallery-header {
+  gap: var(--gh-space-4);
+  min-width: 0;
+}
+
+.vr-room-gallery .vr-gallery-header > * {
+  min-width: 0;
+}
+
+.vr-room-gallery .vr-gallery-header h2 {
+  font-family: var(--vr-display);
+  font-size: var(--gh-fluid-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+  margin-block: var(--gh-space-2);
+}
+
+.vr-room-gallery .vr-gallery-image-frame {
+  background: #0b1317;
+  border: 1px solid #ffffff20;
+  box-sizing: border-box;
+}
+
+.vr-room-gallery .vr-gallery-image-frame img {
+  display: block;
+  width: 100%;
+  height: min(60vh, 760px);
+  object-fit: contain;
+}
+
+.vr-room-gallery .vr-gallery-header button,
+.vr-room-gallery .vr-gallery-controls button {
+  flex-shrink: 0;
+  min-width: 48px;
+  min-height: 48px;
+  border-color: #b79d7290;
+  color: var(--vr-ivory);
+}
+
+.vr-room-gallery .vr-gallery-controls {
+  gap: var(--gh-space-5);
+}
+
+.vr-room-gallery #vr-gallery-counter {
+  font-family: var(--vr-display);
+  font-size: 1.15rem;
+  color: #e5ded0;
+  font-variant-numeric: tabular-nums;
+}
+
+.vr-room-gallery .vr-gallery-note {
+  max-width: 65ch;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #e5ded0;
+}
+
+.vr-room-gallery :focus-visible {
+  outline: 2px solid #e5ded0;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .vr-room-gallery .vr-gallery-header button:hover,
+  .vr-room-gallery .vr-gallery-controls button:hover {
+    background: var(--vr-ivory);
+    color: var(--vr-ink);
+  }
+}
+
+@media (max-width: 767px) {
+
+  .vr-room-gallery .vr-gallery-shell {
+    gap: var(--gh-space-3);
+    align-content: start;
+  }
+
+  .vr-room-gallery .vr-gallery-header {
+    gap: var(--gh-space-3);
+  }
+
+  .vr-room-gallery .vr-gallery-header h2 {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+  }
+
+  .vr-room-gallery .vr-gallery-image-frame img {
+    height: min(48vh, 500px);
+  }
+
+  .vr-room-gallery .vr-gallery-controls {
+    gap: var(--gh-space-4);
+  }
+
+  .vr-room-gallery .vr-gallery-note {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .vr-room-gallery *,
+  .vr-room-gallery *::before,
+  .vr-room-gallery *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
