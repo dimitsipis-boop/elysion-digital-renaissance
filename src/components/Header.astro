@@ -301,8 +301,13 @@ const destinations = [
             { opacity: 1, transform: 'scale(1)' }
           ],
           {
-            duration: 550,
-            easing: 'cubic-bezier(.22,1,.36,1)'
+            duration: parseFloat(
+              getComputedStyle(document.documentElement)
+                .getPropertyValue('--gh-duration-reveal')
+            ) || 550,
+            easing: getComputedStyle(document.documentElement)
+              .getPropertyValue('--gh-easing').trim()
+              || 'cubic-bezier(.22,1,.36,1)'
           }
         );
       }

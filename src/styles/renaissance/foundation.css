@@ -170,3 +170,21 @@ html[lang="el"] .vr-action {
     --vr-motion-slow: 0ms;
   }
 }
+
+
+/* GH.07B - Golden Motion Foundation */
+
+:root {
+  --vr-motion-fast: var(--gh-duration-fast);
+  --vr-motion-normal: var(--gh-duration-normal);
+  --vr-motion-slow: var(--gh-duration-cinematic);
+  --vr-ease: var(--gh-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vr-motion-fast: 0ms;
+    --vr-motion-normal: 0ms;
+    --vr-motion-slow: 0ms;
+  }
+}

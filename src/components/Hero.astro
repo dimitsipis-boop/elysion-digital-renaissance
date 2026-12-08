@@ -403,7 +403,7 @@ const slides = [
 
   .vr-hero-slide {
     opacity: 0;
-    transition: opacity 1.5s ease;
+    transition: opacity var(--gh-duration-cinematic) var(--gh-easing);
   }
 
   .vr-hero-slide.is-active {
@@ -512,8 +512,8 @@ const slides = [
     letter-spacing: .08em;
 
     transition:
-      background .3s ease,
-      color .3s ease;
+      background var(--gh-duration-normal) var(--gh-easing),
+      color var(--gh-duration-normal) var(--gh-easing);
   }
 
   .vr-hero-discover span {
