@@ -3,7 +3,11 @@ import { test, expect } from './fixtures.mjs';
 const devices = [
     { width: 320, height: 568 },
     { width: 390, height: 844 },
+    { width: 767, height: 1024 },
     { width: 768, height: 1024 },
+    { width: 820, height: 1180 },
+    { width: 999, height: 1200 },
+    { width: 1000, height: 1200 },
     { width: 1366, height: 768 },
     { width: 1920, height: 1080 },
     { width: 2560, height: 1440 }
@@ -125,7 +129,7 @@ for (const locale of ['en', 'el']) {
                 );
 
                 expect(geometry.columns).toHaveLength(
-                    device.width >= 1000 ? 3 : 1
+                    device.width >= 1000 ? 3 : device.width >= 768 ? 2 : 1
                 );
 
                 expect(

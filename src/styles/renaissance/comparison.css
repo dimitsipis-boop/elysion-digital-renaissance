@@ -698,3 +698,52 @@ dialog.vr-room-comparison {
     transition-duration: 0s !important;
   }
 }
+
+
+/* GH.06A - Adaptive Comparison */
+
+@media (min-width: 768px) and (max-width: 999px) {
+
+  .vr-room-comparison .vr-comparison-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gh-space-3);
+  }
+
+  .vr-room-comparison .vr-comparison-card {
+    padding: var(--gh-space-4);
+  }
+
+  .vr-room-comparison .vr-comparison-card h3 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.25;
+  }
+
+  .vr-room-comparison .vr-comparison-metric {
+    padding-block: var(--gh-space-3);
+  }
+
+  .vr-room-comparison .vr-comparison-metric dd {
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  }
+
+  .vr-room-comparison .vr-comparison-metric dd.vr-comparison-text {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 767px) {
+
+  .vr-room-comparison .vr-comparison-results {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gh-space-4);
+  }
+
+  .vr-room-comparison .vr-comparison-metric {
+    padding-block: var(--gh-space-3);
+  }
+
+  .vr-room-comparison .vr-comparison-highlights {
+    padding-top: var(--gh-space-3);
+  }
+}
