@@ -284,3 +284,148 @@ import '../styles/renaissance/editorial.css';
     </div>
   </footer>
 </BaseLayout>
+
+
+<script>
+  /* GH.07D - Editorial Reveal */
+
+  const motionPreference = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  const revealSelectors = [
+    '#welcome h2',
+    '#stay h2',
+    '#dining h2',
+    '#discover h2',
+    '#collection-title',
+    '#room-explorer-title'
+  ];
+
+  const revealTargets = Array.from(
+    new Set(
+      document.querySelectorAll<HTMLElement>(
+        revealSelectors.join(',')
+      )
+    )
+  );
+
+  const activeReveals = new Set<Animation>();
+
+  let revealObserver: IntersectionObserver | null = null;
+
+  function stopEditorialMotion() {
+
+    revealObserver?.disconnect();
+
+    for (const animation of activeReveals) {
+      animation.cancel();
+    }
+
+    activeReveals.clear();
+  }
+
+  if (
+    !motionPreference.matches &&
+    'IntersectionObserver' in window &&
+    typeof Element.prototype.animate === 'function'
+  ) {
+
+    const tokens = getComputedStyle(
+      document.documentElement
+    );
+
+    const duration =
+      parseFloat(
+        tokens.getPropertyValue('--gh-duration-reveal')
+      ) || 550;
+
+    const easing =
+      tokens.getPropertyValue('--gh-easing').trim()
+      || 'ease-out';
+
+    revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+
+        if (motionPreference.matches) {
+          stopEditorialMotion();
+          return;
+        }
+
+        for (const entry of entries) {
+
+          if (!entry.isIntersecting) continue;
+
+          const element = entry.target as HTMLElement;
+
+          observer.unobserve(element);
+
+          if (
+            document.hidden ||
+            element.contains(document.activeElement)
+          ) {
+            continue;
+          }
+
+          const animation = element.animate(
+            [
+              { transform: 'translateY(8px)' },
+              { transform: 'translateY(0)' }
+            ],
+            {
+              duration,
+              easing,
+              iterations: 1,
+              fill: 'none'
+            }
+          );
+
+          animation.id = 'gh-editorial-reveal';
+
+          element.dataset.ghReveal = 'played';
+
+          activeReveals.add(animation);
+
+          const cleanup = () => {
+            activeReveals.delete(animation);
+          };
+
+          animation.finished.then(cleanup, cleanup);
+        }
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    for (const target of revealTargets) {
+      revealObserver.observe(target);
+    }
+
+    motionPreference.addEventListener(
+      'change',
+      event => {
+        if (event.matches) stopEditorialMotion();
+      }
+    );
+
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+        if (!document.hidden) return;
+
+        for (const animation of activeReveals) {
+          animation.cancel();
+        }
+
+        activeReveals.clear();
+      }
+    );
+
+    window.addEventListener(
+      'pagehide',
+      stopEditorialMotion,
+      { once: true }
+    );
+  }
+</script>
