@@ -1,0 +1,419 @@
+---
+import {
+  resolveLocale,
+  getTranslations
+} from '../i18n';
+
+import { localizeRooms } from '../i18n/rooms';
+import { localizedBookingUrl } from '../i18n/booking';
+
+import '../styles/renaissance/comparison.css';
+
+const locale = resolveLocale(Astro.url.pathname);
+const isGreek = locale === 'el';
+const t = getTranslations(locale);
+
+const rooms = localizeRooms(locale);
+
+const labels = {
+  open: isGreek
+    ? 'Συγκρίνετε δωμάτια'
+    : 'Compare accommodation',
+
+  title: isGreek
+    ? 'Βρείτε τη διαμονή που σας ταιριάζει.'
+    : 'Find your perfect stay.',
+
+  description: isGreek
+    ? 'Επιλέξτε δύο ή τρεις κατηγορίες δωματίων.'
+    : 'Select two or three accommodation categories.',
+
+  close: isGreek
+    ? 'Κλείσιμο σύγκρισης'
+    : 'Close comparison',
+
+  clear: isGreek
+    ? 'Καθαρισμός επιλογής'
+    : 'Clear selection',
+
+  selected: isGreek
+    ? 'επιλεγμένα'
+    : 'selected',
+
+  accessible: isGreek
+    ? 'Προσβασιμότητα'
+    : 'Accessibility',
+
+  available: isGreek
+    ? 'Προσβάσιμη κατηγορία'
+    : 'Accessible category',
+
+  unspecified: isGreek
+    ? 'Επικοινωνήστε μαζί μας'
+    : 'Please contact us',
+
+  highlights: isGreek
+    ? 'Χαρακτηριστικά'
+    : 'Highlights',
+
+  empty: isGreek
+    ? 'Επιλέξτε τουλάχιστον δύο κατηγορίες για σύγκριση.'
+    : 'Select at least two categories to compare.',
+
+  maximum: isGreek
+    ? 'Μπορείτε να συγκρίνετε έως τρεις κατηγορίες.'
+    : 'You can compare up to three categories.',
+
+  note: isGreek
+    ? 'Οι τιμές και η διαθεσιμότητα επιβεβαιώνονται μέσω της επίσημης μηχανής κρατήσεων.'
+    : 'Rates and availability are confirmed through the official booking engine.'
+};
+---
+
+<div class="vr-comparison-entry">
+  <button
+    type="button"
+    id="open-room-comparison"
+    class="vr-comparison-trigger"
+    aria-haspopup="dialog"
+    aria-controls="vr-room-comparison"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="7" height="16" />
+      <rect x="14" y="4" width="7" height="16" />
+    </svg>
+
+    {labels.open}
+
+    <span aria-hidden="true">↗</span>
+  </button>
+</div>
+
+<dialog
+  id="vr-room-comparison"
+  class="vr-room-comparison"
+  aria-labelledby="vr-comparison-title"
+  data-selected-label={labels.selected}
+  data-maximum-label={labels.maximum}
+>
+  <div class="vr-comparison-shell">
+
+    <header class="vr-comparison-header">
+      <div>
+        <p class="vr-eyebrow">
+          ELYSION — THE PRIVATE COLLECTION
+        </p>
+
+        <h2 id="vr-comparison-title">
+          {labels.title}
+        </h2>
+
+        <p>{labels.description}</p>
+      </div>
+
+      <button
+        type="button"
+        data-comparison-close
+        aria-label={labels.close}
+      >×</button>
+    </header>
+
+    <fieldset class="vr-comparison-selection">
+
+      <legend>{labels.description}</legend>
+
+      {rooms.map((room) => (
+        <label class="vr-comparison-option">
+
+          <input
+            type="checkbox"
+            value={room.id}
+            data-comparison-select
+          />
+
+          <span>{room.name}</span>
+
+          <small>{room.area} m²</small>
+
+        </label>
+      ))}
+
+    </fieldset>
+
+    <div class="vr-comparison-toolbar">
+
+      <span
+        id="vr-comparison-count"
+        aria-live="polite"
+      >
+        0 / 3 {labels.selected}
+      </span>
+
+      <button
+        type="button"
+        data-comparison-clear
+      >
+        {labels.clear}
+      </button>
+
+    </div>
+
+    <p
+      id="vr-comparison-status"
+      aria-live="polite"
+    ></p>
+
+    <p
+      class="vr-comparison-empty"
+      id="vr-comparison-empty"
+    >
+      {labels.empty}
+    </p>
+
+    <div
+      class="vr-comparison-results"
+      id="vr-comparison-results"
+      hidden
+    >
+
+      {rooms.map((room) => (
+        <article
+          class="vr-comparison-card"
+          data-comparison-room={room.id}
+          hidden
+        >
+
+          <header>
+            <h3>{room.name}</h3>
+          </header>
+
+          <dl>
+
+            <div class="vr-comparison-metric">
+              <dt>{t.accommodation.space}</dt>
+
+              <dd>{room.area} m²</dd>
+
+              <div
+                class="vr-comparison-meter"
+                aria-hidden="true"
+              >
+                <span
+                  style={`width: ${
+                    room.area /
+                    Math.max(...rooms.map((item) => item.area))
+                    * 100
+                  }%`}
+                ></span>
+              </div>
+            </div>
+
+            <div class="vr-comparison-metric">
+              <dt>{t.accommodation.guests}</dt>
+              <dd>{room.guests}</dd>
+            </div>
+
+            <div class="vr-comparison-metric">
+              <dt>{t.accommodation.seaView}</dt>
+              <dd>{isGreek ? 'Αιγαίο' : 'Aegean'}</dd>
+            </div>
+
+            <div class="vr-comparison-metric">
+              <dt>{labels.accessible}</dt>
+
+              <dd class="vr-comparison-text">
+                {room.accessible
+                  ? labels.available
+                  : labels.unspecified}
+              </dd>
+            </div>
+
+          </dl>
+
+          <div class="vr-comparison-highlights">
+
+            <h4>{labels.highlights}</h4>
+
+            <ul>
+              {room.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+
+    <div class="vr-comparison-footer">
+
+      <p>{labels.note}</p>
+
+      <a
+        href={localizedBookingUrl(locale)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="vr-comparison-book"
+      >
+        {t.booking.availability}
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+
+  </div>
+</dialog>
+
+<script>
+  const trigger =
+    document.querySelector<HTMLButtonElement>(
+      '#open-room-comparison'
+    );
+
+  const dialog =
+    document.querySelector<HTMLDialogElement>(
+      '#vr-room-comparison'
+    );
+
+  if (trigger && dialog) {
+    const selections = Array.from(
+      dialog.querySelectorAll<HTMLInputElement>(
+        '[data-comparison-select]'
+      )
+    );
+
+    const cards = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        '[data-comparison-room]'
+      )
+    );
+
+    const count =
+      dialog.querySelector('#vr-comparison-count');
+
+    const status =
+      dialog.querySelector('#vr-comparison-status');
+
+    const results =
+      dialog.querySelector<HTMLElement>(
+        '#vr-comparison-results'
+      );
+
+    const empty =
+      dialog.querySelector<HTMLElement>(
+        '#vr-comparison-empty'
+      );
+
+    function synchronizeComparison() {
+      const selected = selections
+        .filter((input) => input.checked)
+        .map((input) => input.value);
+
+      const maximumReached = selected.length >= 3;
+      const canCompare = selected.length >= 2;
+
+      selections.forEach((input) => {
+        input.disabled =
+          maximumReached && !input.checked;
+      });
+
+      cards.forEach((card) => {
+        card.hidden = !selected.includes(
+          card.dataset.comparisonRoom ?? ''
+        );
+      });
+
+      if (count) {
+        count.textContent =
+          `${selected.length} / 3 ${
+            dialog?.dataset.selectedLabel ?? ''
+          }`;
+      }
+
+      if (status) {
+        status.textContent = maximumReached
+          ? dialog?.dataset.maximumLabel ?? ''
+          : '';
+      }
+
+      if (results) {
+        results.hidden = !canCompare;
+
+        results.style.setProperty(
+          '--comparison-columns',
+          String(Math.max(1, selected.length))
+        );
+      }
+
+      if (empty) {
+        empty.hidden = canCompare;
+      }
+    }
+
+    selections.forEach((input) => {
+      input.addEventListener('change', () => {
+        const selectedCount = selections
+          .filter((item) => item.checked)
+          .length;
+
+        if (selectedCount > 3) {
+          input.checked = false;
+        }
+
+        synchronizeComparison();
+      });
+    });
+
+    trigger.addEventListener('click', () => {
+      if (dialog.open) return;
+
+      synchronizeComparison();
+
+      dialog.showModal();
+
+      document.documentElement.classList.add(
+        'vr-comparison-open'
+      );
+
+      dialog.querySelector<HTMLButtonElement>(
+        '[data-comparison-close]'
+      )?.focus();
+    });
+
+    dialog.querySelector(
+      '[data-comparison-close]'
+    )?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.querySelector(
+      '[data-comparison-clear]'
+    )?.addEventListener('click', () => {
+      selections.forEach((input) => {
+        input.checked = false;
+      });
+
+      synchronizeComparison();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove(
+        'vr-comparison-open'
+      );
+
+      trigger.focus({ preventScroll: true });
+    });
+
+    synchronizeComparison();
+  }
+</script>

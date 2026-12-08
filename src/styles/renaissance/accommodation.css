@@ -1,0 +1,440 @@
+#room-explorer {
+  background: var(--vr-ivory);
+  color: var(--vr-ink);
+  padding: clamp(72px, 10vw, 155px) var(--vr-gutter);
+  scroll-margin-top: 100px;
+}
+
+#room-explorer .explorer-heading {
+  max-width: 1000px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+#room-explorer .explorer-heading h2 {
+  font-family: var(--vr-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6vw, 7rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: var(--vr-ink);
+}
+
+#room-explorer .explorer-heading h2 em {
+  color: var(--vr-gold-text);
+}
+
+#room-explorer .explorer-heading p {
+  line-height: 1.9;
+}
+
+#room-explorer .explorer-filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+
+  max-width: 1440px;
+  margin: 0 auto 40px;
+  border-bottom: 1px solid var(--vr-line);
+  padding-bottom: 15px;
+}
+
+#room-explorer .explorer-filters button {
+  position: relative;
+  min-height: 48px;
+  padding: 10px 4px;
+
+  background: transparent;
+  color: var(--vr-muted);
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#room-explorer .explorer-filters button[aria-pressed="true"],
+#room-explorer .explorer-filters button.active,
+#room-explorer .explorer-filters button.is-active {
+  color: var(--vr-ink);
+  border-bottom-color: var(--vr-gold-text);
+}
+
+#room-explorer .explorer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+
+  gap: 40px;
+  max-width: 1700px;
+  margin-inline: auto;
+
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+#room-explorer .explorer-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+#room-explorer .explorer-visual > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  height: auto;
+  object-fit: cover;
+}
+
+#room-explorer .explorer-information {
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+#room-explorer [data-room-id][hidden] {
+  display: none !important;
+}
+
+#room-explorer .room-panel h3,
+#room-explorer [data-room-id] h3 {
+  font-family: var(--vr-display);
+  font-size: clamp(2.3rem, 4vw, 4.9rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+  color: var(--vr-ink);
+  overflow-wrap: break-word;
+}
+
+#room-explorer .room-specifications {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding-block: 27px;
+
+  border-block: 1px solid var(--vr-line);
+  background: transparent;
+}
+
+#room-explorer .room-specifications > div {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+#room-explorer .room-specifications strong {
+  font-family: var(--vr-display);
+  font-size: clamp(1.3rem, 2.1vw, 2.2rem);
+  font-weight: 400;
+  color: var(--vr-ink);
+}
+
+#room-explorer .room-specifications span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--vr-muted);
+}
+
+#room-explorer .room-panel ul {
+  line-height: 1.8;
+}
+
+#room-explorer .room-reserve {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 54px;
+  padding: 16px 25px;
+
+  border-radius: 0;
+  border: 1px solid var(--vr-ink);
+  background: var(--vr-ink);
+  color: var(--vr-ivory);
+
+  font-size: 13px;
+  text-decoration: none;
+}
+
+#room-explorer .explorer-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+#room-explorer .explorer-controls button {
+  min-width: 48px;
+  min-height: 48px;
+
+  border: 1px solid var(--vr-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vr-ink);
+
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#room-explorer .room-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+
+  max-width: 1700px;
+  margin: 65px auto 0;
+  border-top: 1px solid var(--vr-line);
+}
+
+#room-explorer .room-directory button {
+  min-height: 58px;
+  padding: 16px 12px;
+
+  border: 0;
+  border-bottom: 1px solid var(--vr-line);
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--vr-muted);
+
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.7;
+
+  cursor: pointer;
+}
+
+#room-explorer .room-directory button[aria-pressed="true"],
+#room-explorer .room-directory button.active,
+#room-explorer .room-directory button.is-active {
+  color: var(--vr-ink);
+  background: var(--vr-linen);
+}
+
+#room-explorer .room-directory button[hidden] {
+  display: none !important;
+}
+
+#room-explorer .vr-gallery-trigger {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 12px 16px;
+
+  border: 1px solid #ffffff80;
+  background: #101c21dc;
+  color: #fff;
+
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Fullscreen photography */
+
+html.vr-gallery-open {
+  overflow: hidden;
+}
+
+dialog.vr-room-gallery {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+
+  border: 0;
+  margin: 0;
+  padding: 0;
+
+  background: var(--vr-ink);
+  color: var(--vr-ivory);
+
+  overflow: auto;
+}
+
+dialog.vr-room-gallery:not([open]) {
+  display: none;
+}
+
+.vr-room-gallery::backdrop {
+  background: #101c21e0;
+}
+
+.vr-gallery-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 22px;
+
+  min-height: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+
+  padding:
+    calc(24px + env(safe-area-inset-top))
+    var(--vr-gutter)
+    calc(24px + env(safe-area-inset-bottom));
+
+  box-sizing: border-box;
+}
+
+.vr-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.vr-gallery-header h2 {
+  margin: 8px 0;
+  font-family: var(--vr-display);
+  font-size: clamp(1.7rem, 4vw, 3.8rem);
+  color: var(--vr-ivory);
+  font-weight: 400;
+}
+
+.vr-gallery-image-frame {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: #0b1317;
+}
+
+.vr-gallery-image-frame img {
+  display: block;
+  width: 100%;
+  height: min(58vh, 720px);
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
+.vr-gallery-header button,
+.vr-gallery-controls button {
+  min-width: 48px;
+  min-height: 48px;
+
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+
+  background: transparent;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.vr-gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+}
+
+.vr-gallery-note {
+  max-width: 75ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #d3cbbb;
+}
+
+/* Desktop */
+
+@media (min-width: 1000px) {
+  #room-explorer .explorer-layout {
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, .85fr);
+
+    gap: clamp(45px, 7vw, 110px);
+  }
+
+  #room-explorer .explorer-visual > img {
+    aspect-ratio: 4 / 5;
+  }
+
+  #room-explorer .room-directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  #room-explorer {
+    padding-inline: var(--vr-gutter);
+  }
+
+  #room-explorer .explorer-heading {
+    margin-bottom: 30px;
+  }
+
+  #room-explorer .explorer-filters {
+    gap: 4px 16px;
+    margin-bottom: 25px;
+  }
+
+  #room-explorer .explorer-layout {
+    gap: 26px;
+  }
+
+  #room-explorer .room-specifications {
+    gap: 10px;
+  }
+
+  #room-explorer .vr-gallery-trigger {
+    top: 10px;
+    right: 10px;
+  }
+
+  #room-explorer .room-directory {
+    margin-top: 40px;
+  }
+
+  .vr-gallery-image-frame img {
+    height: min(48vh, 500px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #room-explorer .room-directory button:hover {
+    background: var(--vr-linen);
+  }
+
+  #room-explorer .explorer-controls button:hover {
+    background: var(--vr-ink);
+    color: var(--vr-ivory);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #room-explorer *,
+  .vr-room-gallery * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

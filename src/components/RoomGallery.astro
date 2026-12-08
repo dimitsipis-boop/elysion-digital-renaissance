@@ -1,0 +1,236 @@
+---
+import { resolveLocale } from '../i18n';
+
+const locale = resolveLocale(Astro.url.pathname);
+const isGreek = locale === 'el';
+
+const photos = [
+  '/images/room.webp',
+  '/images/room-detail.webp',
+  '/media/rooms/bedroom-red-headboard.webp'
+];
+
+const labels = {
+  open: isGreek
+    ? 'Συλλογή φωτογραφιών'
+    : 'Explore photography',
+
+  close: isGreek
+    ? 'Κλείσιμο συλλογής'
+    : 'Close gallery',
+
+  previous: isGreek
+    ? 'Προηγούμενη φωτογραφία'
+    : 'Previous photograph',
+
+  next: isGreek
+    ? 'Επόμενη φωτογραφία'
+    : 'Next photograph',
+
+  title: isGreek
+    ? 'Η συλλογή Elysion'
+    : 'The Elysion collection',
+
+  note: isGreek
+    ? 'Ενδεικτικές φωτογραφίες των χώρων διαμονής του ξενοδοχείου. Δεν αντιστοιχούν απαραίτητα στην επιλεγμένη κατηγορία.'
+    : 'Representative photographs of the hotel accommodation. They may not depict the selected room category.'
+};
+---
+
+<button
+  type="button"
+  class="vr-gallery-trigger"
+  id="open-room-gallery"
+  aria-haspopup="dialog"
+  aria-controls="vr-room-gallery"
+>
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    aria-hidden="true"
+  >
+    <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>
+  </svg>
+
+  {labels.open}
+</button>
+
+<dialog
+  id="vr-room-gallery"
+  class="vr-room-gallery"
+  aria-labelledby="vr-gallery-title"
+  data-photos={JSON.stringify(photos)}
+>
+  <div class="vr-gallery-shell">
+
+    <header class="vr-gallery-header">
+      <div>
+        <p class="vr-eyebrow">ELYSION HOTEL</p>
+        <h2 id="vr-gallery-title">{labels.title}</h2>
+      </div>
+
+      <button
+        type="button"
+        data-gallery-close
+        aria-label={labels.close}
+      >×</button>
+    </header>
+
+    <div class="vr-gallery-image-frame">
+      <img
+        id="vr-gallery-image"
+        alt={labels.title}
+        decoding="async"
+      />
+    </div>
+
+    <div class="vr-gallery-controls">
+      <button
+        type="button"
+        data-gallery-previous
+        aria-label={labels.previous}
+      >←</button>
+
+      <span
+        id="vr-gallery-counter"
+        aria-live="polite"
+      >01 / 03</span>
+
+      <button
+        type="button"
+        data-gallery-next
+        aria-label={labels.next}
+      >→</button>
+    </div>
+
+    <p class="vr-gallery-note">{labels.note}</p>
+
+  </div>
+</dialog>
+
+<script>
+  const trigger =
+    document.querySelector<HTMLButtonElement>(
+      '#open-room-gallery'
+    );
+
+  const dialog =
+    document.querySelector<HTMLDialogElement>(
+      '#vr-room-gallery'
+    );
+
+  if (dialog && trigger) {
+    const photos = JSON.parse(
+      dialog.dataset.photos ?? '[]'
+    ) as string[];
+
+    const image =
+      dialog.querySelector<HTMLImageElement>(
+        '#vr-gallery-image'
+      );
+
+    const counter =
+      dialog.querySelector('#vr-gallery-counter');
+
+    let index = 0;
+    let touchX = 0;
+    let touchY = 0;
+
+    function displayPhoto(nextIndex: number) {
+      if (!photos.length) return;
+
+      index =
+        (nextIndex + photos.length) % photos.length;
+
+      if (image) {
+        image.src = photos[index];
+      }
+
+      if (counter) {
+        counter.textContent =
+          String(index + 1).padStart(2, '0')
+          + ' / '
+          + String(photos.length).padStart(2, '0');
+      }
+    }
+
+    trigger.addEventListener('click', () => {
+      if (dialog.open) return;
+
+      displayPhoto(0);
+      dialog.showModal();
+
+      document.documentElement.classList.add(
+        'vr-gallery-open'
+      );
+
+      dialog.querySelector<HTMLButtonElement>(
+        '[data-gallery-close]'
+      )?.focus();
+    });
+
+    dialog.querySelector(
+      '[data-gallery-close]'
+    )?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove(
+        'vr-gallery-open'
+      );
+
+      trigger.focus({ preventScroll: true });
+    });
+
+    dialog.querySelector(
+      '[data-gallery-previous]'
+    )?.addEventListener('click', () => {
+      displayPhoto(index - 1);
+    });
+
+    dialog.querySelector(
+      '[data-gallery-next]'
+    )?.addEventListener('click', () => {
+      displayPhoto(index + 1);
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        displayPhoto(index - 1);
+      }
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        displayPhoto(index + 1);
+      }
+    });
+
+    image?.addEventListener('touchstart', (event) => {
+      touchX = event.changedTouches[0].clientX;
+      touchY = event.changedTouches[0].clientY;
+    }, { passive: true });
+
+    image?.addEventListener('touchend', (event) => {
+      const dx =
+        event.changedTouches[0].clientX - touchX;
+
+      const dy =
+        event.changedTouches[0].clientY - touchY;
+
+      if (
+        Math.abs(dx) > 55 &&
+        Math.abs(dx) > Math.abs(dy) * 1.5
+      ) {
+        displayPhoto(
+          dx < 0 ? index + 1 : index - 1
+        );
+      }
+    }, { passive: true });
+  }
+</script>

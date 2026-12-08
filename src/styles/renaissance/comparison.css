@@ -1,0 +1,410 @@
+#room-explorer .vr-comparison-entry {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+#room-explorer .vr-comparison-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  min-height: 52px;
+  max-width: 100%;
+
+  padding: 14px 24px;
+
+  color: var(--vr-ink);
+  background: transparent;
+  border: 1px solid var(--vr-gold-text);
+
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+#room-explorer .vr-comparison-trigger svg {
+  color: var(--vr-gold-text);
+  flex-shrink: 0;
+}
+
+html.vr-comparison-open {
+  overflow: hidden;
+}
+
+dialog.vr-room-comparison {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  background: var(--vr-ivory);
+  color: var(--vr-ink);
+
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+dialog.vr-room-comparison:not([open]) {
+  display: none;
+}
+
+.vr-room-comparison [hidden] {
+  display: none !important;
+}
+
+.vr-room-comparison::backdrop {
+  background: #101c21d0;
+}
+
+.vr-comparison-shell {
+  width: 100%;
+  max-width: 1600px;
+  box-sizing: border-box;
+
+  margin-inline: auto;
+
+  padding:
+    calc(32px + env(safe-area-inset-top))
+    var(--vr-gutter)
+    calc(40px + env(safe-area-inset-bottom));
+}
+
+.vr-comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--vr-line);
+}
+
+.vr-comparison-header > div {
+  min-width: 0;
+}
+
+.vr-comparison-header .vr-eyebrow {
+  color: var(--vr-gold-text);
+}
+
+.vr-comparison-header h2 {
+  margin: 16px 0;
+
+  font-family: var(--vr-display);
+  font-size: clamp(2.2rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.vr-comparison-header p {
+  line-height: 1.8;
+  color: var(--vr-muted);
+}
+
+.vr-comparison-header button {
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid var(--vr-line);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--vr-ink);
+
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.vr-comparison-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 10px;
+  min-width: 0;
+
+  margin: 28px 0 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.vr-comparison-selection legend {
+  margin-bottom: 18px;
+  padding: 0;
+
+  font-size: 13px;
+  color: var(--vr-muted);
+}
+
+.vr-comparison-option {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+
+  gap: 12px;
+  min-height: 58px;
+
+  padding: 12px 15px;
+
+  border: 1px solid var(--vr-line);
+
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.vr-comparison-option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+
+  accent-color: var(--vr-ink);
+}
+
+.vr-comparison-option:has(input:checked) {
+  background: var(--vr-linen);
+  border-color: var(--vr-gold-text);
+}
+
+.vr-comparison-option:has(input:disabled) {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.vr-comparison-option small {
+  color: var(--vr-muted);
+  white-space: nowrap;
+}
+
+.vr-comparison-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-block: 20px;
+  border-bottom: 1px solid var(--vr-line);
+
+  font-size: 12px;
+}
+
+.vr-comparison-toolbar button {
+  min-height: 48px;
+  padding: 8px 12px;
+
+  background: transparent;
+  border: 0;
+  color: var(--vr-gold-text);
+
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#vr-comparison-status,
+.vr-comparison-empty {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--vr-muted);
+}
+
+.vr-comparison-empty {
+  padding: 30px 0;
+  text-align: center;
+}
+
+.vr-comparison-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+
+  padding-block: 30px;
+}
+
+.vr-comparison-card {
+  min-width: 0;
+
+  padding: 24px;
+  border: 1px solid var(--vr-line);
+
+  background: transparent;
+}
+
+.vr-comparison-card h3 {
+  font-family: var(--vr-display);
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.25;
+
+  margin: 0 0 20px;
+
+  overflow-wrap: break-word;
+}
+
+.vr-comparison-card dl {
+  margin: 0;
+}
+
+.vr-comparison-metric {
+  padding-block: 20px;
+  border-top: 1px solid var(--vr-line);
+}
+
+.vr-comparison-metric dt {
+  font-size: 11px;
+  color: var(--vr-muted);
+}
+
+.vr-comparison-metric dd {
+  margin: 8px 0 0;
+
+  font-family: var(--vr-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--vr-ink);
+}
+
+.vr-comparison-metric dd.vr-comparison-text {
+  font-family: var(--vr-body);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vr-comparison-meter {
+  height: 4px;
+  background: var(--vr-linen);
+  margin-top: 14px;
+}
+
+.vr-comparison-meter span {
+  display: block;
+  height: 100%;
+  background: var(--vr-champagne);
+}
+
+.vr-comparison-highlights {
+  border-top: 1px solid var(--vr-line);
+  padding-top: 20px;
+}
+
+.vr-comparison-highlights h4 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vr-gold-text);
+}
+
+.vr-comparison-highlights ul {
+  padding-inline-start: 18px;
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.vr-comparison-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 22px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--vr-line);
+}
+
+.vr-comparison-footer p {
+  max-width: 65ch;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--vr-muted);
+}
+
+.vr-comparison-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  min-height: 52px;
+  padding: 14px 26px;
+
+  color: var(--vr-ivory);
+  background: var(--vr-ink);
+
+  font-size: 13px;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .vr-comparison-selection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vr-comparison-results {
+    grid-template-columns: repeat(
+      var(--comparison-columns, 2),
+      minmax(0, 1fr)
+    );
+  }
+}
+
+@media (min-width: 1200px) {
+  .vr-comparison-selection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vr-comparison-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .vr-comparison-header {
+    gap: 12px;
+  }
+
+  .vr-comparison-header h2 {
+    font-size: clamp(1.9rem, 7vw, 3rem);
+  }
+
+  .vr-comparison-option {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .vr-comparison-card {
+    padding: 20px;
+  }
+
+  .vr-comparison-book {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #room-explorer .vr-comparison-trigger:hover {
+    background: var(--vr-linen);
+  }
+
+  .vr-comparison-book:hover {
+    background: var(--vr-aegean);
+  }
+}

@@ -26,6 +26,11 @@ const filters = [
   { id: 'suite', label: t.accommodation.suites },
   { id: 'accessible', label: t.accommodation.accessible }
 ];
+
+import RoomGallery from './RoomGallery.astro';
+import '../styles/renaissance/accommodation.css';
+
+import RoomComparison from './RoomComparison.astro';
 ---
 
 <section
@@ -62,6 +67,7 @@ const filters = [
   <div class="explorer-layout">
 
     <div class="explorer-visual">
+      <RoomGallery />
       <img
         src="/images/room.webp"
         alt={isGreek ? 'Γενική άποψη δωματίου του Elysion' : 'General view of Elysion accommodation'}
@@ -161,6 +167,8 @@ const filters = [
 
     </div>
   </div>
+
+  <RoomComparison />
 
   <div class="room-directory">
     {rooms.map((room, index) => (
@@ -636,3 +644,78 @@ const filters = [
     }
   }
 </style>
+
+<script>
+  const roomVisual =
+    document.querySelector<HTMLElement>(
+      '#room-explorer .explorer-visual'
+    );
+
+  const previousRoom =
+    document.querySelector<HTMLButtonElement>(
+      '#previous-room'
+    );
+
+  const nextRoom =
+    document.querySelector<HTMLButtonElement>(
+      '#next-room'
+    );
+
+  if (roomVisual) {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    roomVisual.addEventListener(
+      'touchstart',
+      (event) => {
+        if (
+          event.touches.length !== 1 ||
+          !(event.target instanceof Element) ||
+          event.target.closest('button, a, dialog')
+        ) {
+          tracking = false;
+          return;
+        }
+
+        startX = event.changedTouches[0].clientX;
+        startY = event.changedTouches[0].clientY;
+        tracking = true;
+      },
+      { passive: true }
+    );
+
+    roomVisual.addEventListener(
+      'touchcancel',
+      () => {
+        tracking = false;
+      }
+    );
+
+    roomVisual.addEventListener(
+      'touchend',
+      (event) => {
+        if (!tracking) return;
+        tracking = false;
+
+        const dx =
+          event.changedTouches[0].clientX - startX;
+
+        const dy =
+          event.changedTouches[0].clientY - startY;
+
+        if (
+          Math.abs(dx) > 65 &&
+          Math.abs(dx) > Math.abs(dy) * 1.5
+        ) {
+          if (dx < 0) {
+            nextRoom?.click();
+          } else {
+            previousRoom?.click();
+          }
+        }
+      },
+      { passive: true }
+    );
+  }
+</script>
