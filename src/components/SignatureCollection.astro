@@ -1,19 +1,27 @@
-<section
+---
+import {
+  resolveLocale,
+  getTranslations
+} from '../i18n';
+
+const locale = resolveLocale(Astro.url.pathname);
+const t = getTranslations(locale);
+const isGreek = locale === 'el';
+---<section
   class="signature-collection"
   aria-labelledby="collection-title"
 >
   <div class="collection-heading">
     <p class="luxury-eyebrow">
-      THE ELYSION COLLECTION
+      {t.collection.eyebrow}
     </p>
 
     <h2 id="collection-title">
-      Moments worth <em>keeping.</em>
+      {t.collection.title} <em>{t.collection.accent}</em>
     </h2>
 
     <p>
-      Discover the little things that make
-      every stay feel extraordinary.
+      {t.collection.description}
     </p>
   </div>
 
@@ -29,8 +37,8 @@
         />
       </div>
       <figcaption>
-        <span>01 — POOLSIDE</span>
-        <h3>A slower rhythm.</h3>
+        <span>{isGreek ? "01 — ΠΙΣΙΝΑ" : "01 \u2014 POOLSIDE"}</span>
+        <h3>{t.collection.pool}</h3>
       </figcaption>
     </figure>
 
@@ -44,8 +52,8 @@
         />
       </div>
       <figcaption>
-        <span>02 — HOSPITALITY</span>
-        <h3>A warm welcome.</h3>
+        <span>{isGreek ? "02 — ΦΙΛΟΞΕΝΙΑ" : "02 \u2014 HOSPITALITY"}</span>
+        <h3>{t.collection.hospitality}</h3>
       </figcaption>
     </figure>
 
@@ -59,8 +67,8 @@
         />
       </div>
       <figcaption>
-        <span>03 — NATURE</span>
-        <h3>In full bloom.</h3>
+        <span>{isGreek ? "03 — ΦΥΣΗ" : "03 \u2014 NATURE"}</span>
+        <h3>{t.collection.gardens}</h3>
       </figcaption>
     </figure>
 
@@ -74,8 +82,8 @@
         />
       </div>
       <figcaption>
-        <span>04 — AEGEAN MORNINGS</span>
-        <h3>Beautiful beginnings.</h3>
+        <span>{isGreek ? "04 — ΠΡΩΙΝΑ ΣΤΟ ΑΙΓΑΙΟ" : "04 \u2014 AEGEAN MORNINGS"}</span>
+        <h3>{t.collection.breakfast}</h3>
       </figcaption>
     </figure>
 

@@ -1,41 +1,54 @@
 ---
+import { localizedBookingUrl } from '../i18n/booking';
+
+import {
+  resolveLocale,
+  getTranslations,
+  localePath
+} from '../i18n';
+
+const locale = resolveLocale(Astro.url.pathname);
+const t = getTranslations(locale);
+const isGreek = locale === 'el';
+
 import { hotel } from '../config/hotel';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
 const destinations = [
   {
     number: '01',
-    title: 'The Hotel',
+    title: t.navigation.hotel,
     href: '#welcome',
     image: '/images/hero.webp',
-    caption: 'An invitation to the Aegean'
+    caption: (isGreek ? 'Μια πρόσκληση στο Αιγαίο' : 'An invitation to the Aegean')
   },
   {
     number: '02',
-    title: 'Rooms & Suites',
+    title: t.navigation.accommodation,
     href: '#stay',
     image: '/images/room.webp',
-    caption: 'The art of staying'
+    caption: (isGreek ? 'Η τέχνη της διαμονής' : 'The art of staying')
   },
   {
     number: '03',
-    title: 'Gastronomy',
+    title: t.navigation.gastronomy,
     href: '#dining',
     image: '/images/dining.webp',
-    caption: 'Rooted in flavour'
+    caption: (isGreek ? 'Αυθεντικές γεύσεις' : 'Rooted in flavour')
   },
   {
     number: '04',
-    title: 'Discover Lesvos',
+    title: t.navigation.destination,
     href: '#discover',
     image: '/images/lesvos.webp',
-    caption: 'An island with a soul'
+    caption: (isGreek ? 'Ένα νησί με ψυχή' : 'An island with a soul')
   }
 ];
 ---
 
 <header class="luxury-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Elysion Hotel home">
+    <a class="brand" href={localePath(locale)} aria-label={isGreek ? 'Elysion Hotel — Αρχική' : 'Elysion Hotel home'}>
       <img
         class="official-header-logo"
         src="/brand/logo-white.png"
@@ -44,7 +57,7 @@ const destinations = [
       />
     </a>
 
-    <nav class="main-nav" aria-label="Main navigation">
+    <nav class="main-nav" aria-label={isGreek ? 'Κεντρική πλοήγηση' : 'Main navigation'}>
       {destinations.map((destination) => (
         <a href={destination.href}>
           {destination.title}
@@ -53,20 +66,21 @@ const destinations = [
     </nav>
 
     <div class="header-actions">
-      <a class="header-book" href={hotel.bookingUrl}>
-        Reserve <span aria-hidden="true">↗</span>
+      <LanguageSwitcher />
+      <a class="header-book" href={localizedBookingUrl(locale)}>
+        {t.navigation.reserve} <span aria-hidden="true">↗</span>
       </a>
 
       <button
         type="button"
         id="open-navigation"
         class="navigation-trigger"
-        aria-label="Open navigation"
+        aria-label={isGreek ? 'Άνοιγμα μενού' : 'Open navigation'}
         aria-haspopup="dialog"
         aria-controls="immersive-navigation"
         aria-expanded="false"
       >
-        <span class="trigger-label">Menu</span>
+        <span class="trigger-label">{t.navigation.menu}</span>
         <span class="trigger-lines" aria-hidden="true">
           <i></i>
           <i></i>
@@ -84,7 +98,7 @@ const destinations = [
   <div class="navigation-shell">
 
     <div class="navigation-top">
-      <a href="/" aria-label="Elysion Hotel home">
+      <a href={localePath(locale)} aria-label={isGreek ? 'Elysion Hotel — Αρχική' : 'Elysion Hotel home'}>
         <img
           src="/brand/logo-white.png"
           class="navigation-logo"
@@ -96,9 +110,9 @@ const destinations = [
         type="button"
         id="close-navigation"
         class="navigation-close"
-        aria-label="Close navigation"
+        aria-label={isGreek ? 'Κλείσιμο μενού' : 'Close navigation'}
       >
-        <span>Close</span>
+        <span>{t.navigation.close}</span>
         <span class="close-symbol" aria-hidden="true">×</span>
       </button>
     </div>
@@ -107,10 +121,10 @@ const destinations = [
 
       <div class="navigation-links">
         <p id="navigation-title" class="navigation-eyebrow">
-          DISCOVER THE ELYSION EXPERIENCE
+          {t.navigation.explore}
         </p>
 
-        <nav aria-label="Explore Elysion">
+        <nav aria-label={isGreek ? 'Ανακαλύψτε το Elysion' : 'Explore Elysion'}>
           {destinations.map((destination) => (
             <a
               class="immersive-link"
@@ -133,8 +147,8 @@ const destinations = [
           ))}
         </nav>
 
-        <a class="navigation-reserve" href={hotel.bookingUrl}>
-          Reserve your experience
+        <a class="navigation-reserve" href={localizedBookingUrl(locale)}>
+          {isGreek ? 'Κλείστε τη διαμονή σας' : 'Reserve your experience'}
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -157,15 +171,15 @@ const destinations = [
           <span id="navigation-caption">
             An invitation to the Aegean
           </span>
-          <span>ELYSION COLLECTION</span>
+          <span>{isGreek ? 'Η ΣΥΛΛΟΓΗ ELYSION' : 'ELYSION COLLECTION'}</span>
         </div>
       </div>
 
     </div>
 
     <div class="navigation-footer">
-      <span>MYTILENE · LESVOS · GREECE</span>
-      <span>THE ART OF AUTHENTIC HOSPITALITY</span>
+      <span>{isGreek ? 'ΜΥΤΙΛΗΝΗ · ΛΕΣΒΟΣ · ΕΛΛΑΔΑ' : 'MYTILENE · LESVOS · GREECE'}</span>
+      <span>{isGreek ? 'Η ΤΕΧΝΗ ΤΗΣ ΑΥΘΕΝΤΙΚΗΣ ΦΙΛΟΞΕΝΙΑΣ' : 'THE ART OF AUTHENTIC HOSPITALITY'}</span>
     </div>
   </div>
 </dialog>

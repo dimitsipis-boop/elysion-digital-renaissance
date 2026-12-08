@@ -1,5 +1,19 @@
 ---
 import { hotel } from '../config/hotel';
+
+import {
+  resolveLocale,
+  getTranslations,
+  languageConfig
+} from '../i18n';
+
+const locale = resolveLocale(Astro.url.pathname);
+const t = getTranslations(locale);
+const isGreek = locale === 'el';
+
+const bookingLocale =
+  languageConfig[locale].formatLocale;
+
 import ReservationCalendar from './ReservationCalendar.astro';
 ---
 <section id="reservations" class="reservation-section">
@@ -11,44 +25,44 @@ import ReservationCalendar from './ReservationCalendar.astro';
   >
     <input type="hidden" name="rooms" value="1" />
 
-    <input type="hidden" name="lang" value="en-GB" />
+    <input type="hidden" name="lang" value={bookingLocale} />
 
     <div class="reservation-intro">
-      <span>YOUR AEGEAN ESCAPE</span>
-      <strong>Make it yours.</strong>
+      <span>{t.booking.eyebrow}</span>
+      <strong>{t.booking.title}</strong>
     </div>
 
     <label class="booking-field">
-      <span>ARRIVAL</span>
+      <span>{t.booking.arrival}</span>
       <input type="date" name="checkin" required />
     </label>
 
     <label class="booking-field">
-      <span>DEPARTURE</span>
+      <span>{t.booking.departure}</span>
       <input type="date" name="checkout" required />
     </label>
 
     <label class="booking-field">
-      <span>ADULTS</span>
+      <span>{t.booking.adults}</span>
       <select name="adults">
-        <option value="1">1 Adult</option>
-        <option value="2" selected>2 Adults</option>
-        <option value="3">3 Adults</option>
-        <option value="4">4 Adults</option>
+        <option value="1">{isGreek ? "1 Ενήλικας" : "1 Adult"}</option>
+        <option value="2" selected>{isGreek ? "2 Ενήλικες" : "2 Adults"}</option>
+        <option value="3">{isGreek ? "3 Ενήλικες" : "3 Adults"}</option>
+        <option value="4">{isGreek ? "4 Ενήλικες" : "4 Adults"}</option>
       </select>
     </label>
 
     <label class="booking-field">
-      <span>CHILDREN</span>
+      <span>{t.booking.children}</span>
       <select name="children">
-        <option value="0">0 Children</option>
-        <option value="1">1 Child</option>
-        <option value="2">2 Children</option>
+        <option value="0">{isGreek ? "0 Παιδιά" : "0 Children"}</option>
+        <option value="1">{isGreek ? "1 Παιδί" : "1 Child"}</option>
+        <option value="2">{isGreek ? "2 Παιδιά" : "2 Children"}</option>
       </select>
     </label>
 
     <button class="availability-button" type="submit">
-      Check availability
+      {t.booking.availability}
       <span>↗</span>
     </button>
   </form>
@@ -56,8 +70,8 @@ import ReservationCalendar from './ReservationCalendar.astro';
   <ReservationCalendar />
 
   <div class="reservation-note">
-    <span>Secure reservations via WebHotelier</span>
-    <a href={hotel.bookingUrl}>Open booking engine ↗</a>
+    <span>{t.booking.secure}</span>
+    <a href={hotel.bookingUrl + '?lang=' + bookingLocale}>{t.booking.engine} ↗</a>
   </div>
 </section>
 

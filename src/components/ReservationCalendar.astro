@@ -1,3 +1,13 @@
+---
+import { resolveLocale } from '../i18n';
+import {
+  reservationTranslations
+} from '../i18n/reservations';
+
+const locale = resolveLocale(Astro.url.pathname);
+const labels = reservationTranslations(locale);
+---
+
 <button
   type="button"
   id="open-stay-calendar"
@@ -6,22 +16,23 @@
   aria-controls="stay-calendar"
   hidden
 >
-  <span>Plan your stay</span>
+  <span>{labels.plan}</span>
   <span aria-hidden="true">↗</span>
 </button>
 
 <dialog
   id="stay-calendar"
   class="stay-calendar"
+  data-labels={JSON.stringify(labels)}
   aria-labelledby="stay-calendar-title"
 >
   <div class="calendar-inner">
 
     <header class="calendar-header">
       <div>
-        <p>THE ELYSION EXPERIENCE</p>
+        <p>{labels.experience}</p>
         <h2 id="stay-calendar-title">
-          Your escape awaits.
+          {labels.title}
         </h2>
       </div>
 
@@ -29,22 +40,22 @@
         type="button"
         id="close-stay-calendar"
         class="calendar-close"
-        aria-label="Close calendar"
+        aria-label={labels.close}
       >×</button>
     </header>
 
     <div class="calendar-selection">
       <div>
-        <span>ARRIVAL</span>
+        <span>{labels.arrival}</span>
         <strong id="selected-arrival">
-          Select date
+          {labels.selectDate}
         </strong>
       </div>
 
       <div>
-        <span>DEPARTURE</span>
+        <span>{labels.departure}</span>
         <strong id="selected-departure">
-          Select date
+          {labels.selectDate}
         </strong>
       </div>
     </div>
@@ -53,17 +64,17 @@
       <button
         type="button"
         id="calendar-prev"
-        aria-label="Previous month"
+        aria-label={labels.previous}
       >←</button>
 
       <p id="calendar-instruction" aria-live="polite">
-        Select your arrival
+        {labels.selectArrival}
       </p>
 
       <button
         type="button"
         id="calendar-next"
-        aria-label="Next month"
+        aria-label={labels.next}
       >→</button>
     </div>
 
@@ -71,7 +82,7 @@
 
     <div class="calendar-summary">
       <p id="calendar-nights" aria-live="polite">
-        Select your dates
+        {labels.selectDates}
       </p>
 
       <div class="calendar-actions">
@@ -79,20 +90,19 @@
           type="button"
           id="calendar-reset"
           class="calendar-reset"
-        >Clear</button>
+        >{labels.clear}</button>
 
         <button
           type="button"
           id="calendar-apply"
           class="calendar-apply"
           disabled
-        >Apply dates ↗</button>
+        >{labels.apply} ↗</button>
       </div>
     </div>
 
     <p class="calendar-disclaimer">
-      Final availability and rates are confirmed
-      by WebHotelier.
+      {labels.disclaimer}
     </p>
 
   </div>
@@ -171,8 +181,22 @@
 
   cursor.setUTCDate(1);
 
+  type CalendarLabels = ReturnType<
+    typeof import('../i18n/reservations')
+      .reservationTranslations
+  >;
+
+  const rawLabels = dialog?.dataset.labels;
+
+  if (!rawLabels) {
+    throw new Error('Calendar translations missing.');
+  }
+
+  const labels =
+    JSON.parse(rawLabels) as CalendarLabels;
+
   const dateFormat = new Intl.DateTimeFormat(
-    'en-GB',
+    labels.formatLocale,
     {
       day: 'numeric',
       month: 'short',
@@ -184,7 +208,7 @@
   function displayDate(value: string) {
     return value
       ? dateFormat.format(new Date(value + 'T12:00:00Z'))
-      : 'Select date';
+      : labels.selectDate;
   }
 
   function chooseDate(value: string) {
@@ -229,7 +253,7 @@
       const title = document.createElement('h3');
 
       title.textContent = current.toLocaleDateString(
-        'en-GB',
+        labels.formatLocale,
         {
           month: 'long',
           year: 'numeric',
@@ -242,9 +266,7 @@
       const grid = document.createElement('div');
       grid.className = 'calendar-grid';
 
-      for (const day of [
-        'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'
-      ]) {
+      for (const day of labels.weekdays) {
         const label = document.createElement('span');
         label.className = 'calendar-weekday';
         label.textContent = day;
@@ -325,8 +347,8 @@
 
     if (instruction) {
       instruction.textContent = choosingDeparture
-        ? 'Select your departure'
-        : 'Select your arrival';
+        ? labels.selectDeparture
+        : labels.selectArrival;
     }
 
     const result = validateStay(first, last, today);
@@ -337,8 +359,12 @@
 
     if (nightsLabel) {
       nightsLabel.textContent = result.valid
-        ? `${result.nights} night${result.nights === 1 ? '' : 's'}`
-        : 'Select your dates';
+        ? `${result.nights} ${
+          result.nights === 1
+            ? labels.night
+            : labels.nights
+        }`
+        : labels.selectDates;
     }
 
     if (previous) {
@@ -484,7 +510,21 @@
       if (!result.valid) {
         event.preventDefault();
 
-        departure.setCustomValidity(result.reason);
+        const localizedErrors: Record<string, string> = {
+          'Arrival cannot be in the past.':
+            labels.past,
+          'Arrival exceeds the booking horizon.':
+            labels.horizon,
+          'Select a stay between 1 and 90 nights.':
+            labels.duration,
+          'Please select valid dates.':
+            labels.invalid
+        };
+
+        departure.setCustomValidity(
+          localizedErrors[result.reason] ??
+          labels.invalid
+        );
         departure.reportValidity();
       }
     });

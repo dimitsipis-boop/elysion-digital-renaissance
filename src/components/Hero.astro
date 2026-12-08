@@ -1,4 +1,13 @@
 ---
+import {
+  resolveLocale,
+  getTranslations
+} from '../i18n';
+
+const locale = resolveLocale(Astro.url.pathname);
+const t = getTranslations(locale);
+const isGreek = locale === 'el';
+
 ---
 <section class="hero" aria-labelledby="hero-title">
   
@@ -12,54 +21,52 @@
 <button
   type="button"
   class="cinematic-control"
+    data-pause-label={t.hero.pause}
+    data-resume-label={t.hero.resume}
   aria-pressed="false"
   hidden
->
-  Pause slideshow
-</button>
+>{t.hero.pause}</button>
 
   <div class="hero-overlay"></div>
 
   <div class="hero-inner">
     <div class="hero-kicker">
       <span></span>
-      LESVOS · GREECE
+      {t.hero.location}
     </div>
 
     <div class="hero-main">
       <p class="hero-category">
-        AN INVITATION TO THE AEGEAN
+        {t.hero.eyebrow}
       </p>
 
       <h1 id="hero-title">
-        Somewhere<br />
-        <em>extraordinary.</em>
+        {t.hero.title}<br />
+        <em>{t.hero.accent}</em>
       </h1>
 
       <p class="hero-description">
-        Mediterranean elegance.
-        Authentic hospitality.
-        A place to truly belong.
+        {t.hero.description}
       </p>
 
       <a href="#welcome" class="explore">
         <span class="explore-icon">↗</span>
-        Explore Elysion
+        {t.hero.explore}
       </a>
     </div>
 
     <div class="hero-bottom">
-      <span>01 — THE ELYSION EXPERIENCE</span>
-      <a href="#welcome">SCROLL TO DISCOVER ↓</a>
+      <span>{isGreek ? "01 — Η ΕΜΠΕΙΡΙΑ ELYSION" : "01 \u2014 THE ELYSION EXPERIENCE"}</span>
+      <a href="#welcome">{t.hero.scroll} ↓</a>
     </div>
   </div>
 
   <div class="vertical-label">
-    THE BEAUTY OF SIMPLICITY
+    {isGreek ? "Η ΟΜΟΡΦΙΑ ΤΗΣ ΑΠΛΟΤΗΤΑΣ" : "THE BEAUTY OF SIMPLICITY"}
   </div>
 
   <span class="preview-tag">
-    PRIVATE DESIGN PREVIEW
+    {isGreek ? "ΙΔΙΩΤΙΚΗ ΠΡΟΕΠΙΣΚΟΠΗΣΗ" : "PRIVATE DESIGN PREVIEW"}
   </span>
 </section>
 
@@ -95,8 +102,8 @@
       );
 
       control.textContent = paused
-        ? 'Resume slideshow'
-        : 'Pause slideshow';
+        ? (control.dataset.resumeLabel ?? 'Resume slideshow')
+        : (control.dataset.pauseLabel ?? 'Pause slideshow');
 
       synchronize();
     });

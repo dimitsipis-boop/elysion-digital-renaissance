@@ -1,12 +1,30 @@
 ---
-import { rooms, sharedAmenities } from '../data/rooms';
+import { localizedBookingUrl } from '../i18n/booking';
+
+import { sharedAmenities } from '../data/rooms';
+
+import {
+  resolveLocale,
+  getTranslations
+} from '../i18n';
+
+import {
+  localizeRooms,
+  localizeAmenity
+} from '../i18n/rooms';
+
+const locale = resolveLocale(Astro.url.pathname);
+const t = getTranslations(locale);
+const isGreek = locale === 'el';
+const rooms = localizeRooms(locale);
+
 import { hotel } from '../config/hotel';
 
 const filters = [
-  { id: 'all', label: 'All accommodation' },
-  { id: 'room', label: 'Rooms' },
-  { id: 'suite', label: 'Suites' },
-  { id: 'accessible', label: 'Accessible' }
+  { id: 'all', label: t.accommodation.all },
+  { id: 'room', label: t.accommodation.rooms },
+  { id: 'suite', label: t.accommodation.suites },
+  { id: 'accessible', label: t.accommodation.accessible }
 ];
 ---
 
@@ -17,20 +35,19 @@ const filters = [
 >
   <div class="explorer-heading">
     <p class="luxury-eyebrow">
-      THE ACCOMMODATION COLLECTION
+      {t.accommodation.eyebrow}
     </p>
 
     <h2 id="room-explorer-title">
-      Find your <em>sanctuary.</em>
+      {t.accommodation.title} <em>{t.accommodation.accent}</em>
     </h2>
 
     <p>
-      Nine distinct accommodation categories.
-      Discover the space that feels right for you.
+      {t.accommodation.description}
     </p>
   </div>
 
-  <div class="explorer-filters" aria-label="Filter accommodation">
+  <div class="explorer-filters" aria-label={isGreek ? 'Φίλτρα διαμονής' : 'Filter accommodation'}>
     {filters.map((filter) => (
       <button
         type="button"
@@ -47,17 +64,17 @@ const filters = [
     <div class="explorer-visual">
       <img
         src="/images/room.webp"
-        alt="General view of Elysion accommodation"
+        alt={isGreek ? 'Γενική άποψη δωματίου του Elysion' : 'General view of Elysion accommodation'}
         loading="lazy"
         decoding="async"
       />
 
       <span class="explorer-visual-label">
-        ELYSION ACCOMMODATION
+        {isGreek ? 'ΔΙΑΜΟΝΗ ΣΤΟ ELYSION' : 'ELYSION ACCOMMODATION'}
       </span>
 
       <span class="explorer-photo-note">
-        Representative hotel photograph
+        {t.accommodation.representative}
       </span>
     </div>
 
@@ -67,7 +84,7 @@ const filters = [
         class="explorer-counter"
         aria-live="polite"
       >
-        <span>THE COLLECTION</span>
+        <span>{isGreek ? 'Η ΣΥΛΛΟΓΗ' : 'THE COLLECTION'}</span>
         <span id="room-counter">01 / 09</span>
       </div>
 
@@ -85,17 +102,17 @@ const filters = [
             <div class="room-specifications">
               <div>
                 <strong>{room.area} m²</strong>
-                <span>SPACE</span>
+                <span>{t.accommodation.space}</span>
               </div>
 
               <div>
                 <strong>{room.guests}</strong>
-                <span>GUESTS</span>
+                <span>{t.accommodation.guests}</span>
               </div>
 
               <div>
-                <strong>Aegean</strong>
-                <span>SEA VIEW</span>
+                <strong>{isGreek ? 'Αιγαίο' : 'Aegean'}</strong>
+                <span>{t.accommodation.seaView}</span>
               </div>
             </div>
 
@@ -106,20 +123,20 @@ const filters = [
             </ul>
 
             <details class="room-amenities">
-              <summary>Accommodation amenities</summary>
+              <summary>{t.accommodation.amenities}</summary>
 
               <ul>
                 {sharedAmenities.map((amenity) => (
-                  <li>{amenity}</li>
+                  <li>{localizeAmenity(amenity, locale)}</li>
                 ))}
               </ul>
             </details>
 
             <a
               class="room-reserve"
-              href={hotel.bookingUrl}
+              href={localizedBookingUrl(locale)}
             >
-              Check availability
+              {t.booking.availability}
               <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -130,16 +147,16 @@ const filters = [
         <button
           id="previous-room"
           type="button"
-          aria-label="Previous accommodation"
+          aria-label={t.accommodation.previous}
         >←</button>
 
         <button
           id="next-room"
           type="button"
-          aria-label="Next accommodation"
+          aria-label={t.accommodation.next}
         >→</button>
 
-        <span>EXPLORE THE COLLECTION</span>
+        <span>{isGreek ? 'ΕΞΕΡΕΥΝΗΣΤΕ ΤΗ ΣΥΛΛΟΓΗ' : 'EXPLORE THE COLLECTION'}</span>
       </div>
 
     </div>
@@ -159,8 +176,7 @@ const filters = [
   </div>
 
   <p class="explorer-booking-note">
-    Live availability and prices are provided
-    by our official WebHotelier booking engine.
+    {isGreek ? 'Οι τιμές και η διαθεσιμότητα παρέχονται από την επίσημη μηχανή κρατήσεων WebHotelier.' : 'Live availability and prices are provided by our official WebHotelier booking engine.'}
   </p>
 </section>
 

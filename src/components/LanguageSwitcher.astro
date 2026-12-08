@@ -1,0 +1,115 @@
+---
+import {
+  locales,
+  languageConfig,
+  resolveLocale
+} from '../i18n';
+
+import {
+  isLocalePublished
+} from '../i18n/availability';
+
+const currentLocale = resolveLocale(
+  Astro.url.pathname
+);
+
+const availableLocales = locales.filter(
+  isLocalePublished
+);
+---
+
+{availableLocales.length > 1 && (
+  <nav
+    class="language-switcher"
+    aria-label={
+      currentLocale === 'el'
+        ? 'Επιλογή γλώσσας'
+        : 'Select language'
+    }
+  >
+    {availableLocales.map((locale) => (
+      <a
+        href={languageConfig[locale].path}
+        lang={locale}
+        hreflang={locale}
+        aria-current={
+          locale === currentLocale
+            ? 'page'
+            : undefined
+        }
+        aria-label={languageConfig[locale].label}
+        class:list={[
+          'language-option',
+          { active: locale === currentLocale }
+        ]}
+      >
+        {languageConfig[locale].shortLabel}
+      </a>
+    ))}
+  </nav>
+)}
+
+<style>
+  .language-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .language-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 32px;
+    color: #e3e1dc;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-decoration: none;
+    transition: color .3s ease;
+  }
+
+  .language-option.active {
+    color: #d7bc91;
+    font-weight: 700;
+  }
+
+  .language-option.active::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 5px;
+    right: 5px;
+    height: 1px;
+    background: #d7bc91;
+  }
+
+  .language-option:hover {
+    color: #d7bc91;
+  }
+
+  .language-option:focus-visible {
+    outline: 2px solid #d7bc91;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 800px) {
+    .language-switcher {
+      gap: 3px;
+    }
+
+    .language-option {
+      font-size: 10px;
+      min-width: 27px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-option {
+      transition: none;
+    }
+  }
+</style>

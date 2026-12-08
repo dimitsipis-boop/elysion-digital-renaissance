@@ -1,0 +1,198 @@
+html[lang="el"] .main-nav {
+  letter-spacing: 0;
+  gap: clamp(16px, 2vw, 35px);
+}
+
+html[lang="el"] .navigation-link-title {
+  font-size: clamp(1.9rem, 3vw, 3.8rem);
+  line-height: 1.22;
+}
+
+html[lang="el"] .navigation-eyebrow,
+html[lang="el"] .navigation-footer {
+  letter-spacing: .06em;
+}
+
+html[lang="el"] .navigation-reserve {
+  letter-spacing: .04em;
+  line-height: 1.6;
+}
+
+html[lang="el"] .header-book {
+  letter-spacing: .04em;
+}
+
+@media (max-width: 800px) {
+  html[lang="el"] .navigation-link-title {
+    font-size: clamp(1.75rem, 6vw, 2.8rem);
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-actions {
+    gap: 5px;
+  }
+
+  .official-header-logo {
+    width: 110px;
+  }
+
+  .navigation-trigger {
+    padding-inline: 4px;
+  }
+
+  .header-book {
+    font-size: 9px;
+    padding-inline: 8px;
+  }
+}
+
+/* ELYSION.RECOVERY.04 */
+
+html[lang="el"] .hero h1 {
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+html[lang="el"] .welcome-main h2,
+html[lang="el"] .story-copy h2,
+html[lang="el"] .closing-experience h2,
+html[lang="el"] .collection-heading h2 {
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+html[lang="el"] .luxury-eyebrow,
+html[lang="el"] .hero-category,
+html[lang="el"] .text-link {
+  letter-spacing: .06em;
+}
+
+@media (max-width: 800px) {
+  html[lang="el"] .hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+}
+
+/* ELYSION.RECOVERY.05 */
+
+html[lang="el"] .room-panel h3 {
+  font-size: clamp(1.9rem, 2.8vw, 3.3rem);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+html[lang="el"] .explorer-heading h2 {
+  line-height: 1.18;
+}
+
+html[lang="el"] .explorer-filters button,
+html[lang="el"] .room-reserve,
+html[lang="el"] .explorer-controls > span {
+  letter-spacing: .035em;
+}
+
+html[lang="el"] .room-specifications span {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+html[lang="el"] .room-directory button {
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  html[lang="el"] .room-panel h3 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+
+  html[lang="el"] .explorer-controls > span {
+    display: none;
+  }
+}
+
+/* ELYSION.RECOVERY.06 */
+
+html[lang="el"] .reservation-intro span,
+html[lang="el"] .booking-field span {
+  letter-spacing: .04em;
+}
+
+html[lang="el"] .reservation-intro strong {
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.25;
+}
+
+html[lang="el"] .availability-button {
+  letter-spacing: .03em;
+  line-height: 1.6;
+}
+
+html[lang="el"] .calendar-header h2 {
+  line-height: 1.2;
+}
+
+html[lang="el"] .calendar-header p,
+html[lang="el"] .calendar-selection span {
+  letter-spacing: .04em;
+}
+
+html[lang="el"] .calendar-apply {
+  letter-spacing: .025em;
+  line-height: 1.5;
+}
+
+html[lang="el"] .calendar-disclaimer {
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  html[lang="el"] .calendar-actions {
+    flex-wrap: wrap;
+  }
+
+  html[lang="el"] .reservation-note {
+    flex-wrap: wrap;
+  }
+
+  html[lang="el"] .calendar-apply {
+    padding: 14px 18px;
+  }
+}
+
+/* ELYSION.RECOVERY.07 */
+
+.header-actions .language-switcher {
+  display: inline-flex;
+  visibility: visible;
+  opacity: 1;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+html[lang="el"] {
+  --font-display:
+    'GFS Didot', Georgia, serif;
+
+  --font-body:
+    'Manrope Variable', Arial, sans-serif;
+}
+
+html[lang="el"] body {
+  font-family: var(--font-body);
+}
+
+@media (max-width: 420px) {
+  .header-actions .language-switcher {
+    gap: 2px;
+  }
+
+  .header-actions .language-option {
+    min-width: 26px;
+    font-size: 10px;
+  }
+}
