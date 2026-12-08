@@ -20,3 +20,22 @@ Original PNG files preserved without modification.
 
 Private development preview.
 Public distribution requires approval.
+
+
+## GH.07H - Signature Brand Restoration
+
+The original official PNG assets remain preserved.
+
+The SVG assets are reconstructed vector derivatives:
+
+- logo-original.svg
+- logo-white.svg
+- logo-dark.svg
+
+All three share the same vector geometry.
+
+These assets are intended for private development preview.
+They are not authenticated original corporate master files.
+
+Final visual fidelity and brand-owner approval are required
+before public production deployment.

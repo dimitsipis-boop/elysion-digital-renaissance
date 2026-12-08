@@ -138,7 +138,8 @@ dialog.vr-navigation:not([open]) {
 }
 
 .vr-navigation .navigation-logo {
-  filter: brightness(0);
+  filter: none;
+  opacity: 1;
 }
 
 .vr-navigation .navigation-close,
@@ -728,5 +729,37 @@ html body #collection-title {
   html.vr-gallery-open .vr-mobile-booking,
   html.vr-comparison-open .vr-mobile-booking {
     visibility: hidden;
+  }
+}
+
+
+/* GH.07H.3 - Signature Brand Clarity */
+
+.vr-header-brand img,
+.vr-navigation .navigation-logo,
+.official-footer-logo,
+.vr-room-closing > img {
+  opacity: 1;
+  filter: none;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* GH.07H.4B - Signature Brand Presence */
+
+@media (min-width: 1200px) {
+
+  .vr-header-brand {
+    min-width: 0;
+  }
+
+  .vr-header-brand img {
+    width: clamp(190px, 13vw, 220px);
+    max-width: 100%;
+    max-height: 84px;
+    height: auto;
+    object-fit: contain;
+    opacity: 1;
+    filter: none;
   }
 }
